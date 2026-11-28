@@ -20,21 +20,23 @@
 <style>
 /* Layout: person-first dark hero with an "at a glance" card, then case studies, AI projects, a live RICE board and a career journey. */
 :root{
-  --bg:#F3F5F7; --surface:#FFFFFF; --ink:#121A24; --muted:#5A6575; --line:#DCE1E8;
-  --accent:#0B6B60; --accent-soft:#DDEFEA; --mark:#E39B2D; --mark-soft:#FBEBD2;
-  --band:#0E1620; --band-ink:#E9EEF3; --band-muted:#93A0B0; --band-line:#243142;
+  /* 50% black, 30% white, 20% lime */
+  --bg:#0A0A0A; --surface:#141414; --ink:#FAFAFA; --muted:#A1A1A1; --line:#262626;
+  --accent:#C4F042; --accent-soft:rgba(196,240,66,.12); --mark:#C4F042; --mark-soft:rgba(196,240,66,.12);
+  --band:#000000; --band-ink:#FAFAFA; --band-muted:#A1A1A1; --band-line:#262626;
+  --lime:#C4F042; --black:#0A0A0A; --white:#FFFFFF;
   --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0D131B; --surface:#141C26; --ink:#E6EBF1; --muted:#97A2B2; --line:#243040;
-  --accent:#4CC3B1; --accent-soft:#143330; --mark:#F0B455; --mark-soft:#3A2B14;
-  --band:#070B10; --band-ink:#E9EEF3; --band-muted:#93A0B0; --band-line:#1E2936; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0D131B; --surface:#141C26; --ink:#E6EBF1; --muted:#97A2B2; --line:#243040;
-  --accent:#4CC3B1; --accent-soft:#143330; --mark:#F0B455; --mark-soft:#3A2B14;
-  --band:#070B10; --band-ink:#E9EEF3; --band-muted:#93A0B0; --band-line:#1E2936; color-scheme:dark}
+/* white bands: same components, light tokens; lime darkened so text stays readable on white */
+.light{
+  --bg:#FFFFFF; --surface:#F5F5F4; --ink:#0A0A0A; --muted:#525252; --line:#E5E5E5;
+  --accent:#3F6212; --accent-soft:#ECFCCB; --mark:#4D7C0F; --mark-soft:#ECFCCB;
+  color-scheme:light; background:var(--bg); color:var(--ink);
+  box-shadow:0 0 0 100vmax var(--bg); clip-path:inset(0 -100vmax);
+}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -52,12 +54,12 @@ p{margin:0}
 .label{font:500 .74rem var(--mono); text-transform:uppercase; letter-spacing:.12em; color:var(--accent)}
 
 /* nav */
-nav{position:sticky; top:env(safe-area-inset-top,0px); z-index:6; background:#000000; color:#EDE9E3; border-bottom:1px solid #1E1E1E}
+nav{position:sticky; top:env(safe-area-inset-top,0px); z-index:6; background:#000000; color:#FAFAFA; border-bottom:1px solid #262626}
 nav .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:12px}
-.logo{font:800 1.05rem var(--display); color:#EDE9E3; text-decoration:none}
+.logo{font:800 1.05rem var(--display); color:#FAFAFA; text-decoration:none}
 .logo span{color:var(--mark)}
 nav ul{display:flex; gap:22px; list-style:none; margin:0; padding:0}
-nav ul a{color:#9C968D; text-decoration:none; font-size:.88rem; font-weight:500}
+nav ul a{color:#A1A1A1; text-decoration:none; font-size:.88rem; font-weight:500}
 nav ul a:hover{color:#FFFFFF}
 .navcta{font:600 .82rem var(--body); color:var(--band); background:var(--mark); padding:7px 14px; border-radius:7px; text-decoration:none; white-space:nowrap}
 @media (max-width:760px){nav ul{display:none}}
@@ -79,7 +81,7 @@ nav ul a:hover{color:#FFFFFF}
 .trust span::before{content:"\25B8  "; color:var(--mark)}
 
 /* certification */
-.cert-badge{display:inline-flex; align-items:center; gap:14px; margin-top:28px; padding:12px 18px 12px 12px; border:1px solid var(--mark); border-radius:12px; background:rgba(227,155,45,.08); color:var(--band-ink); text-decoration:none; max-width:100%}
+.cert-badge{display:inline-flex; align-items:center; gap:14px; margin-top:28px; padding:12px 18px 12px 12px; border:1px solid var(--mark); border-radius:12px; background:rgba(196,240,66,.08); color:var(--band-ink); text-decoration:none; max-width:100%}
 .cert-badge > span:last-child{display:grid; gap:2px; min-width:0}
 .cert-badge small{font:500 .68rem var(--mono); letter-spacing:.1em; color:var(--mark)}
 .cert-badge small:last-child{color:var(--band-muted); letter-spacing:.04em}
@@ -95,31 +97,31 @@ nav ul a:hover{color:#FFFFFF}
 @media (max-width:720px){.cert{grid-template-columns:1fr; gap:14px; padding:22px 20px} .cert .yr{font-size:1.4rem}}
 
 /* personal hero: fixed dark look so the photo's black background blends in */
-.phero{background:#000000; color:#EDE9E3; overflow:hidden}
+.phero{background:#000000; color:#FAFAFA; overflow:hidden}
 .phero .wrap{display:grid; grid-template-columns:1.15fr 1fr; gap:40px; align-items:center; padding-block:56px 0; min-height:560px}
 .phero .wrap > *{min-width:0}
 .phero-text{padding-bottom:64px}
-.hello{font:500 1.1rem var(--body); color:#9C968D}
-.bigname{font:800 clamp(3.4rem,9vw,6.8rem)/.92 var(--display); letter-spacing:-.045em; margin-top:8px; color:#F4F0EA}
-.bigname span{color:#E3B26A}
-.roleline{margin-top:20px; font:600 clamp(1.05rem,2.2vw,1.3rem) var(--display); color:#B5AFA6}
-.roleline b{color:#E3B26A}
-.tagline{margin-top:16px; font-size:1.12rem; max-width:48ch; color:#D9D4CC}
-.pbtn{display:inline-flex; align-items:center; padding:12px 20px; border-radius:999px; font:600 .95rem var(--body); text-decoration:none; border:1px solid #3A3631; color:#EDE9E3; background:transparent}
-.pbtn.primary{background:#E3B26A; border-color:#E3B26A; color:#151109}
-.pbtn.ghost{border-color:transparent; color:#E3B26A}
+.hello{font:500 1.1rem var(--body); color:#A1A1A1}
+.bigname{font:800 clamp(3.4rem,9vw,6.8rem)/.92 var(--display); letter-spacing:-.045em; margin-top:8px; color:#FAFAFA}
+.bigname span{color:#C4F042}
+.roleline{margin-top:20px; font:600 clamp(1.05rem,2.2vw,1.3rem) var(--display); color:#A1A1A1}
+.roleline b{color:#C4F042}
+.tagline{margin-top:16px; font-size:1.12rem; max-width:48ch; color:#E5E5E5}
+.pbtn{display:inline-flex; align-items:center; padding:12px 20px; border-radius:999px; font:600 .95rem var(--body); text-decoration:none; border:1px solid #262626; color:#FAFAFA; background:transparent}
+.pbtn.primary{background:#C4F042; border-color:#C4F042; color:#0A0A0A}
+.pbtn.ghost{border-color:transparent; color:#C4F042}
 .pbtn:hover{transform:translateY(-1px)}
-.phero .cert-badge{color:#EDE9E3; background:rgba(227,178,106,.08); border-color:#E3B26A}
-.phero .cert-badge small{color:#E3B26A}
-.phero .cert-badge small:last-child{color:#9C968D}
-.phero .seal{background:#E3B26A; color:#151109; box-shadow:0 0 0 3px #000000, 0 0 0 4px #E3B26A}
+.phero .cert-badge{color:#FAFAFA; background:rgba(196,240,66,.08); border-color:#C4F042}
+.phero .cert-badge small{color:#C4F042}
+.phero .cert-badge small:last-child{color:#A1A1A1}
+.phero .seal{background:#C4F042; color:#0A0A0A; box-shadow:0 0 0 3px #000000, 0 0 0 4px #C4F042}
 .portrait{position:relative; margin:0; align-self:end; justify-self:center; width:min(100%,520px)}
 .portrait img{display:block; width:100%; max-width:100%; height:auto; -webkit-mask-image:radial-gradient(ellipse 70% 80% at 50% 45%, #000 60%, transparent 100%); mask-image:radial-gradient(ellipse 70% 80% at 50% 45%, #000 60%, transparent 100%)}
-.tag{position:absolute; display:inline-flex; align-items:center; gap:8px; background:rgba(20,20,20,.82); backdrop-filter:blur(6px); border:1px solid #2E2B27; color:#EDE9E3; border-radius:999px; padding:8px 14px; font:600 .82rem var(--body); white-space:nowrap}
+.tag{position:absolute; display:inline-flex; align-items:center; gap:8px; background:rgba(20,20,20,.82); backdrop-filter:blur(6px); border:1px solid #262626; color:#FAFAFA; border-radius:999px; padding:8px 14px; font:600 .82rem var(--body); white-space:nowrap}
 .t1{left:2%; top:22%}
 .t2{right:0; top:48%}
 .t3{left:6%; bottom:14%}
-.live{width:8px; height:8px; border-radius:50%; background:#4CC3B1; box-shadow:0 0 0 4px rgba(76,195,177,.2)}
+.live{width:8px; height:8px; border-radius:50%; background:#C4F042; box-shadow:0 0 0 4px rgba(196,240,66,.2)}
 @media (max-width:880px){.phero .wrap{grid-template-columns:1fr; gap:0; padding-block:24px 0; min-height:0} .portrait{order:-1; width:min(100%,360px)} .phero-text{padding-bottom:56px} .bigname{font-size:clamp(3rem,15vw,4.6rem)}}
 @media (max-width:480px){.tag{font-size:.74rem; padding:6px 10px} .t2{right:0}}
 .about-me{padding-top:24px}
@@ -134,15 +136,15 @@ nav ul a:hover{color:#FFFFFF}
 .metrics{margin-top:0}
 
 /* one-pager card */
-.onepager{background:color-mix(in srgb, var(--band) 70%, #1b2735); border:1px solid var(--band-line); border-radius:14px; font-family:var(--mono); font-size:.84rem; overflow:hidden}
+.onepager{background:color-mix(in srgb, var(--band) 70%, #141414); border:1px solid var(--band-line); border-radius:14px; font-family:var(--mono); font-size:.84rem; overflow:hidden}
 .op-head{display:flex; justify-content:space-between; gap:10px; padding:12px 16px; border-bottom:1px solid var(--band-line); color:var(--band-muted)}
 .op-head b{color:var(--band-ink); font-weight:600}
 .op-row{display:grid; grid-template-columns:100px 1fr; gap:12px; padding:10px 16px; border-bottom:1px dashed var(--band-line)}
 .op-row:last-child{border-bottom:0}
 .op-row dt{color:var(--band-muted); text-transform:uppercase; letter-spacing:.08em; font-size:.72rem; line-height:1.9}
 .op-row dd{margin:0; color:var(--band-ink); font-family:var(--body); font-size:.92rem; min-width:0}
-.pill{display:inline-flex; align-items:center; gap:6px; font:600 .74rem var(--mono); padding:2px 8px; border-radius:999px; background:rgba(76,195,177,.18); color:#7FE0CF; margin-right:4px}
-.pill::before{content:""; width:7px; height:7px; border-radius:50%; background:#4CC3B1}
+.pill{display:inline-flex; align-items:center; gap:6px; font:600 .74rem var(--mono); padding:2px 8px; border-radius:999px; background:rgba(196,240,66,.18); color:#C4F042; margin-right:4px}
+.pill::before{content:""; width:7px; height:7px; border-radius:50%; background:#C4F042}
 @media (max-width:880px){.hero .wrap{grid-template-columns:1fr; gap:36px}}
 @media (max-width:420px){.op-row{grid-template-columns:1fr; gap:2px}}
 
@@ -281,7 +283,7 @@ th.r, td.r, td.score{text-align:right}
 .rank{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:6px; background:var(--band-line); font:600 .78rem var(--mono); margin-right:10px}
 tr.top .rank{background:var(--mark); color:var(--band)}
 tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--mark)}
-tr.flash{background:rgba(227,155,45,.14)}
+tr.flash{background:rgba(196,240,66,.14)}
 .ctrl{border:1px solid var(--band-line); border-radius:12px; padding:20px; display:grid; gap:16px; align-content:start}
 .ctrl label{display:grid; gap:6px; font-size:.86rem}
 .ctrl .row{display:flex; justify-content:space-between; gap:8px}
@@ -337,7 +339,16 @@ i.shipped{background:var(--surface); border:1px solid var(--line); color:var(--i
 @media (max-width:860px){.grid3{grid-template-columns:1fr; gap:32px}}
 .divider{border-top:1px solid var(--line)}
 
-/* contact */
+/* contact: lime band */
+.contact{background:var(--lime)!important; color:var(--black)!important}
+.contact h2, .contact h2 em, .contact .label{color:var(--black)!important}
+.contact h2 em{text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:6px}
+.contact p{color:#1F2A08!important}
+.contact .way{border-color:rgba(0,0,0,.22)!important}
+.contact .way .k{color:#2B3A0B!important}
+.contact .way .v{color:var(--black)!important}
+.contact .way button{background:var(--black)!important; color:var(--lime)!important}
+
 .contact{background:var(--band); color:var(--band-ink); border-radius:18px; padding:clamp(28px,5vw,56px); display:grid; grid-template-columns:1.1fr 1fr; gap:32px; align-items:end}
 .contact > *{min-width:0}
 .contact h2{font-size:clamp(2rem,5vw,3.2rem)}
@@ -426,7 +437,7 @@ footer{padding-block:28px 48px; color:var(--muted); font-size:.85rem; display:fl
     <div class="metric"><span class="num">6<small>+ yrs</small></span><span class="what">Across engineering, product coordination and ownership</span></div>
   </div>
 
-  <section id="work">
+  <section id="work" class="light">
     <div class="sec-head"><span class="label">Case studies</span><h2>Three bets, and how they paid off</h2><p>Each one starts with the outcome. Open a case to see the problem, my decisions and what I learned.</p></div>
     <div class="cases">
 
@@ -679,7 +690,7 @@ footer{padding-block:28px 48px; color:var(--muted); font-size:.85rem; display:fl
 </section>
 
 <div class="wrap">
-  <section id="principles">
+  <section id="principles" class="light">
     <div class="sec-head"><span class="label">Operating principles</span><h2>How I work</h2></div>
     <div class="principles">
       <div class="pr"><span class="n">P1</span><div><h3>Start with the problem, not the feature</h3><p>Discovery first. A clear problem statement saves more sprints than any estimate.</p></div></div>
@@ -727,7 +738,7 @@ footer{padding-block:28px 48px; color:var(--muted); font-size:.85rem; display:fl
     </div>
   </section>
 
-  <section id="skills" class="divider">
+  <section id="skills" class="light divider">
     <div class="sec-head"><span class="label">Toolkit</span><h2>Certification, skills and recognition</h2></div>
     <div class="cert" id="cert">
       <span class="seal" aria-hidden="true">SAFe<br>6.0<br>POPM</span>
