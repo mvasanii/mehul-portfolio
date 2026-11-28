@@ -16,7 +16,9 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/mehul-560.jpg" imagesrcset="assets/mehul-560.jpg 560w, assets/mehul.jpg 900w" imagesizes="(max-width: 880px) 360px, 520px" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 /* Layout: person-first dark hero with an "at a glance" card, then case studies, AI projects, a live RICE board and a career journey. */
 :root{
@@ -101,7 +103,7 @@ nav.open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
 .cert-badge small:last-child{color:var(--band-muted); letter-spacing:.04em}
 .cert-badge b{font:700 1rem/1.25 var(--display)}
 .seal{flex:none; display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:var(--mark); color:var(--band); font:700 .66rem/1.1 var(--mono); text-align:center; box-shadow:0 0 0 3px var(--band), 0 0 0 4px var(--mark)}
-.cert{display:grid; grid-template-columns:auto 1fr auto; gap:24px; align-items:center; padding:24px 28px; border-radius:16px; background:var(--band); color:var(--band-ink); margin-bottom:40px}
+.cert{--mark:#C4F042; --accent:#C4F042; display:grid; grid-template-columns:auto 1fr auto; gap:24px; align-items:center; padding:24px 28px; border-radius:16px; background:var(--band); color:var(--band-ink); margin-bottom:40px}
 .cert > *{min-width:0}
 .cert .seal{width:76px; height:76px; font-size:.8rem}
 .cert .k{font:500 .72rem var(--mono); letter-spacing:.12em; color:var(--mark)}
@@ -424,8 +426,8 @@ footer{padding-block:28px 48px; color:var(--muted); font-size:.85rem; display:fl
 .progress{position:absolute; left:0; bottom:-1px; height:2px; width:100%; background:var(--lime); transform-origin:0 50%; transform:scaleX(0)}
 nav{position:sticky}
 /* scroll reveal: content stays readable at rest, JS only adds a gentle lift */
-.js .reveal{opacity:.25; transform:translateY(28px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
-.js .reveal.in{opacity:1; transform:none}
+.js .reveal{transform:translateY(28px); transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{transform:none}
 /* hover polish */
 .pbtn, .btn, .navcta, .ai-cta a, .case, .mini, .metric, .chip, .proj, .way, .cert-badge{transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s, background-color .35s, color .35s}
 .pbtn.primary:hover, .navcta:hover, .ai-cta a.go:hover{box-shadow:0 0 0 4px rgba(196,240,66,.18), 0 10px 30px -8px rgba(196,240,66,.55)}
@@ -444,7 +446,7 @@ nav ul a.active{color:#FAFAFA}
 @media (hover:none){.case:hover, .mini:hover, .cert-badge:hover{transform:none}}
 @media (prefers-reduced-motion: reduce){
   .phero-text > *, .portrait img, .tag, .bigname span, .portrait::before{animation:none!important}
-  .js .reveal{opacity:1; transform:none; transition:none}
+  .js .reveal{transform:none; transition:none}
   .progress{display:none}
 }
 
@@ -485,14 +487,14 @@ nav ul a.active{color:#FAFAFA}
       <a class="pbtn" href="#contact">Get in touch</a>
       <a class="pbtn ghost" href="https://www.linkedin.com/in/mvasani/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
     </div>
-    <a class="cert-badge" href="#cert" aria-label="Certified SAFe 6.0 Product Owner / Product Manager, Scaled Agile, 2025">
+    <a class="cert-badge" href="#cert">
       <span class="seal" aria-hidden="true">SAFe<br>6.0</span>
       <span><small>CERTIFIED</small><b>SAFe&reg; 6.0 Product Owner / Product Manager</b><small>POPM &middot; Scaled Agile, Inc. &middot; 2025</small></span>
     </a>
     <a class="verify-mini" href="https://www.credly.com/badges/3f31f796-da46-45a0-abd7-21e99f90c30b/public_url" target="_blank" rel="noopener noreferrer">Verify on Credly &#8599;</a>
   </div>
   <figure class="portrait">
-    <img src="assets/mehul.jpg" alt="Mehul Vasani in a beige suit and black shirt" width="900" height="900">
+    <img src="assets/mehul.jpg" srcset="assets/mehul-560.jpg 560w, assets/mehul.jpg 900w" sizes="(max-width: 880px) 360px, 520px" alt="Mehul Vasani in a beige suit and black shirt" width="900" height="900" fetchpriority="high">
     <figcaption class="tag t1"><span class="live"></span>Based in Pune, India</figcaption>
     <span class="tag t2">6+ years in tech &amp; product</span>
     <span class="tag t3">Best Client Partner 2026</span>
@@ -624,7 +626,7 @@ nav ul a.active{color:#FAFAFA}
           <div class="ai-cta"><a class="go" href="https://marthaa.vercel.app" target="_blank" rel="noopener">Try the app tour</a><a href="#martha-story">Read the case study</a></div>
         </div>
         <figure class="shots" aria-label="mArtha screenshots">
-          <div class="browser"><div class="bar"><i></i><i></i><i></i><span>marthaa.vercel.app</span></div><img src="assets/martha-dashboard.jpg" alt="mArtha dashboard with money donut, budget used bars and thought of the day" width="1366" height="768" loading="lazy"></div>
+          <div class="browser"><div class="bar"><i></i><i></i><i></i><span>marthaa.vercel.app</span></div><img src="assets/martha-dashboard-800.jpg" srcset="assets/martha-dashboard-800.jpg 800w, assets/martha-dashboard.jpg 1366w" sizes="(max-width: 760px) 92vw, 600px" alt="mArtha dashboard with money donut, budget used bars and thought of the day" width="1366" height="768" loading="lazy"></div>
           <div class="phone"><img src="assets/martha-mobile.jpg" alt="mArtha sign-in screen on a phone" width="403" height="690" loading="lazy"></div>
           <figcaption>Real screens from the app tour, with sample data</figcaption>
         </figure>
@@ -682,15 +684,15 @@ nav ul a.active{color:#FAFAFA}
           <div class="ai-block">
             <h4>Screens</h4>
             <div class="gallery">
-              <figure><img src="assets/martha-signin.jpg" alt="mArtha sign-in page on desktop with Google sign-in and app tour" width="1366" height="768" loading="lazy"><figcaption>Sign-in: Google only, with an app tour for visitors</figcaption></figure>
-              <figure><img src="assets/martha-dashboard.jpg" alt="mArtha dashboard" width="1366" height="768" loading="lazy"><figcaption>Dashboard: plan versus actual at a glance</figcaption></figure>
-              <figure><img src="assets/martha-transactions.jpg" alt="mArtha transactions page with entries by type and daily spending chart" width="1366" height="768" loading="lazy"><figcaption>Transactions: card payments are never counted twice</figcaption></figure>
+              <figure><img src="assets/martha-signin-800.jpg" srcset="assets/martha-signin-800.jpg 800w, assets/martha-signin.jpg 1366w" sizes="(max-width: 760px) 92vw, 600px" alt="mArtha sign-in page on desktop with Google sign-in and app tour" width="1366" height="768" loading="lazy"><figcaption>Sign-in: Google only, with an app tour for visitors</figcaption></figure>
+              <figure><img src="assets/martha-dashboard-800.jpg" srcset="assets/martha-dashboard-800.jpg 800w, assets/martha-dashboard.jpg 1366w" sizes="(max-width: 760px) 92vw, 600px" alt="mArtha dashboard" width="1366" height="768" loading="lazy"><figcaption>Dashboard: plan versus actual at a glance</figcaption></figure>
+              <figure><img src="assets/martha-transactions-800.jpg" srcset="assets/martha-transactions-800.jpg 800w, assets/martha-transactions.jpg 1366w" sizes="(max-width: 760px) 92vw, 600px" alt="mArtha transactions page with entries by type and daily spending chart" width="1366" height="768" loading="lazy"><figcaption>Transactions: card payments are never counted twice</figcaption></figure>
             </div>
           </div>
 
           <div class="ai-block">
             <h4>Key product decisions</h4>
-            <div class="dec">
+            <div class="dec" tabindex="0" role="region" aria-label="Key product decisions table">
               <table>
                 <thead><tr><th>Decision</th><th>Options</th><th>What I chose and why</th><th>Trade-off</th></tr></thead>
                 <tbody>
@@ -759,7 +761,7 @@ nav ul a.active{color:#FAFAFA}
   <div class="wrap gut">
     <div class="sec-head"><span class="label">How I prioritise</span><h2>Try my RICE board</h2><p>This is how I sequence a backlog. Pick an item, change its numbers, and watch the ranking update. The items are sample HRMS ideas, not a real roadmap.</p></div>
     <div class="board">
-      <div class="tablebox">
+      <div class="tablebox" tabindex="0" role="region" aria-label="RICE scores table">
         <table aria-label="RICE prioritisation example">
           <thead><tr><th>Backlog item</th><th class="r">Reach</th><th class="r">Impact</th><th class="r">Confidence</th><th class="r">Effort</th><th class="r">Score</th></tr></thead>
           <tbody id="riceBody"></tbody>

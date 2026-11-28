@@ -13,6 +13,7 @@ The current version is also shown in the site footer.
 - mArtha: real app screenshots, screens gallery and lessons in my own words
 - SAFe POPM: Verify on Credly button and credential ID
 - Vercel Web Analytics
+- Full test pass: accessibility fixes (contrast, keyboard-scrollable tables, labels), faster loading (smaller images, lighter fonts, preloaded photo)
 - Site address changed to https://mvasani.vercel.app/
 
 ## V0.1 (28 Nov 2026)
