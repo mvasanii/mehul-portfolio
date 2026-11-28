@@ -481,6 +481,35 @@ section{padding-block:112px}
   .sec-head h2, .about-copy h2{font-size:clamp(2rem,9vw,2.6rem)}
   .sec-head p{font-size:1rem}
 }
+
+/* ---------- V0.4b: bolder section identity ---------- */
+.sec-head[data-n]::after, .about-copy[data-n]::after{content:attr(data-n); position:absolute; right:0; top:-40px; z-index:-1; font:800 clamp(7rem,16vw,13rem)/1 var(--display); letter-spacing:-.06em; color:transparent; -webkit-text-stroke:1.5px var(--accent); opacity:.22; pointer-events:none}
+.sec-head, .about-copy{isolation:isolate}
+.sec-head{max-width:none} .sec-head > *{max-width:760px}
+.light .sec-head[data-n]::after{opacity:.3}
+.js .sec-head.reveal::before, .js .about-copy.reveal::before{transform:scaleX(0); transform-origin:0 50%; transition:transform 1s cubic-bezier(.2,.7,.2,1) .2s}
+.js .sec-head.reveal.in::before, .js .about-copy.reveal.in::before{transform:scaleX(1)}
+.js .sec-head.reveal::after, .js .about-copy.reveal::after{transform:translateY(30px); transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.js .sec-head.reveal.in::after, .js .about-copy.reveal.in::after{transform:none}
+/* side rail (large screens) */
+.rail{position:fixed; right:max(18px, env(safe-area-inset-right,0px)); top:50%; transform:translateY(-50%); z-index:5; display:grid; gap:6px; opacity:0; pointer-events:none; transition:opacity .4s}
+.rail.show{opacity:1; pointer-events:auto}
+.rail a{position:relative; display:flex; align-items:center; justify-content:flex-end; text-decoration:none; color:#8A8A8A; font:600 .72rem var(--mono); padding:3px 0}
+.rail a span{position:absolute; right:calc(100% + 10px); top:50%; margin-top:-12px; opacity:0; transform:translateX(6px); transition:opacity .3s, transform .3s; background:#0A0A0A; border:1px solid #262626; padding:3px 8px; border-radius:6px; color:#FAFAFA; white-space:nowrap}
+.rail a b{display:grid; place-items:center; width:30px; height:22px; border-radius:6px; border:1px solid #2E2E2E; background:rgba(10,10,10,.85); font-weight:700; transition:all .3s}
+.rail a:hover span, .rail a:focus-visible span{opacity:1; transform:none}
+.rail a.on b{background:var(--lime); border-color:var(--lime); color:#0A0A0A; box-shadow:0 0 0 4px rgba(196,240,66,.15)}
+.rail a:hover b{border-color:var(--lime); color:var(--lime)}
+.rail a.on:hover b{color:#0A0A0A}
+@media (max-width:1279px){.rail{display:none}}
+@media (max-width:760px){.sec-head[data-n]::after, .about-copy[data-n]::after{font-size:5.5rem; top:-18px; opacity:.16} .light .sec-head[data-n]::after{opacity:.2}}
+/* "you are here" bar (phones and tablets) */
+.here{position:fixed; left:50%; bottom:calc(14px + env(safe-area-inset-bottom,0px)); transform:translate(-50%, 120%); z-index:7; display:flex; align-items:center; gap:10px; padding:8px 14px 8px 8px; border-radius:999px; background:rgba(10,10,10,.92); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border:1px solid #2A2A2A; color:#FAFAFA; font:600 .84rem var(--body); box-shadow:0 12px 30px -12px rgba(0,0,0,.6); transition:transform .45s cubic-bezier(.2,.7,.2,1); white-space:nowrap}
+.here.show{transform:translate(-50%, 0)}
+.here-num{background:var(--lime); color:#0A0A0A; font:800 .8rem var(--display); padding:4px 8px; border-radius:999px}
+.here-of{color:#8A8A8A; font:500 .72rem var(--mono)}
+@media (min-width:1280px){.here{display:none}}
+@media (prefers-reduced-motion: reduce){.here, .rail, .rail a span, .rail a b{transition:none} .js .sec-head.reveal::before, .js .about-copy.reveal::before, .js .sec-head.reveal::after, .js .about-copy.reveal::after{transform:none}}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -498,6 +527,18 @@ section{padding-block:112px}
   </ul>
   <div class="nav-right"><a class="navcta" href="#contact">Contact</a><button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button></div>
 </div><span class="progress" aria-hidden="true"></span></nav>
+<aside class="rail" aria-label="Page sections">
+  <a href="#about" data-sec="about"><b>01</b><span>About</span></a>
+  <a href="#work" data-sec="work"><b>02</b><span>Case studies</span></a>
+  <a href="#ai" data-sec="ai"><b>03</b><span>AI projects</span></a>
+  <a href="#rice" data-sec="rice"><b>04</b><span>Prioritise</span></a>
+  <a href="#principles" data-sec="principles"><b>05</b><span>Principles</span></a>
+  <a href="#changelog" data-sec="changelog"><b>06</b><span>Experience</span></a>
+  <a href="#skills" data-sec="skills"><b>07</b><span>Toolkit</span></a>
+  <a href="#contact" data-sec="contact"><b>08</b><span>Contact</span></a>
+</aside>
+<div class="here" id="here" aria-live="polite"><span class="here-num" id="hereNum">01</span><span class="here-name" id="hereName">About me</span><span class="here-of">of 08</span></div>
+
 
 <header class="phero gut" id="top"><div class="wrap">
   <div class="phero-text">
@@ -528,7 +569,7 @@ section{padding-block:112px}
 <div class="wrap">
   <section id="about" class="about-me">
     <div class="about-grid">
-      <div class="about-copy">
+      <div class="about-copy" data-n="01">
         <span class="label"><b class="snum">01</b>About me</span>
         <h2>A little about who I am</h2>
         <p>I studied computer science in Nagpur and started my career in 2019 as a software engineer. Writing code taught me how systems really work, but I kept getting pulled towards the bigger questions: who is this for, and why does it matter?</p>
@@ -558,7 +599,7 @@ section{padding-block:112px}
   </div>
 
   <section id="work" class="light">
-    <div class="sec-head"><span class="label"><b class="snum">02</b>Case studies</span><h2>Three bets, and how they paid off</h2><p>Each one starts with the outcome. Open a case to see the problem, my decisions and what I learned.</p></div>
+    <div class="sec-head" data-n="02"><span class="label"><b class="snum">02</b>Case studies</span><h2>Three bets, and how they paid off</h2><p>Each one starts with the outcome. Open a case to see the problem, my decisions and what I learned.</p></div>
     <div class="cases">
 
       <article class="case">
@@ -638,7 +679,7 @@ section{padding-block:112px}
 
 <div class="wrap">
   <section id="ai" class="tone">
-    <div class="sec-head"><span class="label"><b class="snum">03</b>AI projects</span><h2>Building products with AI, end to end</h2><p>Outside my day job, I use AI as my build team. I own the product thinking; AI helps me design, code, test and ship.</p></div>
+    <div class="sec-head" data-n="03"><span class="label"><b class="snum">03</b>AI projects</span><h2>Building products with AI, end to end</h2><p>Outside my day job, I use AI as my build team. I own the product thinking; AI helps me design, code, test and ship.</p></div>
     <article class="ai-card">
       <div class="ai-top">
         <div>
@@ -782,7 +823,7 @@ section{padding-block:112px}
 
 <section class="board-wrap" id="rice" style="margin-left:calc(-1*max(16px, env(safe-area-inset-left,0px))); margin-right:calc(-1*max(16px, env(safe-area-inset-right,0px)))">
   <div class="wrap gut">
-    <div class="sec-head"><span class="label"><b class="snum">04</b>How I prioritise</span><h2>Try my RICE board</h2><p>This is how I sequence a backlog. Pick an item, change its numbers, and watch the ranking update. The items are sample HRMS ideas, not a real roadmap.</p></div>
+    <div class="sec-head" data-n="04"><span class="label"><b class="snum">04</b>How I prioritise</span><h2>Try my RICE board</h2><p>This is how I sequence a backlog. Pick an item, change its numbers, and watch the ranking update. The items are sample HRMS ideas, not a real roadmap.</p></div>
     <div class="board">
       <div class="tablebox" tabindex="0" role="region" aria-label="RICE scores table">
         <table aria-label="RICE prioritisation example">
@@ -805,7 +846,7 @@ section{padding-block:112px}
 
 <div class="wrap">
   <section id="principles" class="light">
-    <div class="sec-head"><span class="label"><b class="snum">05</b>Operating principles</span><h2>How I work</h2><p>Four habits that guide every product decision I make.</p></div>
+    <div class="sec-head" data-n="05"><span class="label"><b class="snum">05</b>Operating principles</span><h2>How I work</h2><p>Four habits that guide every product decision I make.</p></div>
     <div class="principles">
       <div class="pr"><span class="n">P1</span><div><h3>Start with the problem, not the feature</h3><p>Discovery first. A clear problem statement saves more sprints than any estimate.</p></div></div>
       <div class="pr"><span class="n">P2</span><div><h3>Let data set the order</h3><p>RICE, pivots and usage numbers decide the sequence. Opinions are inputs, not tie-breakers.</p></div></div>
@@ -815,7 +856,7 @@ section{padding-block:112px}
   </section>
 
   <section id="changelog" class="tone">
-    <div class="sec-head"><span class="label"><b class="snum">06</b>Experience</span><h2>My career journey</h2><p>From writing code to owning products. Each role taught me something I still use every day.</p></div>
+    <div class="sec-head" data-n="06"><span class="label"><b class="snum">06</b>Experience</span><h2>My career journey</h2><p>From writing code to owning products. Each role taught me something I still use every day.</p></div>
     <div class="log">
       <article class="ver now">
         <div class="vh"><span class="vtag">Product management &middot; now</span><span class="dates">May 2024 &ndash; Present</span></div>
@@ -853,7 +894,7 @@ section{padding-block:112px}
   </section>
 
   <section id="skills" class="light">
-    <div class="sec-head"><span class="label"><b class="snum">07</b>Toolkit</span><h2>Certification, skills and recognition</h2><p>What I bring to a team, and how my work has been recognised.</p></div>
+    <div class="sec-head" data-n="07"><span class="label"><b class="snum">07</b>Toolkit</span><h2>Certification, skills and recognition</h2><p>What I bring to a team, and how my work has been recognised.</p></div>
     <div class="cert" id="cert">
       <span class="seal" aria-hidden="true">SAFe<br>6.0<br>POPM</span>
       <div><span class="k">CERTIFICATION</span><h3>Certified SAFe&reg; 6.0 Product Owner / Product Manager</h3><p>Issued by Scaled Agile, Inc. Covers product ownership in the Scaled Agile Framework: PI planning, backlog refinement, writing features and stories, and delivering value across agile teams at scale.</p></div>

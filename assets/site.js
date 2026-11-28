@@ -94,3 +94,27 @@
   }, {threshold:.6});
   Array.prototype.forEach.call(nums, function(n){ io2.observe(n); });
 })();
+
+// section rail (desktop) and "you are here" bar (phones)
+(function(){
+  var names = {about:'About me', work:'Case studies', ai:'AI projects', rice:'How I prioritise', principles:'Principles', changelog:'Experience', skills:'Toolkit', contact:'Contact'};
+  var ids = Object.keys(names);
+  var secs = ids.map(function(id){ return document.getElementById(id); });
+  var rail = document.querySelector('.rail'), here = document.getElementById('here');
+  var num = document.getElementById('hereNum'), nm = document.getElementById('hereName');
+  var links = rail ? rail.querySelectorAll('a') : [];
+  var last = '';
+  function tick(){
+    var cur = -1;
+    secs.forEach(function(s, i){ if (s && s.getBoundingClientRect().top < innerHeight * .45) cur = i; });
+    var show = cur >= 0 && (secs[secs.length-1].getBoundingClientRect().bottom > innerHeight * .4 || cur === secs.length-1);
+    if (rail) rail.classList.toggle('show', show);
+    if (here) here.classList.toggle('show', show && cur < secs.length - 1);
+    if (cur < 0) return;
+    var id = ids[cur]; if (id === last) return; last = id;
+    Array.prototype.forEach.call(links, function(a){ a.classList.toggle('on', a.dataset.sec === id); if (a.dataset.sec === id) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    if (num) num.textContent = ('0' + (cur + 1)).slice(-2);
+    if (nm) nm.textContent = names[id];
+  }
+  addEventListener('scroll', tick, {passive:true}); addEventListener('resize', tick); tick();
+})();
