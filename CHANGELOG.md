@@ -3,12 +3,24 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
+## V0.2 (28 Nov 2026)
+- New colour scheme: 50% black, 30% white, 20% lime green
+- Premium motion: hero entrance, scroll reveals, number count-up, scroll progress line, hover effects (respects reduced motion)
+- Phone and tablet menu; checked at 8 screen sizes from 320 px to 1920 px
+- Security headers (CSP, HSTS, frame blocking, nosniff, referrer and permissions policy); all scripts moved to one file
+- Email hidden from bots
+- Revenue figure removed
+- mArtha: real app screenshots, screens gallery and lessons in my own words
+- SAFe POPM: Verify on Credly button and credential ID
+- Vercel Web Analytics
+- Site address changed to https://mvasani.vercel.app/
+
 ## V0.1 (28 Nov 2026)
 First public version, live at https://mvasani.vercel.app/
 
 - Personal hero with photo, name, intro and SAFe 6.0 POPM certification badge
 - About me section with an "At a glance" card
-- Impact highlights: ~20% revenue growth, 2.2x adoption, 65% faster processing, 6+ years
+- Impact highlights: 2.2x adoption, 65% faster processing, 6+ years
 - Three case studies: HR Messaging Suite, Time Tracking adoption, safe critical releases
 - AI projects: mArtha case study (idea to test release)
 - Interactive RICE prioritisation board with sample backlog items
