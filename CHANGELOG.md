@@ -3,6 +3,9 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
+## V0.3 (28 Nov 2026)
+- Tagline: "messy" changed to "complex"
+
 ## V0.2 (28 Nov 2026)
 - New colour scheme: 50% black, 30% white, 20% lime green
 - Premium motion: hero entrance, scroll reveals, number count-up, scroll progress line, hover effects (respects reduced motion)
