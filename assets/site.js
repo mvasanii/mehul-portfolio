@@ -1,0 +1,90 @@
+/* Mehul Vasani portfolio: interactions */
+(function(){
+  var IMP=[0.25,0.5,1,2,3];
+  var items=[
+    {n:"Bulk leave approval for managers",r:1200,i:3,c:80,e:2},
+    {n:"Payroll export in bank format",r:600,i:4,c:90,e:4},
+    {n:"Mobile check-in with geofence",r:3000,i:2,c:70,e:5},
+    {n:"Offboarding asset checklist",r:400,i:2,c:100,e:1},
+    {n:"Overtime policy rules engine",r:800,i:3,c:50,e:6}
+  ];
+  var body=document.getElementById('riceBody'), sel=document.getElementById('item');
+  var f={reach:document.getElementById('reach'),impact:document.getElementById('impact'),conf:document.getElementById('conf'),effort:document.getElementById('effort')};
+  var cur=0, last='';
+  function score(x){return x.r*IMP[x.i]*(x.c/100)/x.e}
+  function fmt(n){return Math.round(n).toLocaleString('en-IN')}
+  items.forEach(function(x,k){var o=document.createElement('option');o.value=k;o.textContent=x.n;sel.appendChild(o)});
+  function render(){
+    var order=items.map(function(x,k){return k}).sort(function(a,b){return score(items[b])-score(items[a])});
+    body.innerHTML=order.map(function(k,pos){var x=items[k];
+      var cls=(pos===0?'top ':'')+(k===cur?'sel':'');
+      return '<tr data-k="'+k+'" class="'+cls+'"><td><span class="rank">'+(pos+1)+'</span>'+x.n+'</td><td class="r">'+fmt(x.r)+'</td><td class="r">'+IMP[x.i]+'</td><td class="r">'+x.c+'%</td><td class="r">'+x.e+'</td><td class="score">'+fmt(score(x))+'</td></tr>'}).join('');
+    var key=order.join(',');
+    if(last && key!==last){var row=body.querySelector('tr[data-k="'+cur+'"]'); if(row){row.classList.add('flash'); setTimeout(function(){row.classList.remove('flash')},600)}}
+    last=key;
+  }
+  function labels(){var x=items[cur]; document.getElementById('reachV').textContent=fmt(x.r); document.getElementById('impactV').textContent=IMP[x.i]; document.getElementById('confV').textContent=x.c+'%'; document.getElementById('effortV').textContent=x.e}
+  function load(){var x=items[cur]; f.reach.value=x.r; f.impact.value=x.i; f.conf.value=x.c; f.effort.value=x.e; labels(); render()}
+  sel.addEventListener('change',function(){cur=+sel.value; load()});
+  Object.keys(f).forEach(function(key){f[key].addEventListener('input',function(){
+    var x=items[cur], v=parseFloat(f[key].value);
+    if(key==='reach')x.r=v; if(key==='impact')x.i=v; if(key==='conf')x.c=v; if(key==='effort')x.e=v;
+    labels(); render();
+  })});
+  load();
+
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var el=document.getElementById(btn.dataset.copy), t=el.textContent.trim();
+      var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1600)};
+      var fb=function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected'};
+      try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}
+    });
+  });
+})();
+
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+  // progress bar + active nav link
+  var bar = document.querySelector('.progress');
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav ul a'));
+  var secs = links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  function onScroll(){
+    var h = root.scrollHeight - innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
+    var cur = null;
+    secs.forEach(function(s){ if (s.getBoundingClientRect().top < innerHeight * .35) cur = s; });
+    links.forEach(function(a){ a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur.id); });
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  var nav = document.querySelector('nav'), mb = document.getElementById('menuBtn');
+  if (mb){ mb.addEventListener('click', function(){ var o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
+    links.forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); }); }); }
+  if (reduce || !('IntersectionObserver' in window)) return;
+  // scroll reveals
+  var targets = document.querySelectorAll('.sec-head, .case, .mini, .ai-card, .board, .pr, .ver, .grid3 > div, .cert, .contact, .about-copy, .about-me .onepager, .metrics');
+  root.classList.add('js');
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+  Array.prototype.forEach.call(targets, function(el, i){
+    el.classList.add('reveal');
+    if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); else io.observe(el);
+  });
+  // count-up for impact numbers (final values are already in the HTML)
+  var nums = document.querySelectorAll('.metric .num, .ai-stats b');
+  var io2 = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return; io2.unobserve(e.target);
+      var el = e.target, node = el.firstChild;
+      if (!node || node.nodeType !== 3) return;
+      var m = node.nodeValue.match(/^(~?)(\d+(?:\.\d+)?)(.*)$/); if (!m) return;
+      var end = parseFloat(m[2]), dec = (m[2].split('.')[1] || '').length, t0 = null;
+      function step(ts){ if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1200), v = end * (1 - Math.pow(1 - p, 3));
+        node.nodeValue = m[1] + v.toFixed(dec) + m[3]; if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }, {threshold:.6});
+  Array.prototype.forEach.call(nums, function(n){ io2.observe(n); });
+})();
