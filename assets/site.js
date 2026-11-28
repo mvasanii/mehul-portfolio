@@ -1,4 +1,10 @@
 /* Mehul Vasani portfolio: interactions */
+// Email is stored reversed and split so bots reading the HTML can't harvest it; it is rebuilt for real visitors.
+(function(){
+  var el = document.getElementById('email'); if (!el || !el.dataset.u) return;
+  var r = function(s){ return s.split('').reverse().join(''); };
+  el.textContent = r(el.dataset.u) + '\u0040' + r(el.dataset.d);
+})();
 (function(){
   var IMP=[0.25,0.5,1,2,3];
   var items=[
