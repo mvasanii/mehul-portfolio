@@ -458,6 +458,29 @@ nav ul a.active{color:#FAFAFA}
   .portrait img{margin-bottom:6px}
   .portrait{margin-bottom:32px}
 }
+
+/* ---------- V0.4: clear, distinct sections ---------- */
+section{padding-block:112px}
+.tone{--bg:#151515; --surface:#1D1D1D; --line:#2C2C2C; background:var(--bg); box-shadow:0 0 0 100vmax var(--bg); clip-path:inset(0 -100vmax)}
+.board-wrap{background:#000; border-top:1px solid #1F1F1F; border-bottom:1px solid #1F1F1F}
+.board-wrap > .wrap{padding-block:16px}
+.sec-head, .about-copy > .label, .about-copy > h2{position:relative}
+.sec-head{gap:14px; margin-bottom:48px; max-width:760px; padding-top:28px; border-top:1px solid var(--line)}
+.sec-head::before{content:""; position:absolute; left:0; top:-2px; width:72px; height:3px; background:var(--accent); border-radius:2px}
+.sec-head h2, .about-copy h2{font-size:clamp(2.2rem,5.2vw,3.6rem); line-height:1.04; letter-spacing:-.035em}
+.sec-head p{font-size:1.12rem; max-width:60ch}
+.label{display:inline-flex; align-items:center; gap:12px; font-size:.78rem}
+.snum{font:800 1rem/1 var(--display); letter-spacing:0; color:var(--black); background:var(--accent); padding:6px 9px; border-radius:7px; min-width:34px; text-align:center}
+.light .snum{color:#fff}
+.about-copy{padding-top:28px; border-top:1px solid var(--line); position:relative}
+.about-copy::before{content:""; position:absolute; left:0; top:-2px; width:72px; height:3px; background:var(--accent); border-radius:2px}
+.contact .snum{background:var(--black); color:var(--lime)}
+@media (max-width:760px){
+  section{padding-block:72px}
+  .sec-head{margin-bottom:32px}
+  .sec-head h2, .about-copy h2{font-size:clamp(2rem,9vw,2.6rem)}
+  .sec-head p{font-size:1rem}
+}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -506,7 +529,7 @@ nav ul a.active{color:#FAFAFA}
   <section id="about" class="about-me">
     <div class="about-grid">
       <div class="about-copy">
-        <span class="label">About me</span>
+        <span class="label"><b class="snum">01</b>About me</span>
         <h2>A little about who I am</h2>
         <p>I studied computer science in Nagpur and started my career in 2019 as a software engineer. Writing code taught me how systems really work, but I kept getting pulled towards the bigger questions: who is this for, and why does it matter?</p>
         <p>That curiosity moved me into product. Today I own HRMS modules at AIT Global, working with Sales, Engineering, Design, QA, DevOps and Compliance to ship things that hold up for large enterprise clients.</p>
@@ -535,7 +558,7 @@ nav ul a.active{color:#FAFAFA}
   </div>
 
   <section id="work" class="light">
-    <div class="sec-head"><span class="label">Case studies</span><h2>Three bets, and how they paid off</h2><p>Each one starts with the outcome. Open a case to see the problem, my decisions and what I learned.</p></div>
+    <div class="sec-head"><span class="label"><b class="snum">02</b>Case studies</span><h2>Three bets, and how they paid off</h2><p>Each one starts with the outcome. Open a case to see the problem, my decisions and what I learned.</p></div>
     <div class="cases">
 
       <article class="case">
@@ -614,8 +637,8 @@ nav ul a.active{color:#FAFAFA}
 </div>
 
 <div class="wrap">
-  <section id="ai" class="divider">
-    <div class="sec-head"><span class="label">AI projects</span><h2>Building products with AI, end to end</h2><p>Outside my day job, I use AI as my build team. I own the product thinking; AI helps me design, code, test and ship.</p></div>
+  <section id="ai" class="tone">
+    <div class="sec-head"><span class="label"><b class="snum">03</b>AI projects</span><h2>Building products with AI, end to end</h2><p>Outside my day job, I use AI as my build team. I own the product thinking; AI helps me design, code, test and ship.</p></div>
     <article class="ai-card">
       <div class="ai-top">
         <div>
@@ -759,7 +782,7 @@ nav ul a.active{color:#FAFAFA}
 
 <section class="board-wrap" id="rice" style="margin-left:calc(-1*max(16px, env(safe-area-inset-left,0px))); margin-right:calc(-1*max(16px, env(safe-area-inset-right,0px)))">
   <div class="wrap gut">
-    <div class="sec-head"><span class="label">How I prioritise</span><h2>Try my RICE board</h2><p>This is how I sequence a backlog. Pick an item, change its numbers, and watch the ranking update. The items are sample HRMS ideas, not a real roadmap.</p></div>
+    <div class="sec-head"><span class="label"><b class="snum">04</b>How I prioritise</span><h2>Try my RICE board</h2><p>This is how I sequence a backlog. Pick an item, change its numbers, and watch the ranking update. The items are sample HRMS ideas, not a real roadmap.</p></div>
     <div class="board">
       <div class="tablebox" tabindex="0" role="region" aria-label="RICE scores table">
         <table aria-label="RICE prioritisation example">
@@ -782,7 +805,7 @@ nav ul a.active{color:#FAFAFA}
 
 <div class="wrap">
   <section id="principles" class="light">
-    <div class="sec-head"><span class="label">Operating principles</span><h2>How I work</h2></div>
+    <div class="sec-head"><span class="label"><b class="snum">05</b>Operating principles</span><h2>How I work</h2><p>Four habits that guide every product decision I make.</p></div>
     <div class="principles">
       <div class="pr"><span class="n">P1</span><div><h3>Start with the problem, not the feature</h3><p>Discovery first. A clear problem statement saves more sprints than any estimate.</p></div></div>
       <div class="pr"><span class="n">P2</span><div><h3>Let data set the order</h3><p>RICE, pivots and usage numbers decide the sequence. Opinions are inputs, not tie-breakers.</p></div></div>
@@ -791,8 +814,8 @@ nav ul a.active{color:#FAFAFA}
     </div>
   </section>
 
-  <section id="changelog" class="divider">
-    <div class="sec-head"><span class="label">Experience</span><h2>My career journey</h2><p>From writing code to owning products. Each role taught me something I still use every day.</p></div>
+  <section id="changelog" class="tone">
+    <div class="sec-head"><span class="label"><b class="snum">06</b>Experience</span><h2>My career journey</h2><p>From writing code to owning products. Each role taught me something I still use every day.</p></div>
     <div class="log">
       <article class="ver now">
         <div class="vh"><span class="vtag">Product management &middot; now</span><span class="dates">May 2024 &ndash; Present</span></div>
@@ -829,8 +852,8 @@ nav ul a.active{color:#FAFAFA}
     </div>
   </section>
 
-  <section id="skills" class="light divider">
-    <div class="sec-head"><span class="label">Toolkit</span><h2>Certification, skills and recognition</h2></div>
+  <section id="skills" class="light">
+    <div class="sec-head"><span class="label"><b class="snum">07</b>Toolkit</span><h2>Certification, skills and recognition</h2><p>What I bring to a team, and how my work has been recognised.</p></div>
     <div class="cert" id="cert">
       <span class="seal" aria-hidden="true">SAFe<br>6.0<br>POPM</span>
       <div><span class="k">CERTIFICATION</span><h3>Certified SAFe&reg; 6.0 Product Owner / Product Manager</h3><p>Issued by Scaled Agile, Inc. Covers product ownership in the Scaled Agile Framework: PI planning, backlog refinement, writing features and stories, and delivering value across agile teams at scale.</p></div>
@@ -858,7 +881,7 @@ nav ul a.active{color:#FAFAFA}
 
   <section id="contact" style="padding-top:0">
     <div class="contact">
-      <div><span class="label">Contact</span><h2>Have a hard product problem? <em>Let's talk.</em></h2><p>I'm happy to talk about product roles, enterprise HRMS and B2B SaaS, or just compare notes on prioritisation.</p></div>
+      <div><span class="label"><b class="snum">08</b>Contact</span><h2>Have a hard product problem? <em>Let's talk.</em></h2><p>I'm happy to talk about product roles, enterprise HRMS and B2B SaaS, or just compare notes on prioritisation.</p></div>
       <div class="ways">
         <div class="way"><span class="k">Email</span><span class="v" id="email" data-u="inasavm" data-d="moc.evil">mvasani [at] live [dot] com</span><button type="button" data-copy="email">Copy</button></div>
         <div class="way"><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/mvasani/" target="_blank" rel="noopener">in/mvasani</a><span></span></div>

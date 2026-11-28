@@ -5,6 +5,7 @@ The current version is also shown in the site footer.
 
 ## V0.4 (28 Nov 2026)
 - New hero tagline: "Product professional with an engineer's mindset, focused on building solutions users love and businesses rely on."
+- Clearer sections: numbered labels (01 to 08), bigger headings with a one-line intro, lime marker line, more spacing, and alternating black, white and charcoal backgrounds
 
 ## V0.3 (28 Nov 2026)
 - Tagline: "messy" changed to "complex"
