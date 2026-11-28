@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mehul Vasani | Product Owner</title>
+<meta name="description" content="Mehul Vasani is a Product Owner in Pune, India, building enterprise HRMS products. Case studies, AI projects, experience and contact.">
+<meta name="author" content="Mehul Vasani">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mehul Vasani | Product Owner">
+<meta property="og:description" content="Product Owner building enterprise HRMS products. Case studies, AI projects and experience.">
+<meta property="og:image" content="assets/mehul.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: person-first dark hero with an "at a glance" card, then case studies, AI projects, a live RICE board and a career journey. */
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --ink:#121A24; --muted:#5A6575; --line:#DCE1E8;
+  --accent:#0B6B60; --accent-soft:#DDEFEA; --mark:#E39B2D; --mark-soft:#FBEBD2;
+  --band:#0E1620; --band-ink:#E9EEF3; --band-muted:#93A0B0; --band-line:#243142;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D131B; --surface:#141C26; --ink:#E6EBF1; --muted:#97A2B2; --line:#243040;
+  --accent:#4CC3B1; --accent-soft:#143330; --mark:#F0B455; --mark-soft:#3A2B14;
+  --band:#070B10; --band-ink:#E9EEF3; --band-muted:#93A0B0; --band-line:#1E2936; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D131B; --surface:#141C26; --ink:#E6EBF1; --muted:#97A2B2; --line:#243040;
+  --accent:#4CC3B1; --accent-soft:#143330; --mark:#F0B455; --mark-soft:#3A2B14;
+  --band:#070B10; --band-ink:#E9EEF3; --band-muted:#93A0B0; --band-line:#1E2936; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important; animation:none!important}}
+body{background:var(--bg); color:var(--ink); font:16px/1.65 var(--body)}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:#000000}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--mark); outline-offset:3px; border-radius:4px}
+.gut{padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px; margin:0 auto}
+h1,h2,h3,h4{font-family:var(--display); text-wrap:balance; margin:0; letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,3.6vw,2.5rem); font-weight:700; line-height:1.12}
+h3{font-size:1.25rem; font-weight:700; line-height:1.3}
+p{margin:0}
+.label{font:500 .74rem var(--mono); text-transform:uppercase; letter-spacing:.12em; color:var(--accent)}
+
+/* nav */
+nav{position:sticky; top:env(safe-area-inset-top,0px); z-index:6; background:#000000; color:#EDE9E3; border-bottom:1px solid #1E1E1E}
+nav .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:12px}
+.logo{font:800 1.05rem var(--display); color:#EDE9E3; text-decoration:none}
+.logo span{color:var(--mark)}
+nav ul{display:flex; gap:22px; list-style:none; margin:0; padding:0}
+nav ul a{color:#9C968D; text-decoration:none; font-size:.88rem; font-weight:500}
+nav ul a:hover{color:#FFFFFF}
+.navcta{font:600 .82rem var(--body); color:var(--band); background:var(--mark); padding:7px 14px; border-radius:7px; text-decoration:none; white-space:nowrap}
+@media (max-width:760px){nav ul{display:none}}
+
+/* hero band */
+.hero{background:var(--band); color:var(--band-ink)}
+.hero .wrap{display:grid; grid-template-columns:1.25fr 1fr; gap:48px; padding-block:64px 80px; align-items:start}
+.hero .wrap > *{min-width:0}
+.eyebrow{font:500 .78rem var(--mono); color:var(--band-muted); letter-spacing:.08em}
+.hero h1{font-size:clamp(2.5rem,6.4vw,4.6rem); font-weight:800; line-height:1; margin-top:18px}
+.hero h1 em{font-style:normal; color:var(--mark)}
+.hero .pitch{margin-top:22px; font-size:1.1rem; max-width:56ch; color:var(--band-ink)}
+.hero .pitch b{color:var(--mark); font-weight:600}
+.cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:8px; font:600 .95rem var(--body); text-decoration:none; cursor:pointer; border:1px solid var(--band-line); color:var(--band-ink); background:transparent}
+.btn.primary{background:var(--mark); border-color:var(--mark); color:var(--band)}
+.btn:hover{transform:translateY(-1px)}
+.trust{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:32px; font:500 .8rem var(--mono); color:var(--band-muted)}
+.trust span::before{content:"\25B8  "; color:var(--mark)}
+
+/* certification */
+.cert-badge{display:inline-flex; align-items:center; gap:14px; margin-top:28px; padding:12px 18px 12px 12px; border:1px solid var(--mark); border-radius:12px; background:rgba(227,155,45,.08); color:var(--band-ink); text-decoration:none; max-width:100%}
+.cert-badge > span:last-child{display:grid; gap:2px; min-width:0}
+.cert-badge small{font:500 .68rem var(--mono); letter-spacing:.1em; color:var(--mark)}
+.cert-badge small:last-child{color:var(--band-muted); letter-spacing:.04em}
+.cert-badge b{font:700 1rem/1.25 var(--display)}
+.seal{flex:none; display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:var(--mark); color:var(--band); font:700 .66rem/1.1 var(--mono); text-align:center; box-shadow:0 0 0 3px var(--band), 0 0 0 4px var(--mark)}
+.cert{display:grid; grid-template-columns:auto 1fr auto; gap:24px; align-items:center; padding:24px 28px; border-radius:16px; background:var(--band); color:var(--band-ink); margin-bottom:40px}
+.cert > *{min-width:0}
+.cert .seal{width:76px; height:76px; font-size:.8rem}
+.cert .k{font:500 .72rem var(--mono); letter-spacing:.12em; color:var(--mark)}
+.cert h3{font-size:clamp(1.2rem,2.6vw,1.6rem); margin-top:4px}
+.cert p{color:var(--band-muted); font-size:.92rem; margin-top:6px; max-width:62ch}
+.cert .yr{font:800 2rem var(--display); color:var(--mark)}
+@media (max-width:720px){.cert{grid-template-columns:1fr; gap:14px; padding:22px 20px} .cert .yr{font-size:1.4rem}}
+
+/* personal hero: fixed dark look so the photo's black background blends in */
+.phero{background:#000000; color:#EDE9E3; overflow:hidden}
+.phero .wrap{display:grid; grid-template-columns:1.15fr 1fr; gap:40px; align-items:center; padding-block:56px 0; min-height:560px}
+.phero .wrap > *{min-width:0}
+.phero-text{padding-bottom:64px}
+.hello{font:500 1.1rem var(--body); color:#9C968D}
+.bigname{font:800 clamp(3.4rem,9vw,6.8rem)/.92 var(--display); letter-spacing:-.045em; margin-top:8px; color:#F4F0EA}
+.bigname span{color:#E3B26A}
+.roleline{margin-top:20px; font:600 clamp(1.05rem,2.2vw,1.3rem) var(--display); color:#B5AFA6}
+.roleline b{color:#E3B26A}
+.tagline{margin-top:16px; font-size:1.12rem; max-width:48ch; color:#D9D4CC}
+.pbtn{display:inline-flex; align-items:center; padding:12px 20px; border-radius:999px; font:600 .95rem var(--body); text-decoration:none; border:1px solid #3A3631; color:#EDE9E3; background:transparent}
+.pbtn.primary{background:#E3B26A; border-color:#E3B26A; color:#151109}
+.pbtn.ghost{border-color:transparent; color:#E3B26A}
+.pbtn:hover{transform:translateY(-1px)}
+.phero .cert-badge{color:#EDE9E3; background:rgba(227,178,106,.08); border-color:#E3B26A}
+.phero .cert-badge small{color:#E3B26A}
+.phero .cert-badge small:last-child{color:#9C968D}
+.phero .seal{background:#E3B26A; color:#151109; box-shadow:0 0 0 3px #000000, 0 0 0 4px #E3B26A}
+.portrait{position:relative; margin:0; align-self:end; justify-self:center; width:min(100%,520px)}
+.portrait img{display:block; width:100%; max-width:100%; height:auto; -webkit-mask-image:radial-gradient(ellipse 70% 80% at 50% 45%, #000 60%, transparent 100%); mask-image:radial-gradient(ellipse 70% 80% at 50% 45%, #000 60%, transparent 100%)}
+.tag{position:absolute; display:inline-flex; align-items:center; gap:8px; background:rgba(20,20,20,.82); backdrop-filter:blur(6px); border:1px solid #2E2B27; color:#EDE9E3; border-radius:999px; padding:8px 14px; font:600 .82rem var(--body); white-space:nowrap}
+.t1{left:2%; top:22%}
+.t2{right:0; top:48%}
+.t3{left:6%; bottom:14%}
+.live{width:8px; height:8px; border-radius:50%; background:#4CC3B1; box-shadow:0 0 0 4px rgba(76,195,177,.2)}
+@media (max-width:880px){.phero .wrap{grid-template-columns:1fr; gap:0; padding-block:24px 0; min-height:0} .portrait{order:-1; width:min(100%,360px)} .phero-text{padding-bottom:56px} .bigname{font-size:clamp(3rem,15vw,4.6rem)}}
+@media (max-width:480px){.tag{font-size:.74rem; padding:6px 10px} .t2{right:0}}
+.about-me{padding-top:24px}
+.about-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:start}
+.about-grid > *{min-width:0}
+.about-copy{display:grid; gap:14px}
+.about-copy p{max-width:62ch}
+.trust-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px}
+.trust-row span{font:500 .8rem var(--mono); padding:5px 10px; border-radius:6px; background:var(--accent-soft); color:var(--accent)}
+.about-me .onepager{color:var(--band-ink)}
+@media (max-width:880px){.about-grid{grid-template-columns:1fr; gap:32px}}
+.metrics{margin-top:0}
+
+/* one-pager card */
+.onepager{background:color-mix(in srgb, var(--band) 70%, #1b2735); border:1px solid var(--band-line); border-radius:14px; font-family:var(--mono); font-size:.84rem; overflow:hidden}
+.op-head{display:flex; justify-content:space-between; gap:10px; padding:12px 16px; border-bottom:1px solid var(--band-line); color:var(--band-muted)}
+.op-head b{color:var(--band-ink); font-weight:600}
+.op-row{display:grid; grid-template-columns:100px 1fr; gap:12px; padding:10px 16px; border-bottom:1px dashed var(--band-line)}
+.op-row:last-child{border-bottom:0}
+.op-row dt{color:var(--band-muted); text-transform:uppercase; letter-spacing:.08em; font-size:.72rem; line-height:1.9}
+.op-row dd{margin:0; color:var(--band-ink); font-family:var(--body); font-size:.92rem; min-width:0}
+.pill{display:inline-flex; align-items:center; gap:6px; font:600 .74rem var(--mono); padding:2px 8px; border-radius:999px; background:rgba(76,195,177,.18); color:#7FE0CF; margin-right:4px}
+.pill::before{content:""; width:7px; height:7px; border-radius:50%; background:#4CC3B1}
+@media (max-width:880px){.hero .wrap{grid-template-columns:1fr; gap:36px}}
+@media (max-width:420px){.op-row{grid-template-columns:1fr; gap:2px}}
+
+/* metrics strip */
+.metrics{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); background:var(--surface); border:1px solid var(--line); border-radius:14px; margin-top:-40px; position:relative; overflow:hidden}
+.metric{padding:22px 20px; display:grid; gap:6px; align-content:start}
+.metric + .metric{border-left:1px solid var(--line)}
+.metric .num{font:800 2.2rem/1 var(--display); letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.metric .num small{font-size:1rem; color:var(--muted); font-weight:600}
+.metric .what{font-size:.86rem; color:var(--muted); line-height:1.45}
+@media (max-width:820px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))} .metric:nth-child(3){border-left:0} .metric:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:420px){.metrics{grid-template-columns:1fr} .metric + .metric{border-left:0; border-top:1px solid var(--line)}}
+
+section{padding-block:80px}
+.sec-head{display:grid; gap:10px; margin-bottom:36px; max-width:680px}
+.sec-head p{color:var(--muted)}
+
+/* case studies */
+.cases{display:grid; gap:24px}
+.case{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.case-top{display:grid; grid-template-columns:1fr auto; gap:20px; padding:28px 28px 22px; align-items:start}
+.case-top > *{min-width:0}
+.kicker{font:500 .74rem var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
+.case h3{font-size:clamp(1.35rem,2.6vw,1.75rem); margin-top:6px}
+.impact{text-align:right; display:grid; gap:2px}
+.impact .big{font:800 2rem/1 var(--display); color:var(--accent); letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.impact .cap{font-size:.8rem; color:var(--muted); max-width:18ch; justify-self:end}
+.tldr{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line); margin:0}
+.tldr div{padding:16px 28px; display:grid; gap:4px; min-width:0; align-content:start}
+.tldr div + div{border-left:1px solid var(--line)}
+.tldr dt{font:500 .7rem var(--mono); text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.tldr dd{margin:0; font-size:.94rem}
+.case details{border-top:1px solid var(--line)}
+.case summary{cursor:pointer; list-style:none; padding:14px 28px; font:600 .88rem var(--body); color:var(--accent); display:flex; justify-content:space-between; align-items:center}
+.case summary::-webkit-details-marker{display:none}
+.case summary::after{content:"+"; font:500 1.2rem var(--mono)}
+.case details[open] summary::after{content:"\2212"}
+.story{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 40px; padding:6px 28px 28px}
+.story > div{min-width:0}
+.story h4{font:600 .74rem var(--mono); text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:6px}
+.story p, .story li{font-size:.95rem}
+.story ul{margin:0; padding-left:18px; display:grid; gap:4px}
+.story li::marker{color:var(--accent)}
+.story .full{grid-column:1/-1; background:var(--mark-soft); border-radius:10px; padding:14px 16px}
+@media (max-width:720px){.case-top{grid-template-columns:1fr; padding:22px 20px 18px} .impact{text-align:left} .impact .cap{justify-self:start}
+  .tldr{grid-template-columns:1fr} .tldr div + div{border-left:0; border-top:1px solid var(--line)} .tldr div{padding:14px 20px}
+  .story{grid-template-columns:1fr; padding:6px 20px 22px} .case summary{padding:14px 20px}}
+.minis{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:24px}
+.mini{border:1px solid var(--line); border-radius:12px; padding:20px; display:grid; gap:8px; align-content:start}
+.mini .out{font:700 1rem var(--display); color:var(--accent)}
+.mini p.d{font-size:.9rem; color:var(--muted)}
+@media (max-width:820px){.minis{grid-template-columns:1fr}}
+
+/* AI projects */
+.ai-card{background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden}
+.ai-top{display:grid; grid-template-columns:1.2fr 1fr; gap:32px; padding:32px}
+.ai-top > *{min-width:0}
+.ai-badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+.ai-badge{font:600 .72rem var(--mono); padding:3px 9px; border-radius:6px; background:var(--accent-soft); color:var(--accent)}
+.ai-badge.alt{background:var(--mark-soft); color:var(--ink)}
+.ai-name{font:800 clamp(2rem,4.4vw,3rem)/1 var(--display); letter-spacing:-.03em; margin-top:8px}
+.ai-name span{color:var(--accent)}
+.ai-top p.lead{margin-top:14px; color:var(--muted); max-width:52ch}
+.ai-facts{display:grid; grid-template-columns:1fr 1fr; margin:0; border:1px solid var(--line); border-radius:12px; align-self:start}
+.ai-facts div{padding:14px 16px; display:grid; gap:4px; min-width:0}
+.ai-facts div:nth-child(odd){border-right:1px solid var(--line)}
+.ai-facts div:nth-child(n+3){border-top:1px solid var(--line)}
+.ai-facts dt{font:500 .7rem var(--mono); text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.ai-facts dd{margin:0; font-size:.92rem}
+.tbd{color:var(--muted); font-style:italic}
+.journey{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:1px solid var(--line)}
+.stage{padding:20px; display:grid; gap:6px; align-content:start; position:relative; min-width:0}
+.stage + .stage{border-left:1px solid var(--line)}
+.stage .st{font:600 .72rem var(--mono); color:var(--accent); text-transform:uppercase; letter-spacing:.1em}
+.stage h4{font-size:1rem}
+.stage p{font-size:.88rem; color:var(--muted)}
+@media (max-width:900px){.ai-top{grid-template-columns:1fr; padding:24px 20px} .journey{grid-template-columns:1fr} .stage + .stage{border-left:0; border-top:1px solid var(--line)}}
+.ai-more{margin-top:16px; border:1px dashed var(--line); border-radius:12px; padding:18px 20px; color:var(--muted); font-size:.92rem}
+.ai-top .lead{color:var(--ink)!important; font-style:normal}
+.ai-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+.ai-cta a{font:600 .9rem var(--body); padding:10px 16px; border-radius:8px; text-decoration:none; border:1px solid var(--line); color:var(--ink)}
+.ai-cta a.go{background:var(--accent); border-color:var(--accent); color:var(--surface)}
+.ai-visual{display:grid; grid-template-columns:150px 1fr; gap:20px; align-items:center; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:18px}
+.ai-visual > *{min-width:0}
+.ai-visual svg{width:150px; height:150px; max-width:100%}
+.donut-legend{display:grid; gap:8px; font-size:.85rem}
+.donut-legend span{display:flex; align-items:center; gap:8px}
+.donut-legend i{width:10px; height:10px; border-radius:3px; display:inline-block}
+.ai-visual .cap{grid-column:1/-1; font:500 .72rem var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
+@media (max-width:420px){.ai-visual{grid-template-columns:1fr; justify-items:center}}
+.ai-stats{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:1px solid var(--line)}
+.ai-stats div{padding:18px 20px; display:grid; gap:4px; align-content:start; min-width:0}
+.ai-stats div + div{border-left:1px solid var(--line)}
+.ai-stats b{font:800 1.6rem/1 var(--display); letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.ai-stats span{font-size:.8rem; color:var(--muted); line-height:1.4}
+@media (max-width:900px){.ai-stats{grid-template-columns:repeat(2,minmax(0,1fr))} .ai-stats div + div{border-left:0} .ai-stats div{border-top:1px solid var(--line)} .ai-stats div:nth-child(-n+2){border-top:0} .ai-stats div:nth-child(even){border-left:1px solid var(--line)}}
+.ai-body{display:grid; gap:0; border-top:1px solid var(--line)}
+.ai-block{padding:26px 32px; display:grid; gap:14px}
+.ai-block + .ai-block{border-top:1px solid var(--line)}
+.ai-block h4{font:600 .74rem var(--mono); text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.ai-block p{max-width:72ch; font-size:.95rem}
+.two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px}
+.two > div{min-width:0; display:grid; gap:8px; align-content:start}
+.two ul{margin:0; padding-left:18px; display:grid; gap:6px; font-size:.95rem}
+.two li::marker{color:var(--accent)}
+.dec{overflow-x:auto; border:1px solid var(--line); border-radius:10px}
+.dec table{min-width:640px; font-size:.88rem}
+.dec th{color:var(--muted); border-bottom:1px solid var(--line); background:var(--bg)}
+.dec td{border-bottom:1px solid var(--line); vertical-align:top}
+.dec td:first-child{font-weight:600}
+.tl{display:grid; gap:0; border-left:2px solid var(--line); margin-left:4px}
+.tl div{display:grid; grid-template-columns:130px 1fr; gap:14px; padding:6px 0 6px 18px; position:relative; font-size:.92rem}
+.tl div::before{content:""; position:absolute; left:-6px; top:13px; width:10px; height:10px; border-radius:50%; background:var(--surface); border:2px solid var(--accent)}
+.tl div.next::before{border-color:var(--muted); border-style:dashed}
+.tl time{font:500 .8rem/1.9 var(--mono); color:var(--muted); font-variant-numeric:tabular-nums}
+.tl b{font-weight:600}
+.flow{display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:.86rem}
+.flow span{padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg)}
+.flow em{font-style:normal; color:var(--accent); font-family:var(--mono)}
+.honest{background:var(--mark-soft); border-radius:10px; padding:14px 16px; font-size:.93rem}
+@media (max-width:760px){.ai-block{padding:22px 20px} .two{grid-template-columns:1fr} .tl div{grid-template-columns:1fr; gap:0}}
+
+/* RICE board */
+.board-wrap{background:var(--band); color:var(--band-ink)}
+.board-wrap .sec-head p{color:var(--band-muted)}
+.board-wrap .label{color:var(--mark)}
+.board{display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:28px}
+.board > *{min-width:0}
+.tablebox{overflow-x:auto; border:1px solid var(--band-line); border-radius:12px}
+table{width:100%; border-collapse:collapse; font-size:.9rem; min-width:580px}
+th{font:500 .7rem var(--mono); text-transform:uppercase; letter-spacing:.1em; color:var(--band-muted); text-align:left; padding:12px 14px; border-bottom:1px solid var(--band-line)}
+td{padding:12px 14px; border-bottom:1px solid var(--band-line); font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td.score{font:700 1rem var(--mono); color:var(--mark)}
+th.r, td.r, td.score{text-align:right}
+.rank{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:6px; background:var(--band-line); font:600 .78rem var(--mono); margin-right:10px}
+tr.top .rank{background:var(--mark); color:var(--band)}
+tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--mark)}
+tr.flash{background:rgba(227,155,45,.14)}
+.ctrl{border:1px solid var(--band-line); border-radius:12px; padding:20px; display:grid; gap:16px; align-content:start}
+.ctrl label{display:grid; gap:6px; font-size:.86rem}
+.ctrl .row{display:flex; justify-content:space-between; gap:8px}
+.ctrl .row b{font:600 .86rem var(--mono); color:var(--mark)}
+.ctrl select, .ctrl input{width:100%; accent-color:var(--mark)}
+.ctrl select{background:var(--band); color:var(--band-ink); border:1px solid var(--band-line); border-radius:8px; padding:8px; font:inherit}
+.formula{font:500 .82rem var(--mono); color:var(--band-muted); border-top:1px dashed var(--band-line); padding-top:14px}
+.note{font-size:.82rem; color:var(--band-muted)}
+@media (max-width:900px){.board{grid-template-columns:1fr}}
+
+/* principles */
+.principles{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid var(--line)}
+.pr{padding:24px 0; border-bottom:1px solid var(--line); display:grid; grid-template-columns:44px 1fr; gap:12px}
+.pr > div{min-width:0}
+.pr:nth-child(odd){padding-right:32px}
+.pr:nth-child(even){padding-left:32px; border-left:1px solid var(--line)}
+.pr .n{font:600 .8rem/1.9 var(--mono); color:var(--accent)}
+.pr h3{font-size:1.1rem; margin-bottom:6px}
+.pr p{color:var(--muted); font-size:.95rem}
+@media (max-width:760px){.principles{grid-template-columns:1fr} .pr:nth-child(odd){padding-right:0} .pr:nth-child(even){padding-left:0; border-left:0}}
+
+/* changelog */
+.log{display:grid; border-left:2px solid var(--line); margin-left:6px}
+.ver{position:relative; padding:0 0 44px 32px}
+.ver:last-child{padding-bottom:0}
+.ver::before{content:""; position:absolute; left:-8px; top:6px; width:14px; height:14px; border-radius:50%; background:var(--bg); border:2px solid var(--muted)}
+.ver.now::before{border-color:var(--accent); background:var(--accent); box-shadow:0 0 0 5px var(--accent-soft)}
+.vh{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 14px}
+.vtag{font:600 .8rem var(--mono); padding:3px 9px; border-radius:6px; background:var(--accent-soft); color:var(--accent)}
+.ver:not(.now) .vtag{background:var(--surface); border:1px solid var(--line); color:var(--muted)}
+.ver .dates{font:500 .82rem var(--mono); color:var(--muted)}
+.ver h3{margin-top:10px}
+.ver .org{color:var(--muted); font-weight:500}
+.ver ul{margin:12px 0 0; padding:0; list-style:none; display:grid; gap:8px; max-width:72ch}
+.ver li{display:grid; grid-template-columns:76px 1fr; gap:10px; font-size:.95rem; align-items:start}
+.ver li i{font:600 .66rem/1 var(--mono); font-style:normal; text-transform:uppercase; letter-spacing:.06em; padding:5px 0; border-radius:4px; text-align:center; margin-top:3px}
+i.added{background:var(--accent-soft); color:var(--accent)}
+i.improved{background:var(--mark-soft); color:var(--ink)}
+i.shipped{background:var(--surface); border:1px solid var(--line); color:var(--ink)}
+
+/* skills + recognition */
+.grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px}
+.grid3 > div{min-width:0}
+.grid3 h3{font-size:1rem; margin-bottom:14px}
+.chips{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px}
+.chip{font-size:.84rem; padding:4px 11px; border:1px solid var(--line); border-radius:999px; background:var(--surface)}
+.list{display:grid; border-top:1px solid var(--line)}
+.list .row{display:grid; grid-template-columns:1fr auto; gap:14px; padding-block:12px; border-bottom:1px solid var(--line); align-items:baseline}
+.list .row > div{min-width:0}
+.list b{font-weight:600; display:block; font-size:.95rem}
+.list span{color:var(--muted); font-size:.86rem}
+.list time{font:500 .8rem var(--mono); color:var(--muted); white-space:nowrap}
+@media (max-width:860px){.grid3{grid-template-columns:1fr; gap:32px}}
+.divider{border-top:1px solid var(--line)}
+
+/* contact */
+.contact{background:var(--band); color:var(--band-ink); border-radius:18px; padding:clamp(28px,5vw,56px); display:grid; grid-template-columns:1.1fr 1fr; gap:32px; align-items:end}
+.contact > *{min-width:0}
+.contact h2{font-size:clamp(2rem,5vw,3.2rem)}
+.contact h2 em{font-style:normal; color:var(--mark)}
+.contact p{color:var(--band-muted); margin-top:12px; max-width:48ch}
+.contact .label{color:var(--mark)}
+.ways{display:grid; gap:10px}
+.way{display:grid; grid-template-columns:76px minmax(0,1fr) auto; gap:12px; align-items:center; border:1px solid var(--band-line); border-radius:10px; padding:12px 14px}
+.way .k{font:500 .7rem var(--mono); text-transform:uppercase; letter-spacing:.1em; color:var(--band-muted)}
+.way .v{font-weight:600; overflow-wrap:anywhere; user-select:all; color:var(--band-ink); text-decoration:none}
+.way button{background:var(--mark); color:var(--band); border:0; border-radius:6px; padding:5px 10px; font:600 .76rem var(--mono); cursor:pointer}
+@media (max-width:820px){.contact{grid-template-columns:1fr}}
+footer{padding-block:28px 48px; color:var(--muted); font-size:.85rem; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<nav class="gut"><div class="wrap">
+  <a class="logo" href="#top">mehul<span>.</span>vasani</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Case studies</a></li>
+    <li><a href="#ai">AI projects</a></li>
+    <li><a href="#rice">How I prioritise</a></li>
+    <li><a href="#principles">Principles</a></li>
+    <li><a href="#changelog">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+  <a class="navcta" href="#contact">Contact</a>
+</div></nav>
+
+<header class="phero gut" id="top"><div class="wrap">
+  <div class="phero-text">
+    <p class="hello">Hello, I'm</p>
+    <h1 class="bigname">Mehul<br>Vasani<span>.</span></h1>
+    <p class="roleline">Product Owner &middot; Senior Product Analyst at <b>AIT Global</b></p>
+    <p class="tagline">I love taking messy, real-world problems and turning them into simple products people actually use. Engineer at heart, product person by choice.</p>
+    <div class="cta">
+      <a class="pbtn primary" href="#work">View my work</a>
+      <a class="pbtn" href="#contact">Get in touch</a>
+      <a class="pbtn ghost" href="https://www.linkedin.com/in/mvasani/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+    </div>
+    <a class="cert-badge" href="#cert" aria-label="Certified SAFe 6.0 Product Owner / Product Manager, Scaled Agile, 2025">
+      <span class="seal" aria-hidden="true">SAFe<br>6.0</span>
+      <span><small>CERTIFIED</small><b>SAFe&reg; 6.0 Product Owner / Product Manager</b><small>POPM &middot; Scaled Agile, Inc. &middot; 2025</small></span>
+    </a>
+  </div>
+  <figure class="portrait">
+    <img src="assets/mehul.jpg" alt="Mehul Vasani in a beige suit and black shirt" width="900" height="900">
+    <figcaption class="tag t1"><span class="live"></span>Based in Pune, India</figcaption>
+    <span class="tag t2">6+ years in tech &amp; product</span>
+    <span class="tag t3">Best Client Partner 2026</span>
+  </figure>
+</div></header>
+
+<main class="gut">
+<div class="wrap">
+  <section id="about" class="about-me">
+    <div class="about-grid">
+      <div class="about-copy">
+        <span class="label">About me</span>
+        <h2>A little about who I am</h2>
+        <p>I studied computer science in Nagpur and started my career in 2019 as a software engineer. Writing code taught me how systems really work, but I kept getting pulled towards the bigger questions: who is this for, and why does it matter?</p>
+        <p>That curiosity moved me into product. Today I own HRMS modules at AIT Global, working with Sales, Engineering, Design, QA, DevOps and Compliance to ship things that hold up for large enterprise clients.</p>
+        <p>I also enjoy teaching, and won a Best Trainer award for it. Outside work, I build my own tools. My latest is <a href="#ai">mArtha</a>, a money-planning app I built for myself with AI.</p>
+        <div class="trust-row"><span>Best Client Partner 2026</span><span>2&times; GEM of the Month</span><span>Best Trainer award</span></div>
+      </div>
+      <aside class="onepager" aria-label="Mehul at a glance">
+        <div class="op-head"><b>AT A GLANCE</b><span>Pune, India</span></div>
+        <dl style="margin:0">
+          <div class="op-row"><dt>Now</dt><dd><span class="pill">Current</span>Senior Product Analyst, AIT Global</dd></div>
+          <div class="op-row"><dt>What I do</dt><dd>Turn complex business and compliance needs into clear, buildable product scope.</dd></div>
+          <div class="op-row"><dt>Strengths</dt><dd>Discovery, backlog prioritisation, MVP scoping, safe releases</dd></div>
+          <div class="op-row"><dt>Domain</dt><dd>HRMS: Core HR, Time &amp; Attendance, Payroll</dd></div>
+          <div class="op-row"><dt>Certified</dt><dd>SAFe&reg; 6.0 POPM (2025)</dd></div>
+          <div class="op-row"><dt>Studied</dt><dd>MCA, RCOEM Nagpur</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <div class="metrics" aria-label="Impact highlights">
+    <div class="metric"><span class="num">~20<small>%</small></span><span class="what">Revenue growth in one quarter from the HR Messaging Suite upsell</span></div>
+    <div class="metric"><span class="num">2.2<small>&times;</small></span><span class="what">Time Tracking active users, 50 to 110 in one month</span></div>
+    <div class="metric"><span class="num">65<small>%</small></span><span class="what">Faster backend processing in a GPTW product</span></div>
+    <div class="metric"><span class="num">6<small>+ yrs</small></span><span class="what">Across engineering, product coordination and ownership</span></div>
+  </div>
+
+  <section id="work">
+    <div class="sec-head"><span class="label">Case studies</span><h2>Three bets, and how they paid off</h2><p>Each one starts with the outcome. Open a case to see the problem, my decisions and what I learned.</p></div>
+    <div class="cases">
+
+      <article class="case">
+        <div class="case-top">
+          <div><p class="kicker">NIRAXO HRMS &middot; Monetisation &middot; AIT Global</p><h3>HR Messaging Suite: an upsell that also stopped churn</h3></div>
+          <div class="impact"><span class="big">~20%</span><span class="cap">revenue growth in one quarter</span></div>
+        </div>
+        <dl class="tldr">
+          <div><dt>Problem</dt><dd>Sales needed a strong reason for enterprise clients to move to higher-tier plans.</dd></div>
+          <div><dt>My role</dt><dd>Product owner and launch lead</dd></div>
+          <div><dt>Outcome</dt><dd>Clients upgraded, and key enterprise accounts were retained.</dd></div>
+        </dl>
+        <details>
+          <summary>Read the full case</summary>
+          <div class="story">
+            <div><h4>Context</h4><p>NIRAXO serves enterprise HR teams across web and mobile. Tier upgrades depended on clear, premium value that Sales could pitch.</p></div>
+            <div><h4>What I did</h4><ul><li>Defined scope and MVP for a premium HR messaging feature set</li><li>Aligned Sales, Engineering, Design and QA on one launch plan</li><li>Shaped it so Sales could position it as a higher-tier capability</li></ul></div>
+            <div><h4>Key decision</h4><p>Build it as a tier-gated suite, not a free add-on, so it created a clear upgrade path while still giving at-risk accounts a reason to stay.</p></div>
+            <div><h4>Result</h4><ul><li>~20% revenue growth in one quarter</li><li>Churn prevented for key enterprise accounts</li></ul></div>
+            <div class="full"><h4>What I learned</h4><p>A feature becomes a business lever only when Sales can explain it in one line. Packaging is part of product work.</p></div>
+          </div>
+        </details>
+      </article>
+
+      <article class="case">
+        <div class="case-top">
+          <div><p class="kicker">NIRAXO HRMS &middot; Adoption &middot; AIT Global</p><h3>Time Tracking: doubling active users in the first month</h3></div>
+          <div class="impact"><span class="big">50&rarr;110</span><span class="cap">active users in one month</span></div>
+        </div>
+        <dl class="tldr">
+          <div><dt>Problem</dt><dd>A new module is only valuable if people actually use it after rollout.</dd></div>
+          <div><dt>My role</dt><dd>Co-owner of Time &amp; Attendance</dd></div>
+          <div><dt>Outcome</dt><dd>Active users grew 2.2&times; during the early rollout.</dd></div>
+        </dl>
+        <details>
+          <summary>Read the full case</summary>
+          <div class="story">
+            <div><h4>Context</h4><p>Time Tracking covers attendance, regularisation, leave and overtime: the daily workflows every employee and HR admin touches.</p></div>
+            <div><h4>What I did</h4><ul><li>Owned backlog and requirements for the attendance flows</li><li>Tracked active users as the main rollout metric</li><li>Prioritised fixes and improvements during early rollout</li></ul></div>
+            <div><h4>Key decision</h4><p>Measure success by active users, not by features shipped, and let that number drive what went into the next sprints.</p></div>
+            <div><h4>Result</h4><ul><li>Active users from 50 to 110 within one month</li></ul></div>
+            <div class="full"><h4>What I learned</h4><p>The weeks right after launch matter as much as the launch. A clear adoption metric keeps the whole team focused.</p></div>
+          </div>
+        </details>
+      </article>
+
+      <article class="case">
+        <div class="case-top">
+          <div><p class="kicker">NIRAXO HRMS &middot; Release management &middot; AIT Global</p><h3>Shipping critical HR releases without breaking trust</h3></div>
+          <div class="impact"><span class="big">Staged</span><span class="cap">rollouts with rollback plans</span></div>
+        </div>
+        <dl class="tldr">
+          <div><dt>Problem</dt><dd>In HR software, a bad release hurts clients' employees, not just a dashboard.</dd></div>
+          <div><dt>My role</dt><dd>Release lead</dd></div>
+          <div><dt>Outcome</dt><dd>Critical releases shipped with stability and compliance protected.</dd></div>
+        </dl>
+        <details>
+          <summary>Read the full case</summary>
+          <div class="story">
+            <div><h4>Context</h4><p>Modules like Onboarding, Offboarding and Payroll handle access and sensitive data, where mistakes are costly.</p></div>
+            <div><h4>What I did</h4><ul><li>Planned staged rollouts so changes reached a small group first</li><li>Made sure a rollback path was ready for critical releases</li><li>Coordinated Engineering, QA, DevOps and Compliance</li></ul></div>
+            <div><h4>Trade-off</h4><p>Staged rollouts are slower than a big-bang release. I chose a little speed for a lot of safety, because trust is the product in enterprise HR.</p></div>
+            <div><h4>Result</h4><ul><li>Stable, compliant releases</li><li>Onboarding and Offboarding delivered end to end with secure access lifecycle management</li></ul></div>
+            <div class="full"><h4>What I learned</h4><p>Release planning is a product decision. How something ships matters as much as what ships.</p></div>
+          </div>
+        </details>
+      </article>
+    </div>
+
+    <div class="minis">
+      <div class="mini"><p class="kicker">Lighthouse Infosystem</p><h3>WMA configurable platform</h3><p class="out">ERP, CRM and HRMS from one base</p><p class="d">Helped turn backend architecture into a configurable platform for clients in manufacturing, steel and solar energy.</p></div>
+      <div class="mini"><p class="kicker">Great Place IT</p><h3>Backend performance</h3><p class="out">Up to 65% faster processing</p><p class="d">Optimised backend processing for a product used by Great Place to Work organisations.</p></div>
+      <div class="mini"><p class="kicker">Great Place IT</p><h3>Feedback modules</h3><p class="out">Higher engagement</p><p class="d">Built feedback features that clearly improved engagement and client response rates.</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section id="ai" class="divider">
+    <div class="sec-head"><span class="label">AI projects</span><h2>Building products with AI, end to end</h2><p>Outside my day job, I use AI as my build team. I own the product thinking; AI helps me design, code, test and ship.</p></div>
+    <article class="ai-card">
+      <div class="ai-top">
+        <div>
+          <p class="kicker">Personal product &middot; Idea to live test release &middot; Nov 2026</p>
+          <h3 class="ai-name">m<span>A</span>rtha</h3>
+          <div class="ai-badges"><span class="ai-badge">Mastermind Your Money</span><span class="ai-badge alt">Built with Claude</span><span class="ai-badge alt">Solo PM + builder</span></div>
+          <p class="lead">A free web app for people in India to plan a monthly budget, record what they actually spend, save and invest, and see on one dashboard what is left and where to improve.</p>
+          <div class="ai-cta"><a class="go" href="https://marthaa.vercel.app" target="_blank" rel="noopener">Try the app tour</a><a href="#martha-story">Read the case study</a></div>
+        </div>
+        <div class="ai-visual" aria-label="Illustration of the mArtha money donut">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Donut showing Needs, Wants, Investments and savings left">
+            <circle cx="60" cy="60" r="44" fill="none" stroke="var(--line)" stroke-width="16"/>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="var(--accent)" stroke-width="16" stroke-dasharray="124.4 276.5" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="var(--mark)" stroke-width="16" stroke-dasharray="55.3 276.5" stroke-dashoffset="-124.4" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="var(--muted)" stroke-width="16" stroke-dasharray="55.3 276.5" stroke-dashoffset="-179.7" transform="rotate(-90 60 60)"/>
+            <text x="60" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="var(--muted)">SAVINGS LEFT</text>
+            <text x="60" y="72" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="var(--ink)">&#8377;14,500</text>
+          </svg>
+          <div class="donut-legend">
+            <span><i style="background:var(--accent)"></i>Needs</span>
+            <span><i style="background:var(--mark)"></i>Wants</span>
+            <span><i style="background:var(--muted)"></i>Investments (SIPs)</span>
+            <span><i style="background:var(--line)"></i>Savings left, carried to next month</span>
+          </div>
+          <span class="cap">Illustration with sample numbers</span>
+        </div>
+      </div>
+
+      <div class="ai-stats" aria-label="mArtha build results">
+        <div><b>~3 days</b><span>from first idea to a tested app</span></div>
+        <div><b>14</b><span>versions shipped, V1.0 to V1.14</span></div>
+        <div><b>37</b><span>user stories in 11 epics, MoSCoW-ranked</span></div>
+        <div><b>69</b><span>automated tests (57 unit, 12 browser)</span></div>
+        <div><b>&#8377;0</b><span>running cost beyond Claude Pro</span></div>
+      </div>
+
+      <div class="journey" aria-label="mArtha from thought to launch">
+        <div class="stage"><span class="st">01 Thought</span><h4>My own pain</h4><p>My budget, spending, SIPs, cards and EMIs lived in different places. I wanted one view, plan versus actual.</p></div>
+        <div class="stage"><span class="st">02 Discover</span><h4>Rules first</h4><p>Q&amp;A rounds turned into a PRD: what counts as spending, how card bills, EMIs and withdrawals work.</p></div>
+        <div class="stage"><span class="st">03 Define</span><h4>Scope and cuts</h4><p>37 stories, MoSCoW priorities, releases R1 to R4. A design review changed the money model.</p></div>
+        <div class="stage"><span class="st">04 Build</span><h4>PWA on free tiers</h4><p>Next.js, Supabase (Mumbai) and Vercel. Google sign-in, row-level security, 69 tests.</p></div>
+        <div class="stage"><span class="st">05 Launch</span><h4>Test release live</h4><p>V1.13 is live for invited testers. Public launch (V2.0) comes after a privacy check.</p></div>
+      </div>
+
+      <details id="martha-story">
+        <summary style="cursor:pointer; list-style:none; padding:14px 32px; font:600 .88rem var(--body); color:var(--accent); border-top:1px solid var(--line)">Read the full mArtha case study +</summary>
+        <div class="ai-body">
+          <div class="ai-block">
+            <h4>Who it's for</h4>
+            <div class="two">
+              <div><ul>
+                <li><b>Salaried people in India</b> who plan Needs, Wants and Investments every month</li>
+                <li><b>Regular SIP investors</b> tracking Equity, PPF, EPF, NPS and more</li>
+              </ul></div>
+              <div><ul>
+                <li><b>Credit card, Credit UPI and loan users</b> who need card bills and EMIs counted once, not twice</li>
+                <li><b>Privacy-minded users:</b> Google sign-in only, no card numbers stored, export or delete anytime</li>
+              </ul></div>
+            </div>
+          </div>
+
+          <div class="ai-block">
+            <h4>What I built</h4>
+            <div class="two">
+              <div><ul>
+                <li><b>Monthly budget</b> that copies last month's plan and warns if the plan is above income</li>
+                <li><b>One quick add form</b> from a floating + button, with payment method (Cash, card, UPI, Credit UPI)</li>
+                <li><b>Chart-led dashboard</b> with a money donut, budget-used bars and SIP progress</li>
+              </ul></div>
+              <div><ul>
+                <li><b>Debt tracking</b> for card bills, purchases per card and loan EMIs</li>
+                <li><b>Your data:</b> past months, backup, CSV export, restore and account delete</li>
+                <li>App tour with sample data, light and dark themes, Privacy and About pages</li>
+              </ul></div>
+            </div>
+          </div>
+
+          <div class="ai-block">
+            <h4>Key product decisions</h4>
+            <div class="dec">
+              <table>
+                <thead><tr><th>Decision</th><th>Options</th><th>What I chose and why</th><th>Trade-off</th></tr></thead>
+                <tbody>
+                  <tr><td>How to reach mobile</td><td>PWA; PWA + Android APK; native app</td><td>Installable PWA: one codebase, free. Store fees (about &#8377;2,100 for Play Store, about &#8377;8,300 a year for App Store) broke my no-extra-cost rule.</td><td>No store listing or home-screen widget; APK parked for later</td></tr>
+                  <tr><td>Confirming account delete</td><td>Email OTP; email link; Google re-sign-in</td><td>Google re-sign-in. Free Supabase email reaches only the project team, so real users could never get a code. A recent Google sign-in proves identity at no cost.</td><td>Needs a database rule (sign-in within the last 10 minutes)</td></tr>
+                  <tr><td>Spending rule</td><td>Free plans only, or pay for services</td><td>Free only, beyond Claude Pro. Any cost is stopped and checked first.</td><td>Supabase free has no auto backups, so I built backup, restore and a 30-day reminder</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="ai-block">
+            <h4>How I used AI</h4>
+            <p>AI was my build team, not a feature inside the app. I used Claude for the PRD, backlog, design, code, tests, security review and deployment. To keep quality high across many chats, I ran it like a real team:</p>
+            <div class="flow"><span>Design chat</span><em>+</em><span>Development chat</span><em>+</em><span>Deployment chat</span><em>&rarr;</em><span>One shared decisions log and deployment log, read first by every chat</span></div>
+          </div>
+
+          <div class="ai-block">
+            <h4>Build journey (IST)</h4>
+            <div class="tl">
+              <div><time>26 Nov</time><span><b>Idea, name and PRD draft</b></span></div>
+              <div><time>27 Nov</time><span><b>Backlog (37 stories) and R1 plan</b>, design review changes the money model</span></div>
+              <div><time>27 Nov, 21:15</time><span><b>Build decisions:</b> PWA, Next.js, Supabase and Vercel on free plans</span></div>
+              <div><time>27 Nov, 23:25</time><span><b>First deploy online</b> (V1.2)</span></div>
+              <div><time>28 Nov, 02:31</time><span><b>V1.8:</b> privacy pages, delete by re-sign-in, export, restore, card EMIs</span></div>
+              <div><time>28 Nov, 12:39</time><span><b>V1.13:</b> security review fixes (headers, row limits, CSV guard)</span></div>
+              <div><time>28 Nov, 12:55</time><span><b>V1.14 built:</b> fits short laptop screens</span></div>
+              <div class="next"><time>Next</time><span><b>V2.0 public launch:</b> publish Google consent screen, DPDP privacy check, recruit testers on LinkedIn</span></div>
+            </div>
+          </div>
+
+          <div class="ai-block">
+            <h4>Results so far</h4>
+            <div class="two">
+              <div><ul>
+                <li><b>First open on slow 4G:</b> 2.4 s to 2.1 s, about 27% less downloaded</li>
+                <li><b>Quality:</b> 69 tests pass, 0 vulnerabilities in npm audit</li>
+                <li><b>Delivery:</b> 14 versions in about 3 days, 6 deploys</li>
+              </ul></div>
+              <div><ul>
+                <li><b>Bugs found and fixed in testing:</b> first sign-in bounce, a sign-in landing on the wrong page, short-screen layout</li>
+                <li><b>Targets for the first 3 months:</b> expense entry under 20 seconds, totals match in every test case, no user sees another's data</li>
+              </ul></div>
+            </div>
+            <p class="honest"><b>Honest status:</b> mArtha has not launched publicly yet, so there are no user numbers. Discovery came from my own money habits, not interviews. That is the next gap I am closing.</p>
+          </div>
+
+          <div class="ai-block">
+            <h4>What I learned</h4>
+            <div class="two">
+              <div><ul>
+                <li><b>Write the rules before the screens.</b> Clear money rules kept dashboard totals correct.</li>
+                <li><b>A hard constraint speeds decisions.</b> The free-only rule settled the PWA, delete flow and backups quickly.</li>
+              </ul></div>
+              <div><ul>
+                <li><b>Ship small, numbered versions.</b> One change per version made each change easy to trace and roll back.</li>
+                <li><b>AI speeds up building, not discovery.</b> Talking to users still has to be done by me.</li>
+              </ul></div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </article>
+    <p class="ai-more">More AI projects coming soon.</p>
+  </section>
+</div>
+
+<section class="board-wrap" id="rice" style="margin-left:calc(-1*max(16px, env(safe-area-inset-left,0px))); margin-right:calc(-1*max(16px, env(safe-area-inset-right,0px)))">
+  <div class="wrap gut">
+    <div class="sec-head"><span class="label">How I prioritise</span><h2>Try my RICE board</h2><p>This is how I sequence a backlog. Pick an item, change its numbers, and watch the ranking update. The items are sample HRMS ideas, not a real roadmap.</p></div>
+    <div class="board">
+      <div class="tablebox">
+        <table aria-label="RICE prioritisation example">
+          <thead><tr><th>Backlog item</th><th class="r">Reach</th><th class="r">Impact</th><th class="r">Confidence</th><th class="r">Effort</th><th class="r">Score</th></tr></thead>
+          <tbody id="riceBody"></tbody>
+        </table>
+      </div>
+      <div class="ctrl">
+        <label for="item">Item<select id="item"></select></label>
+        <label for="reach"><span class="row">Reach (users per quarter)<b id="reachV"></b></span><input type="range" id="reach" min="50" max="5000" step="50"></label>
+        <label for="impact"><span class="row">Impact (0.25 to 3)<b id="impactV"></b></span><input type="range" id="impact" min="0" max="4" step="1"></label>
+        <label for="conf"><span class="row">Confidence<b id="confV"></b></span><input type="range" id="conf" min="50" max="100" step="10"></label>
+        <label for="effort"><span class="row">Effort (person-months)<b id="effortV"></b></span><input type="range" id="effort" min="0.5" max="12" step="0.5"></label>
+        <p class="formula">Score = Reach &times; Impact &times; Confidence &divide; Effort</p>
+        <p class="note">In real work I add one more check after RICE: does it fit the compliance needs and client commitments for that release?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section id="principles">
+    <div class="sec-head"><span class="label">Operating principles</span><h2>How I work</h2></div>
+    <div class="principles">
+      <div class="pr"><span class="n">P1</span><div><h3>Start with the problem, not the feature</h3><p>Discovery first. A clear problem statement saves more sprints than any estimate.</p></div></div>
+      <div class="pr"><span class="n">P2</span><div><h3>Let data set the order</h3><p>RICE, pivots and usage numbers decide the sequence. Opinions are inputs, not tie-breakers.</p></div></div>
+      <div class="pr"><span class="n">P3</span><div><h3>Ship small, ship safe</h3><p>Staged rollouts and a ready rollback. In enterprise HR, trust is the product.</p></div></div>
+      <div class="pr"><span class="n">P4</span><div><h3>Translate both ways</h3><p>My engineering years help me turn business and compliance rules into specs developers can build, and explain trade-offs back to the business.</p></div></div>
+    </div>
+  </section>
+
+  <section id="changelog" class="divider">
+    <div class="sec-head"><span class="label">Experience</span><h2>My career journey</h2><p>From writing code to owning products. Each role taught me something I still use every day.</p></div>
+    <div class="log">
+      <article class="ver now">
+        <div class="vh"><span class="vtag">Product management &middot; now</span><span class="dates">May 2024 &ndash; Present</span></div>
+        <h3>Product Analyst &rarr; Senior Product Analyst</h3>
+        <p class="org">AIT Global India Pvt. Ltd. &middot; NIRAXO enterprise HRMS</p>
+        <ul>
+          <li><i class="added">Added</i><span>Decision ownership for backlog sequencing, requirements and MVP scope</span></li>
+          <li><i class="shipped">Shipped</i><span>HR Messaging Suite, Onboarding and Offboarding modules</span></li>
+          <li><i class="improved">Improved</i><span>Time Tracking adoption from 50 to 110 active users</span></li>
+          <li><i class="added">Added</i><span>Staged rollouts and rollback plans for critical releases</span></li>
+          <li><i class="shipped">Owned</i><span>Core HR, Time Tracking (Attendance, Regularisation, Leave, Overtime), Payroll</span></li>
+        </ul>
+      </article>
+      <article class="ver">
+        <div class="vh"><span class="vtag">Product coordination</span><span class="dates">May 2021 &ndash; May 2024</span></div>
+        <h3>Technical Trainee &rarr; Product Coordinator</h3>
+        <p class="org">Lighthouse Infosystem Pvt. Ltd. &middot; WMA web and mobile platform</p>
+        <ul>
+          <li><i class="added">Added</i><span>Requirements, process flows, acceptance criteria and sprint coordination</span></li>
+          <li><i class="added">Added</i><span>Client demos and stakeholder bridging for configuration-heavy projects</span></li>
+          <li><i class="shipped">Shipped</i><span>Solutions for manufacturing, steel and solar energy clients</span></li>
+          <li><i class="improved">Improved</i><span>Delivery efficiency by managing cross-team dependencies</span></li>
+        </ul>
+      </article>
+      <article class="ver">
+        <div class="vh"><span class="vtag">Engineering</span><span class="dates">Jul 2019 &ndash; Aug 2020</span></div>
+        <h3>Software Engineer</h3>
+        <p class="org">Great Place IT Services &middot; product for GPTW organisations</p>
+        <ul>
+          <li><i class="improved">Improved</i><span>Backend processing performance by up to 65%</span></li>
+          <li><i class="shipped">Shipped</i><span>Feedback modules that raised engagement and response rates</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" class="divider">
+    <div class="sec-head"><span class="label">Toolkit</span><h2>Certification, skills and recognition</h2></div>
+    <div class="cert" id="cert">
+      <span class="seal" aria-hidden="true">SAFe<br>6.0<br>POPM</span>
+      <div><span class="k">CERTIFICATION</span><h3>Certified SAFe&reg; 6.0 Product Owner / Product Manager</h3><p>Issued by Scaled Agile, Inc. Covers product ownership in the Scaled Agile Framework: PI planning, backlog refinement, writing features and stories, and delivering value across agile teams at scale.</p></div>
+      <span class="yr">2025</span>
+    </div>
+    <div class="grid3">
+      <div><h3>Product &amp; delivery</h3><ul class="chips">
+        <li class="chip">Product strategy</li><li class="chip">Product discovery</li><li class="chip">Backlog management</li><li class="chip">Data-driven prioritisation</li><li class="chip">Requirements engineering</li><li class="chip">Release management</li><li class="chip">Agile / Scrum</li><li class="chip">Stakeholder management</li><li class="chip">Risk &amp; compliance</li><li class="chip">Enterprise configuration</li>
+      </ul>
+      <h3 style="margin-top:24px">Tools</h3><ul class="chips">
+        <li class="chip">Jira</li><li class="chip">SQL</li><li class="chip">Excel (RICE, pivots)</li><li class="chip">Miro</li><li class="chip">FigJam</li><li class="chip">Draw.io</li>
+      </ul></div>
+      <div><h3>Recognition</h3><div class="list">
+        <div class="row"><div><b>Best Client Partner</b><span>AIT Global Synergy Event</span></div><time>Jul 2026</time></div>
+        <div class="row"><div><b>GEM of the Month</b><span>AIT Global</span></div><time>Aug 2025</time></div>
+        <div class="row"><div><b>GEM of the Month</b><span>AIT Global</span></div><time>Jul 2024</time></div>
+        <div class="row"><div><b>Gurudev Award, Best Trainer</b><span>Lighthouse Infosystem</span></div><time>Jan 2024</time></div>
+      </div></div>
+      <div><h3>Education</h3><div class="list">
+        <div class="row"><div><b>MCA</b><span>Shri Ramdeobaba College of Engineering and Management, Nagpur</span></div><time>2017&ndash;20</time></div>
+        <div class="row"><div><b>BSc, Computer Science</b><span>Shivaji Science College, Nagpur</span></div><time>2014&ndash;17</time></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="contact">
+      <div><span class="label">Contact</span><h2>Have a hard product problem? <em>Let's talk.</em></h2><p>I'm happy to talk about product roles, enterprise HRMS and B2B SaaS, or just compare notes on prioritisation.</p></div>
+      <div class="ways">
+        <div class="way"><span class="k">Email</span><span class="v" id="email">mvasani@live.com</span><button type="button" data-copy="email">Copy</button></div>
+        <div class="way"><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/mvasani/" target="_blank" rel="noopener">in/mvasani</a><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>&copy; 2026 Mehul Vasani</span><span>Pune, India</span></footer>
+</div>
+</main>
+
+<script>
+(function(){
+  var IMP=[0.25,0.5,1,2,3];
+  var items=[
+    {n:"Bulk leave approval for managers",r:1200,i:3,c:80,e:2},
+    {n:"Payroll export in bank format",r:600,i:4,c:90,e:4},
+    {n:"Mobile check-in with geofence",r:3000,i:2,c:70,e:5},
+    {n:"Offboarding asset checklist",r:400,i:2,c:100,e:1},
+    {n:"Overtime policy rules engine",r:800,i:3,c:50,e:6}
+  ];
+  var body=document.getElementById('riceBody'), sel=document.getElementById('item');
+  var f={reach:document.getElementById('reach'),impact:document.getElementById('impact'),conf:document.getElementById('conf'),effort:document.getElementById('effort')};
+  var cur=0, last='';
+  function score(x){return x.r*IMP[x.i]*(x.c/100)/x.e}
+  function fmt(n){return Math.round(n).toLocaleString('en-IN')}
+  items.forEach(function(x,k){var o=document.createElement('option');o.value=k;o.textContent=x.n;sel.appendChild(o)});
+  function render(){
+    var order=items.map(function(x,k){return k}).sort(function(a,b){return score(items[b])-score(items[a])});
+    body.innerHTML=order.map(function(k,pos){var x=items[k];
+      var cls=(pos===0?'top ':'')+(k===cur?'sel':'');
+      return '<tr data-k="'+k+'" class="'+cls+'"><td><span class="rank">'+(pos+1)+'</span>'+x.n+'</td><td class="r">'+fmt(x.r)+'</td><td class="r">'+IMP[x.i]+'</td><td class="r">'+x.c+'%</td><td class="r">'+x.e+'</td><td class="score">'+fmt(score(x))+'</td></tr>'}).join('');
+    var key=order.join(',');
+    if(last && key!==last){var row=body.querySelector('tr[data-k="'+cur+'"]'); if(row){row.classList.add('flash'); setTimeout(function(){row.classList.remove('flash')},600)}}
+    last=key;
+  }
+  function labels(){var x=items[cur]; document.getElementById('reachV').textContent=fmt(x.r); document.getElementById('impactV').textContent=IMP[x.i]; document.getElementById('confV').textContent=x.c+'%'; document.getElementById('effortV').textContent=x.e}
+  function load(){var x=items[cur]; f.reach.value=x.r; f.impact.value=x.i; f.conf.value=x.c; f.effort.value=x.e; labels(); render()}
+  sel.addEventListener('change',function(){cur=+sel.value; load()});
+  Object.keys(f).forEach(function(key){f[key].addEventListener('input',function(){
+    var x=items[cur], v=parseFloat(f[key].value);
+    if(key==='reach')x.r=v; if(key==='impact')x.i=v; if(key==='conf')x.c=v; if(key==='effort')x.e=v;
+    labels(); render();
+  })});
+  load();
+
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var el=document.getElementById(btn.dataset.copy), t=el.textContent.trim();
+      var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1600)};
+      var fb=function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected'};
+      try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}
+    });
+  });
+})();
+</script>
+</body>
+</html>
