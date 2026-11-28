@@ -3,6 +3,17 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
+## V0.5 (2026-11-28)
+Raised the design bar.
+- Editorial type: Instrument Serif italic accents in the name and every section title.
+- Lime marquee band under the hero.
+- Image reveals: photo curtain on load, mArtha screenshots wipe in on scroll.
+- Case study cards: lime sweep line and arrow on hover.
+- Custom cursor and magnetic buttons (desktop with a mouse only).
+- Subtle film grain on dark areas.
+- New big footer with "Back to top".
+- All motion turns off with the reduced-motion setting.
+
 ## V0.4 (28 Nov 2026)
 - New hero tagline: "Product professional with an engineer's mindset, focused on building solutions users love and businesses rely on."
 - Clearer sections: numbered labels (01 to 08), bigger headings with a one-line intro, lime marker line, more spacing, and alternating black, white and charcoal backgrounds

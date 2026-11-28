@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/mehul-560.jpg" imagesrcset="assets/mehul-560.jpg 560w, assets/mehul.jpg 900w" imagesizes="(max-width: 880px) 360px, 520px" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 /* Layout: person-first dark hero with an "at a glance" card, then case studies, AI projects, a live RICE board and a career journey. */
 :root{
@@ -510,6 +510,70 @@ section{padding-block:112px}
 .here-of{color:#8A8A8A; font:500 .72rem var(--mono)}
 @media (min-width:1280px){.here{display:none}}
 @media (prefers-reduced-motion: reduce){.here, .rail, .rail a span, .rail a b{transition:none} .js .sec-head.reveal::before, .js .about-copy.reveal::before, .js .sec-head.reveal::after, .js .about-copy.reveal::after{transform:none}}
+
+/* ================= V0.5: raised design bar ================= */
+:root{--serif:"Instrument Serif", "Times New Roman", Georgia, serif}
+.serif{font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.01em}
+.bigname .serif{font-size:1.08em; color:#FAFAFA; padding-right:.04em}
+.sec-head h2 .serif, .about-copy h2 .serif, .contact h2 em{font-family:var(--serif); font-style:italic; font-weight:400; color:var(--accent); letter-spacing:-.01em}
+.light .sec-head h2 .serif{color:var(--accent)}
+.contact h2 em{color:var(--black)!important; text-decoration:none!important; font-size:1.1em}
+/* type scale refinement */
+body{font-size:16.5px; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
+.tagline{font-size:clamp(1.1rem,1.6vw,1.3rem); line-height:1.55; color:#D4D4D4}
+.sec-head p{color:var(--muted)}
+/* marquee */
+.marquee{background:var(--lime); color:#0A0A0A; overflow:hidden; border-block:1px solid #0A0A0A; padding-block:16px; position:relative; z-index:2}
+.marquee-track{display:flex; width:max-content; animation:marq 38s linear infinite}
+.marquee-row{display:flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap}
+.marquee-row span{font:800 clamp(1.2rem,2.4vw,1.8rem)/1 var(--display); letter-spacing:-.02em}
+.marquee-row span:nth-child(4n+1){font-family:var(--serif); font-style:italic; font-weight:400; font-size:clamp(1.35rem,2.7vw,2rem)}
+.marquee-row i{font-style:normal; font-size:1rem}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* photo curtain reveal */
+@keyframes curtain{from{clip-path:inset(100% 0 0 0)} to{clip-path:inset(0 0 0 0)}}
+.portrait img{animation:curtain 1.3s cubic-bezier(.7,0,.2,1) both .15s}
+/* screenshot reveal on scroll */
+.js .shots.reveal .browser{clip-path:inset(0 0 100% 0); transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+.js .shots.reveal .phone{transform:translateY(40px); opacity:0; transition:transform 1s cubic-bezier(.2,.7,.2,1) .5s, opacity 1s .5s}
+.js .shots.reveal.in .browser{clip-path:inset(0 0 0 0)}
+.js .shots.reveal.in .phone{transform:none; opacity:1}
+/* case cards: lime sweep and arrow */
+.case{position:relative}
+.case::before{content:""; position:absolute; left:0; top:0; height:3px; width:100%; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; transition:transform .6s cubic-bezier(.2,.7,.2,1); z-index:1}
+.case:hover::before{transform:scaleX(1)}
+.case summary{gap:12px}
+.case summary::after{content:"\2192"; font:500 1.1rem var(--mono); transition:transform .35s}
+.case:hover summary::after{transform:translateX(6px)}
+.case details[open] summary::after{content:"\2191"; transform:none}
+.impact .big{font-size:clamp(2rem,3.4vw,2.6rem)}
+/* grain texture on dark areas */
+body::after{content:""; position:fixed; inset:0; z-index:30; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* big footer */
+.bigfoot{display:block; padding-block:96px 40px; border-top:1px solid var(--line)}
+.bf-line{font:800 clamp(2.4rem,7vw,5.6rem)/.98 var(--display); letter-spacing:-.045em; max-width:14ch; color:#FAFAFA}
+.bf-line .serif{color:var(--lime); font-size:1.08em}
+.bf-row{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-top:48px; color:var(--muted); font-size:.88rem}
+.totop{color:#FAFAFA; text-decoration:none; font:600 .9rem var(--body); border:1px solid var(--line); border-radius:999px; padding:10px 18px; transition:border-color .3s, color .3s}
+.totop:hover{border-color:var(--lime); color:var(--lime)}
+/* custom cursor (desktop with a mouse only) */
+.cursor{display:none}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .cursor{display:block; position:fixed; left:0; top:0; width:34px; height:34px; margin:-17px 0 0 -17px; border:1.5px solid var(--lime); border-radius:50%; pointer-events:none; z-index:60; mix-blend-mode:difference; transition:width .3s, height .3s, margin .3s, background-color .3s, opacity .3s; opacity:0}
+  .cursor.on{opacity:1}
+  .cursor.big{width:64px; height:64px; margin:-32px 0 0 -32px; background:var(--lime)}
+}
+/* magnetic buttons need smooth return */
+.magnet{transition:transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s, background-color .35s, color .35s}
+@media print{.js .shots.reveal .browser{clip-path:none}.js .shots.reveal .phone{transform:none;opacity:1}.cursor,body::after{display:none}}
+@media (prefers-reduced-motion: reduce){
+  .marquee-track{animation:none}
+  .portrait img{animation:none}
+  .js .shots.reveal .browser{clip-path:none; transition:none}
+  .js .shots.reveal .phone{transform:none; opacity:1; transition:none}
+}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -527,6 +591,7 @@ section{padding-block:112px}
   </ul>
   <div class="nav-right"><a class="navcta" href="#contact">Contact</a><button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button></div>
 </div><span class="progress" aria-hidden="true"></span></nav>
+<div class="cursor" aria-hidden="true"></div>
 <aside class="rail" aria-label="Page sections">
   <a href="#about" data-sec="about"><b>01</b><span>About</span></a>
   <a href="#work" data-sec="work"><b>02</b><span>Case studies</span></a>
@@ -543,7 +608,7 @@ section{padding-block:112px}
 <header class="phero gut" id="top"><div class="wrap">
   <div class="phero-text">
     <p class="hello">Hello, I'm</p>
-    <h1 class="bigname">Mehul<br>Vasani<span>.</span></h1>
+    <h1 class="bigname">Mehul<br><em class="serif">Vasani</em><span>.</span></h1>
     <p class="roleline">Product Owner &middot; Senior Product Analyst at <b>AIT Global</b></p>
     <p class="tagline">Product professional with an engineer's mindset, focused on building solutions users love and businesses rely on.</p>
     <div class="cta">
@@ -564,6 +629,8 @@ section{padding-block:112px}
     <span class="tag t3">Best Client Partner 2026</span>
   </figure>
 </div></header>
+<section class="marquee" aria-label="Product Owner, SAFe 6.0 POPM, Enterprise HRMS, Built mArtha with AI, Best Client Partner 2026, Engineer turned product, Pune, India"><div class="marquee-track" aria-hidden="true"><div class="marquee-row"><span>Product Owner</span><i aria-hidden="true">&#10022;</i><span>SAFe&reg; 6.0 POPM</span><i aria-hidden="true">&#10022;</i><span>Enterprise HRMS</span><i aria-hidden="true">&#10022;</i><span>Built mArtha with AI</span><i aria-hidden="true">&#10022;</i><span>Best Client Partner 2026</span><i aria-hidden="true">&#10022;</i><span>Engineer turned product</span><i aria-hidden="true">&#10022;</i><span>Pune, India</span><i aria-hidden="true">&#10022;</i></div><div class="marquee-row"><span>Product Owner</span><i aria-hidden="true">&#10022;</i><span>SAFe&reg; 6.0 POPM</span><i aria-hidden="true">&#10022;</i><span>Enterprise HRMS</span><i aria-hidden="true">&#10022;</i><span>Built mArtha with AI</span><i aria-hidden="true">&#10022;</i><span>Best Client Partner 2026</span><i aria-hidden="true">&#10022;</i><span>Engineer turned product</span><i aria-hidden="true">&#10022;</i><span>Pune, India</span><i aria-hidden="true">&#10022;</i></div></div></section>
+
 
 <main class="gut">
 <div class="wrap">
@@ -571,7 +638,7 @@ section{padding-block:112px}
     <div class="about-grid">
       <div class="about-copy" data-n="01">
         <span class="label"><b class="snum">01</b>About me</span>
-        <h2>A little about who I am</h2>
+        <h2>A little about <em class="serif">who I am</em></h2>
         <p>I studied computer science in Nagpur and started my career in 2019 as a software engineer. Writing code taught me how systems really work, but I kept getting pulled towards the bigger questions: who is this for, and why does it matter?</p>
         <p>That curiosity moved me into product. Today I own HRMS modules at AIT Global, working with Sales, Engineering, Design, QA, DevOps and Compliance to ship things that hold up for large enterprise clients.</p>
         <p>I also enjoy teaching, and won a Best Trainer award for it. Outside work, I build my own tools. My latest is <a href="#ai">mArtha</a>, a money-planning app I built for myself with AI.</p>
@@ -599,7 +666,7 @@ section{padding-block:112px}
   </div>
 
   <section id="work" class="light">
-    <div class="sec-head" data-n="02"><span class="label"><b class="snum">02</b>Case studies</span><h2>Three bets, and how they paid off</h2><p>Each one starts with the outcome. Open a case to see the problem, my decisions and what I learned.</p></div>
+    <div class="sec-head" data-n="02"><span class="label"><b class="snum">02</b>Case studies</span><h2>Three bets, and how they <em class="serif">paid off</em></h2><p>Each one starts with the outcome. Open a case to see the problem, my decisions and what I learned.</p></div>
     <div class="cases">
 
       <article class="case">
@@ -679,7 +746,7 @@ section{padding-block:112px}
 
 <div class="wrap">
   <section id="ai" class="tone">
-    <div class="sec-head" data-n="03"><span class="label"><b class="snum">03</b>AI projects</span><h2>Building products with AI, end to end</h2><p>Outside my day job, I use AI as my build team. I own the product thinking; AI helps me design, code, test and ship.</p></div>
+    <div class="sec-head" data-n="03"><span class="label"><b class="snum">03</b>AI projects</span><h2>Building products with AI, <em class="serif">end to end</em></h2><p>Outside my day job, I use AI as my build team. I own the product thinking; AI helps me design, code, test and ship.</p></div>
     <article class="ai-card">
       <div class="ai-top">
         <div>
@@ -823,7 +890,7 @@ section{padding-block:112px}
 
 <section class="board-wrap" id="rice" style="margin-left:calc(-1*max(16px, env(safe-area-inset-left,0px))); margin-right:calc(-1*max(16px, env(safe-area-inset-right,0px)))">
   <div class="wrap gut">
-    <div class="sec-head" data-n="04"><span class="label"><b class="snum">04</b>How I prioritise</span><h2>Try my RICE board</h2><p>This is how I sequence a backlog. Pick an item, change its numbers, and watch the ranking update. The items are sample HRMS ideas, not a real roadmap.</p></div>
+    <div class="sec-head" data-n="04"><span class="label"><b class="snum">04</b>How I prioritise</span><h2>Try my <em class="serif">RICE board</em></h2><p>This is how I sequence a backlog. Pick an item, change its numbers, and watch the ranking update. The items are sample HRMS ideas, not a real roadmap.</p></div>
     <div class="board">
       <div class="tablebox" tabindex="0" role="region" aria-label="RICE scores table">
         <table aria-label="RICE prioritisation example">
@@ -846,7 +913,7 @@ section{padding-block:112px}
 
 <div class="wrap">
   <section id="principles" class="light">
-    <div class="sec-head" data-n="05"><span class="label"><b class="snum">05</b>Operating principles</span><h2>How I work</h2><p>Four habits that guide every product decision I make.</p></div>
+    <div class="sec-head" data-n="05"><span class="label"><b class="snum">05</b>Operating principles</span><h2>How I <em class="serif">work</em></h2><p>Four habits that guide every product decision I make.</p></div>
     <div class="principles">
       <div class="pr"><span class="n">P1</span><div><h3>Start with the problem, not the feature</h3><p>Discovery first. A clear problem statement saves more sprints than any estimate.</p></div></div>
       <div class="pr"><span class="n">P2</span><div><h3>Let data set the order</h3><p>RICE, pivots and usage numbers decide the sequence. Opinions are inputs, not tie-breakers.</p></div></div>
@@ -856,7 +923,7 @@ section{padding-block:112px}
   </section>
 
   <section id="changelog" class="tone">
-    <div class="sec-head" data-n="06"><span class="label"><b class="snum">06</b>Experience</span><h2>My career journey</h2><p>From writing code to owning products. Each role taught me something I still use every day.</p></div>
+    <div class="sec-head" data-n="06"><span class="label"><b class="snum">06</b>Experience</span><h2>My career <em class="serif">journey</em></h2><p>From writing code to owning products. Each role taught me something I still use every day.</p></div>
     <div class="log">
       <article class="ver now">
         <div class="vh"><span class="vtag">Product management &middot; now</span><span class="dates">May 2024 &ndash; Present</span></div>
@@ -894,7 +961,7 @@ section{padding-block:112px}
   </section>
 
   <section id="skills" class="light">
-    <div class="sec-head" data-n="07"><span class="label"><b class="snum">07</b>Toolkit</span><h2>Certification, skills and recognition</h2><p>What I bring to a team, and how my work has been recognised.</p></div>
+    <div class="sec-head" data-n="07"><span class="label"><b class="snum">07</b>Toolkit</span><h2>Certification, skills and <em class="serif">recognition</em></h2><p>What I bring to a team, and how my work has been recognised.</p></div>
     <div class="cert" id="cert">
       <span class="seal" aria-hidden="true">SAFe<br>6.0<br>POPM</span>
       <div><span class="k">CERTIFICATION</span><h3>Certified SAFe&reg; 6.0 Product Owner / Product Manager</h3><p>Issued by Scaled Agile, Inc. Covers product ownership in the Scaled Agile Framework: PI planning, backlog refinement, writing features and stories, and delivering value across agile teams at scale.</p></div>
@@ -930,7 +997,13 @@ section{padding-block:112px}
     </div>
   </section>
 
-  <footer><span>&copy; 2026 Mehul Vasani</span><span>Pune, India &middot; <span class="ver-label" title="Website version">V0.4</span></span></footer>
+  <footer class="bigfoot">
+    <p class="bf-line">Let's build something people <em class="serif">love</em>.</p>
+    <div class="bf-row">
+      <span>&copy; 2026 Mehul Vasani &middot; Pune, India &middot; <span class="ver-label" title="Website version">V0.5</span></span>
+      <a class="totop" href="#top">Back to top &#8593;</a>
+    </div>
+  </footer>
 </div>
 </main>
 

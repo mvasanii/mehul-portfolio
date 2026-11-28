@@ -69,7 +69,7 @@
     links.forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); }); }); }
   if (reduce || !('IntersectionObserver' in window)) return;
   // scroll reveals
-  var targets = document.querySelectorAll('.sec-head, .case, .mini, .ai-card, .board, .pr, .ver, .grid3 > div, .cert, .contact, .about-copy, .about-me .onepager, .metrics');
+  var targets = document.querySelectorAll('.sec-head, .case, .mini, .ai-card, .board, .pr, .ver, .grid3 > div, .cert, .contact, .about-copy, .about-me .onepager, .metrics, .shots');
   root.classList.add('js');
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -117,4 +117,25 @@
     if (nm) nm.textContent = names[id];
   }
   addEventListener('scroll', tick, {passive:true}); addEventListener('resize', tick); tick();
+})();
+
+// custom cursor and magnetic buttons (desktop with a mouse, motion allowed)
+(function(){
+  var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!fine || reduce) return;
+  var c = document.querySelector('.cursor'); if (!c) return;
+  var x = -100, y = -100, cx = -100, cy = -100;
+  var first = true;
+  addEventListener('mousemove', function(e){ x = e.clientX; y = e.clientY; if (first) { cx = x; cy = y; first = false; } if (x || y) c.classList.add('on'); }, {passive:true});
+  document.addEventListener('mouseleave', function(){ c.classList.remove('on'); });
+  (function loop(){ cx += (x - cx) * .2; cy += (y - cy) * .2; c.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)'; requestAnimationFrame(loop); })();
+  document.addEventListener('mouseover', function(e){ if (e.target.closest('a, button, summary, select, input, .case')) c.classList.add('big'); });
+  document.addEventListener('mouseout', function(e){ if (e.target.closest('a, button, summary, select, input, .case')) c.classList.remove('big'); });
+  var mags = document.querySelectorAll('.pbtn, .navcta, .verify, .ai-cta a, .totop');
+  Array.prototype.forEach.call(mags, function(m){
+    m.classList.add('magnet');
+    m.addEventListener('mousemove', function(e){ var b = m.getBoundingClientRect(); var dx = e.clientX - (b.left + b.width/2), dy = e.clientY - (b.top + b.height/2); m.style.transform = 'translate(' + dx*.25 + 'px,' + dy*.35 + 'px)'; });
+    m.addEventListener('mouseleave', function(){ m.style.transform = ''; });
+  });
 })();
