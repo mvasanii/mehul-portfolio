@@ -3,6 +3,9 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
+## V0.6 (2026-11-28)
+- Removed the scrolling lime strip under the hero.
+
 ## V0.5 (2026-11-28)
 Raised the design bar.
 - Editorial type: Instrument Serif italic accents in the name and every section title.

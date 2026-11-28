@@ -522,15 +522,6 @@ section{padding-block:112px}
 body{font-size:16.5px; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
 .tagline{font-size:clamp(1.1rem,1.6vw,1.3rem); line-height:1.55; color:#D4D4D4}
 .sec-head p{color:var(--muted)}
-/* marquee */
-.marquee{background:var(--lime); color:#0A0A0A; overflow:hidden; border-block:1px solid #0A0A0A; padding-block:16px; position:relative; z-index:2}
-.marquee-track{display:flex; width:max-content; animation:marq 38s linear infinite}
-.marquee-row{display:flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap}
-.marquee-row span{font:800 clamp(1.2rem,2.4vw,1.8rem)/1 var(--display); letter-spacing:-.02em}
-.marquee-row span:nth-child(4n+1){font-family:var(--serif); font-style:italic; font-weight:400; font-size:clamp(1.35rem,2.7vw,2rem)}
-.marquee-row i{font-style:normal; font-size:1rem}
-.marquee:hover .marquee-track{animation-play-state:paused}
-@keyframes marq{to{transform:translateX(-50%)}}
 /* photo curtain reveal */
 @keyframes curtain{from{clip-path:inset(100% 0 0 0)} to{clip-path:inset(0 0 0 0)}}
 .portrait img{animation:curtain 1.3s cubic-bezier(.7,0,.2,1) both .15s}
@@ -569,7 +560,6 @@ body::after{content:""; position:fixed; inset:0; z-index:30; pointer-events:none
 .magnet{transition:transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s, background-color .35s, color .35s}
 @media print{.js .shots.reveal .browser{clip-path:none}.js .shots.reveal .phone{transform:none;opacity:1}.cursor,body::after{display:none}}
 @media (prefers-reduced-motion: reduce){
-  .marquee-track{animation:none}
   .portrait img{animation:none}
   .js .shots.reveal .browser{clip-path:none; transition:none}
   .js .shots.reveal .phone{transform:none; opacity:1; transition:none}
@@ -629,7 +619,6 @@ body::after{content:""; position:fixed; inset:0; z-index:30; pointer-events:none
     <span class="tag t3">Best Client Partner 2026</span>
   </figure>
 </div></header>
-<section class="marquee" aria-label="Product Owner, SAFe 6.0 POPM, Enterprise HRMS, Built mArtha with AI, Best Client Partner 2026, Engineer turned product, Pune, India"><div class="marquee-track" aria-hidden="true"><div class="marquee-row"><span>Product Owner</span><i aria-hidden="true">&#10022;</i><span>SAFe&reg; 6.0 POPM</span><i aria-hidden="true">&#10022;</i><span>Enterprise HRMS</span><i aria-hidden="true">&#10022;</i><span>Built mArtha with AI</span><i aria-hidden="true">&#10022;</i><span>Best Client Partner 2026</span><i aria-hidden="true">&#10022;</i><span>Engineer turned product</span><i aria-hidden="true">&#10022;</i><span>Pune, India</span><i aria-hidden="true">&#10022;</i></div><div class="marquee-row"><span>Product Owner</span><i aria-hidden="true">&#10022;</i><span>SAFe&reg; 6.0 POPM</span><i aria-hidden="true">&#10022;</i><span>Enterprise HRMS</span><i aria-hidden="true">&#10022;</i><span>Built mArtha with AI</span><i aria-hidden="true">&#10022;</i><span>Best Client Partner 2026</span><i aria-hidden="true">&#10022;</i><span>Engineer turned product</span><i aria-hidden="true">&#10022;</i><span>Pune, India</span><i aria-hidden="true">&#10022;</i></div></div></section>
 
 
 <main class="gut">
@@ -1000,7 +989,7 @@ body::after{content:""; position:fixed; inset:0; z-index:30; pointer-events:none
   <footer class="bigfoot">
     <p class="bf-line">Let's build something people <em class="serif">love</em>.</p>
     <div class="bf-row">
-      <span>&copy; 2026 Mehul Vasani &middot; Pune, India &middot; <span class="ver-label" title="Website version">V0.5</span></span>
+      <span>&copy; 2026 Mehul Vasani &middot; Pune, India &middot; <span class="ver-label" title="Website version">V0.6</span></span>
       <a class="totop" href="#top">Back to top &#8593;</a>
     </div>
   </footer>
