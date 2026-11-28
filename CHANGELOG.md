@@ -3,6 +3,9 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
+## V0.4 (28 Nov 2026)
+- New hero tagline: "Product professional with an engineer's mindset, focused on building solutions users love and businesses rely on."
+
 ## V0.3 (28 Nov 2026)
 - Tagline: "messy" changed to "complex"
 
