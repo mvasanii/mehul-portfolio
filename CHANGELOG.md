@@ -3,6 +3,15 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
+## V0.8 (2026-11-30)
+A plainer, more personal look so the site feels less like a template.
+- New fonts: Newsreader (headings) and IBM Plex Sans / Mono (text). Same colours.
+- Removed effects: drifting glows, grain, custom cursor, magnetic buttons, mouse-follow light, scroll fade-ins, count-up numbers, big outlined section numbers, mobile "you are here" pill.
+- Flat panels instead of frosted glass; smaller corners, no shadows.
+- Hero: no "Hello, I'm", no blinking dot, no floating tags on the photo.
+- Removed repeats: impact number strip, awards row in About, duplicate SAFe line, mArtha journey cards, "More AI projects coming soon".
+- Plainer headings and copy; Experience as normal bullets; skills as plain lists.
+
 ## V0.7 (2026-11-30)
 New liquid glass look with a new colour palette.
 - Frosted glass panels: cards, buttons, chips, nav and side rail now have blur, a see-through fill, bright edges and soft depth.
