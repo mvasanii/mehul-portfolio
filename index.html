@@ -278,7 +278,7 @@ section{padding-block:80px; scroll-margin-top:64px}
 .donut-legend i{width:10px; height:10px; border-radius:3px; display:inline-block}
 .ai-visual .cap{grid-column:1/-1; font:500 .72rem var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
 @media (max-width:420px){.ai-visual{grid-template-columns:1fr; justify-items:center}}
-.ai-stats{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:1px solid var(--line)}
+.ai-stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--line)}
 .ai-stats div{padding:18px 20px; display:grid; gap:4px; align-content:start; min-width:0}
 .ai-stats div + div{border-left:1px solid var(--line)}
 .ai-stats b{font:800 1.6rem/1 var(--display); letter-spacing:-.02em; font-variant-numeric:tabular-nums}
@@ -854,10 +854,8 @@ html{overflow-x:clip}
       <div class="about-copy" data-n="01">
         <span class="label"><b class="snum">01</b>About me</span>
         <h2>A little about <em class="serif">who I am</em></h2>
-        <p>I studied computer science in Nagpur and started my career in 2019 as a software engineer. Writing code taught me how systems really work, but I kept getting pulled towards the bigger questions: who is this for, and why does it matter?</p>
-        <p>That curiosity moved me into product. Today I own HRMS modules at AIT Global, working with Sales, Engineering, Design, QA, DevOps and Compliance to ship things that hold up for large enterprise clients.</p>
-        <p>I also enjoy teaching, and won a Best Trainer award for it. Outside work, I build my own tools. My latest is <a href="#ai">mArtha</a>, a money-planning app I built for myself with AI.</p>
-        <div class="trust-row"><span>Best Client Partner 2026</span><span>2&times; GEM of the Month</span><span>Best Trainer award</span></div>
+        <p>I started in 2019 as a software engineer, but kept asking the bigger questions: who is this for, and why does it matter? That moved me into product.</p>
+        <p>Today I own HRMS modules at AIT Global for large enterprise clients. Outside work, I build my own tools, like <a href="#ai">mArtha</a>, a money app I built with AI.</p>
       </div>
       <aside class="onepager" aria-label="Mehul at a glance">
         <div class="op-head"><b>AT A GLANCE</b><span>Pune, India</span></div>
@@ -866,8 +864,6 @@ html{overflow-x:clip}
           <div class="op-row"><dt>What I do</dt><dd>Turn complex business and compliance needs into clear, buildable product scope.</dd></div>
           <div class="op-row"><dt>Strengths</dt><dd>Discovery, backlog prioritisation, MVP scoping, safe releases</dd></div>
           <div class="op-row"><dt>Domain</dt><dd>HRMS: Core HR, Time &amp; Attendance, Payroll</dd></div>
-          <div class="op-row"><dt>Certified</dt><dd>SAFe&reg; 6.0 POPM (2025)</dd></div>
-          <div class="op-row"><dt>Studied</dt><dd>MCA, RCOEM Nagpur</dd></div>
         </dl>
       </aside>
     </div>
@@ -881,7 +877,7 @@ html{overflow-x:clip}
   </div>
 
   <section id="work" class="light">
-    <div class="sec-head" data-n="02"><span class="label"><b class="snum">02</b>Case studies</span><h2>Three bets, and how they <em class="serif">paid off</em></h2><p>Each one starts with the outcome. Open a case to see the problem, my decisions and what I learned.</p></div>
+    <div class="sec-head" data-n="02"><span class="label"><b class="snum">02</b>Case studies</span><h2>Three bets, and how they <em class="serif">paid off</em></h2><p>Open a case for the full story.</p></div>
     <div class="cases">
 
       <article class="case">
@@ -951,24 +947,19 @@ html{overflow-x:clip}
       </article>
     </div>
 
-    <div class="minis">
-      <div class="mini"><p class="kicker">Lighthouse Infosystem</p><h3>WMA configurable platform</h3><p class="out">ERP, CRM and HRMS from one base</p><p class="d">Helped turn backend architecture into a configurable platform for clients in manufacturing, steel and solar energy.</p></div>
-      <div class="mini"><p class="kicker">Great Place IT</p><h3>Backend performance</h3><p class="out">Up to 65% faster processing</p><p class="d">Optimised backend processing for a product used by Great Place to Work organisations.</p></div>
-      <div class="mini"><p class="kicker">Great Place IT</p><h3>Feedback modules</h3><p class="out">Higher engagement</p><p class="d">Built feedback features that clearly improved engagement and client response rates.</p></div>
-    </div>
   </section>
 </div>
 
 <div class="wrap">
   <section id="ai" class="tone">
-    <div class="sec-head" data-n="03"><span class="label"><b class="snum">03</b>AI projects</span><h2>Building products with AI, <em class="serif">end to end</em></h2><p>Outside my day job, I use AI as my build team. I own the product thinking; AI helps me design, code, test and ship.</p></div>
+    <div class="sec-head" data-n="03"><span class="label"><b class="snum">03</b>AI projects</span><h2>Building products with AI, <em class="serif">end to end</em></h2><p>I own the product thinking; AI is my build team.</p></div>
     <article class="ai-card">
       <div class="ai-top">
         <div>
           <p class="kicker">Personal product &middot; Idea to live test release &middot; Nov 2026</p>
           <h3 class="ai-name">m<span>A</span>rtha</h3>
           <div class="ai-badges"><span class="ai-badge">Mastermind Your Money</span><span class="ai-badge alt">Built with Claude</span><span class="ai-badge alt">Solo PM + builder</span></div>
-          <p class="lead">A free web app for people in India to plan a monthly budget, record what they actually spend, save and invest, and see on one dashboard what is left and where to improve.</p>
+          <p class="lead">A free app for people in India to plan a monthly budget, track spending and investments, and see what is left on one dashboard.</p>
           <div class="ai-cta"><a class="go" href="https://marthaa.vercel.app" target="_blank" rel="noopener">Try the app tour</a><a href="#martha-story">Read the case study</a></div>
         </div>
         <figure class="shots" aria-label="mArtha screenshots">
@@ -981,18 +972,10 @@ html{overflow-x:clip}
       <div class="ai-stats" aria-label="mArtha build results">
         <div><b>~3 days</b><span>from first idea to a tested app</span></div>
         <div><b>14</b><span>versions shipped, V1.0 to V1.14</span></div>
-        <div><b>37</b><span>user stories in 11 epics, MoSCoW-ranked</span></div>
         <div><b>69</b><span>automated tests (57 unit, 12 browser)</span></div>
         <div><b>&#8377;0</b><span>running cost beyond Claude Pro</span></div>
       </div>
 
-      <div class="journey" aria-label="mArtha from thought to launch">
-        <div class="stage"><span class="st">01 Thought</span><h4>My own pain</h4><p>My budget, spending, SIPs, cards and EMIs lived in different places. I wanted one view, plan versus actual.</p></div>
-        <div class="stage"><span class="st">02 Discover</span><h4>Rules first</h4><p>Q&amp;A rounds turned into a PRD: what counts as spending, how card bills, EMIs and withdrawals work.</p></div>
-        <div class="stage"><span class="st">03 Define</span><h4>Scope and cuts</h4><p>37 stories, MoSCoW priorities, releases R1 to R4. A design review changed the money model.</p></div>
-        <div class="stage"><span class="st">04 Build</span><h4>PWA on free tiers</h4><p>Next.js, Supabase (Mumbai) and Vercel. Google sign-in, row-level security, 69 tests.</p></div>
-        <div class="stage"><span class="st">05 Launch</span><h4>Test release live</h4><p>V1.13 is live for invited testers. Public launch (V2.0) comes after a privacy check.</p></div>
-      </div>
 
       <details id="martha-story">
         <summary style="cursor:pointer; list-style:none; padding:14px 32px; font:600 .88rem var(--body); color:var(--accent); border-top:1px solid var(--line)">Read the full mArtha case study +</summary>
@@ -1028,15 +1011,6 @@ html{overflow-x:clip}
           </div>
 
           <div class="ai-block">
-            <h4>Screens</h4>
-            <div class="gallery">
-              <figure><img src="assets/martha-signin-800.jpg" srcset="assets/martha-signin-800.jpg 800w, assets/martha-signin.jpg 1366w" sizes="(max-width: 760px) 92vw, 600px" alt="mArtha sign-in page on desktop with Google sign-in and app tour" width="1366" height="768" loading="lazy"><figcaption>Sign-in: Google only, with an app tour for visitors</figcaption></figure>
-              <figure><img src="assets/martha-dashboard-800.jpg" srcset="assets/martha-dashboard-800.jpg 800w, assets/martha-dashboard.jpg 1366w" sizes="(max-width: 760px) 92vw, 600px" alt="mArtha dashboard" width="1366" height="768" loading="lazy"><figcaption>Dashboard: plan versus actual at a glance</figcaption></figure>
-              <figure><img src="assets/martha-transactions-800.jpg" srcset="assets/martha-transactions-800.jpg 800w, assets/martha-transactions.jpg 1366w" sizes="(max-width: 760px) 92vw, 600px" alt="mArtha transactions page with entries by type and daily spending chart" width="1366" height="768" loading="lazy"><figcaption>Transactions: card payments are never counted twice</figcaption></figure>
-            </div>
-          </div>
-
-          <div class="ai-block">
             <h4>Key product decisions</h4>
             <div class="dec" tabindex="0" role="region" aria-label="Key product decisions table">
               <table>
@@ -1052,22 +1026,8 @@ html{overflow-x:clip}
 
           <div class="ai-block">
             <h4>How I used AI</h4>
-            <p>AI was my build team, not a feature inside the app. I used Claude for the PRD, backlog, design, code, tests, security review and deployment. To keep quality high across many chats, I ran it like a real team:</p>
+            <p>AI was my build team, not a feature inside the app: Claude helped with the PRD, design, code, tests and deployment. I ran it like a real team:</p>
             <div class="flow"><span>Design chat</span><em>+</em><span>Development chat</span><em>+</em><span>Deployment chat</span><em>&rarr;</em><span>One shared decisions log and deployment log, read first by every chat</span></div>
-          </div>
-
-          <div class="ai-block">
-            <h4>Build journey (IST)</h4>
-            <div class="tl">
-              <div><time>26 Nov</time><span><b>Idea, name and PRD draft</b></span></div>
-              <div><time>27 Nov</time><span><b>Backlog (37 stories) and R1 plan</b>, design review changes the money model</span></div>
-              <div><time>27 Nov, 21:15</time><span><b>Build decisions:</b> PWA, Next.js, Supabase and Vercel on free plans</span></div>
-              <div><time>27 Nov, 23:25</time><span><b>First deploy online</b> (V1.2)</span></div>
-              <div><time>28 Nov, 02:31</time><span><b>V1.8:</b> privacy pages, delete by re-sign-in, export, restore, card EMIs</span></div>
-              <div><time>28 Nov, 12:39</time><span><b>V1.13:</b> security review fixes (headers, row limits, CSV guard)</span></div>
-              <div><time>28 Nov, 12:55</time><span><b>V1.14 built:</b> fits short laptop screens</span></div>
-              <div class="next"><time>Next</time><span><b>V2.0 public launch:</b> publish Google consent screen, DPDP privacy check, recruit testers on LinkedIn</span></div>
-            </div>
           </div>
 
           <div class="ai-block">
@@ -1076,10 +1036,8 @@ html{overflow-x:clip}
               <div><ul>
                 <li><b>First open on slow 4G:</b> 2.4 s to 2.1 s, about 27% less downloaded</li>
                 <li><b>Quality:</b> 69 tests pass, 0 vulnerabilities in npm audit</li>
-                <li><b>Delivery:</b> 14 versions in about 3 days, 6 deploys</li>
               </ul></div>
               <div><ul>
-                <li><b>Bugs found and fixed in testing:</b> first sign-in bounce, a sign-in landing on the wrong page, short-screen layout</li>
                 <li><b>Targets for the first 3 months:</b> expense entry under 20 seconds, totals match in every test case, no user sees another's data</li>
               </ul></div>
             </div>
@@ -1091,21 +1049,18 @@ html{overflow-x:clip}
             <ul class="lessons">
               <li><b>Rules first, screens second.</b> Deciding how card bills, EMIs and withdrawals count kept the totals correct.</li>
               <li><b>A clear limit makes decisions faster.</b> The "no extra cost" rule led me to Google sign-in for deleting an account, instead of a paid email service.</li>
-              <li><b>Small versions, written down.</b> Each change had a number, a log entry and a What's new note, so I always knew what changed.</li>
-              <li><b>Using the app myself found real problems.</b> I found the sign-in bounce and the short-screen issue by using the app; the tests didn't catch them.</li>
               <li><b>AI made building fast, but it cannot talk to users for me.</b> I built 14 versions in 3 days but have no user interviews yet.</li>
             </ul>
           </div>
         </div>
       </details>
     </article>
-    <p class="ai-more">More AI projects coming soon.</p>
   </section>
 </div>
 
 <section class="board-wrap" id="rice" style="margin-left:calc(-1*max(16px, env(safe-area-inset-left,0px))); margin-right:calc(-1*max(16px, env(safe-area-inset-right,0px)))">
   <div class="wrap gut">
-    <div class="sec-head" data-n="04"><span class="label"><b class="snum">04</b>How I prioritise</span><h2>Try my <em class="serif">RICE board</em></h2><p>This is how I sequence a backlog. Pick an item, change its numbers, and watch the ranking update. The items are sample HRMS ideas, not a real roadmap.</p></div>
+    <div class="sec-head" data-n="04"><span class="label"><b class="snum">04</b>How I prioritise</span><h2>Try my <em class="serif">RICE board</em></h2><p>Pick an item and change its numbers to see the ranking update. Sample items only.</p></div>
     <div class="board">
       <div class="tablebox" tabindex="0" role="region" aria-label="RICE scores table">
         <table aria-label="RICE prioritisation example">
@@ -1128,28 +1083,26 @@ html{overflow-x:clip}
 
 <div class="wrap">
   <section id="principles" class="light">
-    <div class="sec-head" data-n="05"><span class="label"><b class="snum">05</b>Operating principles</span><h2>How I <em class="serif">work</em></h2><p>Four habits that guide every product decision I make.</p></div>
+    <div class="sec-head" data-n="05"><span class="label"><b class="snum">05</b>Operating principles</span><h2>How I <em class="serif">work</em></h2></div>
     <div class="principles">
       <div class="pr"><span class="n">P1</span><div><h3>Start with the problem, not the feature</h3><p>Discovery first. A clear problem statement saves more sprints than any estimate.</p></div></div>
       <div class="pr"><span class="n">P2</span><div><h3>Let data set the order</h3><p>RICE, pivots and usage numbers decide the sequence. Opinions are inputs, not tie-breakers.</p></div></div>
       <div class="pr"><span class="n">P3</span><div><h3>Ship small, ship safe</h3><p>Staged rollouts and a ready rollback. In enterprise HR, trust is the product.</p></div></div>
-      <div class="pr"><span class="n">P4</span><div><h3>Translate both ways</h3><p>My engineering years help me turn business and compliance rules into specs developers can build, and explain trade-offs back to the business.</p></div></div>
+      <div class="pr"><span class="n">P4</span><div><h3>Translate both ways</h3><p>Turn business and compliance rules into specs developers can build, and explain trade-offs back.</p></div></div>
     </div>
   </section>
 
   <section id="changelog" class="tone">
-    <div class="sec-head" data-n="06"><span class="label"><b class="snum">06</b>Experience</span><h2>My career <em class="serif">journey</em></h2><p>From writing code to owning products. Each role taught me something I still use every day.</p></div>
+    <div class="sec-head" data-n="06"><span class="label"><b class="snum">06</b>Experience</span><h2>My career <em class="serif">journey</em></h2><p>From writing code to owning products.</p></div>
     <div class="log">
       <article class="ver now">
         <div class="vh"><span class="vtag">Product management &middot; now</span><span class="dates">May 2024 &ndash; Present</span></div>
         <h3>Product Analyst &rarr; Senior Product Analyst</h3>
         <p class="org">AIT Global India Pvt. Ltd. &middot; NIRAXO enterprise HRMS</p>
         <ul>
-          <li><i class="added">Added</i><span>Decision ownership for backlog sequencing, requirements and MVP scope</span></li>
+          <li><i class="shipped">Owned</i><span>Core HR, Time Tracking and Payroll: backlog, requirements and MVP scope</span></li>
           <li><i class="shipped">Shipped</i><span>HR Messaging Suite, Onboarding and Offboarding modules</span></li>
           <li><i class="improved">Improved</i><span>Time Tracking adoption from 50 to 110 active users</span></li>
-          <li><i class="added">Added</i><span>Staged rollouts and rollback plans for critical releases</span></li>
-          <li><i class="shipped">Owned</i><span>Core HR, Time Tracking (Attendance, Regularisation, Leave, Overtime), Payroll</span></li>
         </ul>
       </article>
       <article class="ver">
@@ -1157,10 +1110,8 @@ html{overflow-x:clip}
         <h3>Technical Trainee &rarr; Product Coordinator</h3>
         <p class="org">Lighthouse Infosystem Pvt. Ltd. &middot; WMA web and mobile platform</p>
         <ul>
-          <li><i class="added">Added</i><span>Requirements, process flows, acceptance criteria and sprint coordination</span></li>
-          <li><i class="added">Added</i><span>Client demos and stakeholder bridging for configuration-heavy projects</span></li>
-          <li><i class="shipped">Shipped</i><span>Solutions for manufacturing, steel and solar energy clients</span></li>
-          <li><i class="improved">Improved</i><span>Delivery efficiency by managing cross-team dependencies</span></li>
+          <li><i class="added">Added</i><span>Requirements, acceptance criteria, sprint coordination and client demos</span></li>
+          <li><i class="shipped">Shipped</i><span>A configurable ERP, CRM and HRMS platform for manufacturing, steel and solar clients</span></li>
         </ul>
       </article>
       <article class="ver">
@@ -1176,15 +1127,15 @@ html{overflow-x:clip}
   </section>
 
   <section id="skills" class="light">
-    <div class="sec-head" data-n="07"><span class="label"><b class="snum">07</b>Toolkit</span><h2>Certification, skills and <em class="serif">recognition</em></h2><p>What I bring to a team, and how my work has been recognised.</p></div>
+    <div class="sec-head" data-n="07"><span class="label"><b class="snum">07</b>Toolkit</span><h2>Certification, skills and <em class="serif">recognition</em></h2></div>
     <div class="cert" id="cert">
       <span class="seal" aria-hidden="true">SAFe<br>6.0<br>POPM</span>
-      <div><span class="k">CERTIFICATION</span><h3>Certified SAFe&reg; 6.0 Product Owner / Product Manager</h3><p>Issued by Scaled Agile, Inc. Covers product ownership in the Scaled Agile Framework: PI planning, backlog refinement, writing features and stories, and delivering value across agile teams at scale.</p></div>
+      <div><span class="k">CERTIFICATION</span><h3>Certified SAFe&reg; 6.0 Product Owner / Product Manager</h3><p>Issued by Scaled Agile, Inc. PI planning, backlog refinement and delivery across agile teams at scale.</p></div>
       <div class="cert-side"><span class="yr">2025</span><a class="verify" href="https://www.credly.com/badges/3f31f796-da46-45a0-abd7-21e99f90c30b/public_url" target="_blank" rel="noopener noreferrer">Verify on Credly &#8599;</a><span class="cid">Credential ID 05361202-9286</span></div>
     </div>
     <div class="grid3">
       <div><h3>Product &amp; delivery</h3><ul class="chips">
-        <li class="chip">Product strategy</li><li class="chip">Product discovery</li><li class="chip">Backlog management</li><li class="chip">Data-driven prioritisation</li><li class="chip">Requirements engineering</li><li class="chip">Release management</li><li class="chip">Agile / Scrum</li><li class="chip">Stakeholder management</li><li class="chip">Risk &amp; compliance</li><li class="chip">Enterprise configuration</li>
+        <li class="chip">Product discovery</li><li class="chip">Backlog &amp; prioritisation</li><li class="chip">Requirements</li><li class="chip">Release management</li><li class="chip">Agile / Scrum</li><li class="chip">Stakeholder management</li>
       </ul>
       <h3 style="margin-top:24px">Tools</h3><ul class="chips">
         <li class="chip">Jira</li><li class="chip">SQL</li><li class="chip">Excel (RICE, pivots)</li><li class="chip">Miro</li><li class="chip">FigJam</li><li class="chip">Draw.io</li>
@@ -1204,7 +1155,7 @@ html{overflow-x:clip}
 
   <section id="contact" style="padding-top:0">
     <div class="contact">
-      <div><span class="label"><b class="snum">08</b>Contact</span><h2>Have a hard product problem? <em>Let's talk.</em></h2><p>Email or call, whichever suits you. I'm happy to talk about product roles, enterprise HRMS and B2B SaaS, or just compare notes on prioritisation.</p></div>
+      <div><span class="label"><b class="snum">08</b>Contact</span><h2>Have a hard product problem? <em>Let's talk.</em></h2><p>Email or call, whichever suits you.</p></div>
       <div class="ways">
         <div class="way"><span class="k">Email</span><span class="v" id="email" data-u="inasavm" data-d="moc.evil">mvasani [at] live [dot] com</span><button type="button" data-copy="email">Copy</button></div>
         <div class="way"><span class="k">Mobile</span><a class="v" id="phone" data-p="9993230068" href="#contact">+91 &middot;&middot;&middot;&middot;&middot; &middot;&middot;&middot;&middot;&middot;</a><button type="button" data-copy="phone">Copy</button></div>
