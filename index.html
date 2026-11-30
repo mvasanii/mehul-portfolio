@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/mehul-560.jpg" imagesrcset="assets/mehul-560.jpg 560w, assets/mehul.jpg 900w" imagesizes="(max-width: 880px) 360px, 520px" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 /* Layout: person-first dark hero with an "at a glance" card, then case studies, AI projects, a live RICE board and a career journey. */
 :root{
@@ -783,101 +783,11 @@ nav ul a::after, .progress{background:var(--peach)}
   .onepager, .metrics, .case, .mini, .ai-card, .tablebox, .ctrl{background-color:rgba(255,255,255,.94)}
   .board-wrap .tablebox, .board-wrap .ctrl, .tag, .here, nav{background-color:rgba(16,20,42,.95)}
 }
-
-/* ================= Hand-made pass: fewer effects, plainer surfaces ================= */
-:root{
-  --display:"Newsreader",Georgia,"Times New Roman",serif;
-  --serif:"Newsreader",Georgia,serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --paper:#FBFAFE;
-}
-body{font-family:var(--body)}
-h1,h2,h3,h4{font-family:var(--display); font-weight:500; letter-spacing:-.01em}
-/* no floating glows, grain, cursor or pointer sheen */
-.ambient, .cursor, .here, .progress{display:none!important}
-html{background:var(--lav)}
-body::after{content:none!important}
-.light::before, .portrait::before, .contact::before{content:none!important}
-.case::after, .mini::after, .onepager::after, .ai-card::after, .cert::after, .metrics::after, .ctrl::after{content:none!important}
-.case::before{content:none!important}
-/* flat panels instead of frosted glass */
-.onepager, .case, .mini, .ai-card, .ai-facts, .ai-visual, .browser, .tablebox, .ctrl, .way, .dec, .honest, .story .full, .cert-badge, .totop, .pbtn:not(.primary), .menu-btn, .rail a b, .rail a span{
-  -webkit-backdrop-filter:none!important; backdrop-filter:none!important; box-shadow:none!important}
-.onepager, .case, .mini, .ai-card, .tablebox, .ctrl, .dec, .honest, .story .full{background:var(--paper)!important; border:1px solid var(--line)!important}
-.onepager, .case, .ai-card, .cert, .browser{border-radius:6px}
-.mini, .tablebox, .ctrl, .dec, .way{border-radius:4px}
-.board-wrap .tablebox, .board-wrap .ctrl{background:rgba(255,255,255,.04)!important; border-color:var(--line)!important}
-nav{-webkit-backdrop-filter:none; backdrop-filter:none; background:#10142A; box-shadow:none}
-.tone{background:transparent; box-shadow:none}
-/* buttons: plain peach, no glow, no gradient */
-.navcta, .pbtn.primary, .verify, .ai-cta a.go, .btn.primary{background:var(--peach)!important; box-shadow:none!important; border-radius:4px}
-.pbtn.primary:hover, .navcta:hover, .ai-cta a.go:hover, .verify:hover{background:#F0A587!important; box-shadow:none!important}
-.pbtn{border-radius:4px}
-.case:hover, .mini:hover, .light .case:hover, .light .mini:hover, .cert-badge:hover{transform:none; box-shadow:none!important; border-color:var(--line)!important}
-.case:hover summary::after{transform:none}
-/* hero: still photo, no animated entrance */
-.phero{background:#000}
-.phero-text > *, .portrait img{animation:none!important}
-.bigname{font:500 clamp(3rem,8vw,6rem)/.98 var(--display); letter-spacing:-.02em}
-.roleline{margin-top:14px}
-.tagline{font-size:1.15rem; max-width:44ch}
-.phero .cert-badge{background:transparent!important; border-radius:4px; border-color:rgba(245,182,158,.5)}
-/* section heads: number stays, decoration goes */
-.sec-head::before, .about-copy::before{content:none!important}
-.js .sec-head.reveal::after, .js .about-copy.reveal::after{transform:none!important}
-.sec-head h2, .about-copy h2{font-weight:500; letter-spacing:-.015em; font-size:clamp(2rem,4.4vw,3rem); line-height:1.08}
-.snum, .light .snum, .contact .snum{background:none!important; box-shadow:none!important; color:var(--accent)!important; padding:0; font:500 .8rem var(--mono)}
-.snum::after{content:" /"; opacity:.5}
-.board-wrap .snum{color:var(--peach)!important}
-.label{letter-spacing:.08em}
-/* case studies: only the one with a real number keeps a big figure */
-.cases{gap:18px}
-.case-top{grid-template-columns:1fr auto}
-.impact .big{font:500 clamp(2rem,3.4vw,2.6rem)/1 var(--display)}
-.earlier{font:500 .78rem var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:48px 0 0}
-.minis{margin-top:14px; gap:0; border-top:1px solid var(--line)}
-.mini{background:transparent!important; border:0!important; border-bottom:1px solid var(--line)!important; border-radius:0; padding:18px 20px 18px 0}
-.mini + .mini{padding-left:20px; border-left:1px solid var(--line)!important}
-@media (max-width:760px){.mini + .mini{padding-left:0; border-left:0!important}}
-/* mArtha */
-.ai-sub{margin-top:6px; font:italic 400 1.05rem var(--serif); color:var(--muted)}
-.ai-name{font-weight:600}
-.ai-stats b{font:500 1.5rem/1 var(--display)}
-.browser{border:1px solid var(--line)}
-.phone{box-shadow:none; border-width:3px}
-.shots:hover .phone{transform:none}
-.js .shots.reveal .browser{clip-path:none!important}
-.js .shots.reveal .phone{transform:none!important; opacity:1!important}
-/* principles: a plain numbered list */
-.principles{grid-template-columns:1fr; max-width:760px}
-.pr, .pr:nth-child(odd), .pr:nth-child(even){grid-template-columns:44px 1fr; padding:22px 0; border-left:0; background:none!important; box-shadow:none!important}
-.sec-head[data-n]::after, .about-copy[data-n]::after{content:none!important}
-.board-wrap{background:#10142A!important}
-.pr h3{font-size:1.25rem}
-/* experience: plain bullets */
-.ver li{display:list-item; list-style:disc; margin-left:1.1em}
-.ver ul{list-style:disc}
-.ver .vtag{background:none!important; border:0!important; box-shadow:none!important; padding:0}
-/* skills as plain lists, not pills */
-.chips{gap:0 .35em}
-.chip{background:none!important; border:0!important; box-shadow:none!important; padding:0; border-radius:0; font-size:.95rem}
-.chip:not(:last-child)::after{content:","}
-/* certification card: solid navy */
-.cert{background:#10142A!important; border:0; box-shadow:none!important}
-/* contact: flat peach block */
-.contact{background:#F5B69E!important; border:0; box-shadow:none!important; border-radius:6px}
-.contact .way{background:rgba(255,255,255,.4)!important; border:1px solid rgba(27,33,64,.12)!important}
-/* footer: small and quiet */
-.bigfoot{padding-block:48px 32px}
-.bf-line{font:400 1.6rem var(--display); letter-spacing:0; max-width:none; color:var(--ink)}
-/* rail: smaller and calmer */
-.rail a b{background:#10142A; border-color:rgba(255,255,255,.14)}
-.rail a.on b{background:var(--peach); border-color:var(--peach)}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav class="gut"><div class="wrap">
   <a class="logo" href="#top">mehul<span>.</span>vasani</a>
   <ul>
@@ -890,7 +800,8 @@ nav{-webkit-backdrop-filter:none; backdrop-filter:none; background:#10142A; box-
     <li><a href="#skills">Skills</a></li>
   </ul>
   <div class="nav-right"><a class="navcta" href="#contact">Contact</a><button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button></div>
-</div></nav>
+</div><span class="progress" aria-hidden="true"></span></nav>
+<div class="cursor" aria-hidden="true"></div>
 <aside class="rail" aria-label="Page sections">
   <a href="#about" data-sec="about"><b>01</b><span>About</span></a>
   <a href="#work" data-sec="work"><b>02</b><span>Case studies</span></a>
@@ -901,11 +812,13 @@ nav{-webkit-backdrop-filter:none; backdrop-filter:none; background:#10142A; box-
   <a href="#skills" data-sec="skills"><b>07</b><span>Toolkit</span></a>
   <a href="#contact" data-sec="contact"><b>08</b><span>Contact</span></a>
 </aside>
+<div class="here" id="here" aria-live="polite"><span class="here-num" id="hereNum">01</span><span class="here-name" id="hereName">About me</span><span class="here-of">of 08</span></div>
 
 
 <header class="phero gut" id="top"><div class="wrap">
   <div class="phero-text">
-    <h1 class="bigname">Mehul Vasani</h1>
+    <p class="hello">Hello, I'm</p>
+    <h1 class="bigname">Mehul<br><em class="serif">Vasani</em><span>.</span></h1>
     <p class="roleline">Product Owner &middot; Senior Product Analyst at <b>AIT Global</b></p>
     <p class="tagline">Product professional with an engineer's mindset, focused on building solutions users love and businesses rely on.</p>
     <div class="cta">
@@ -921,6 +834,9 @@ nav{-webkit-backdrop-filter:none; backdrop-filter:none; background:#10142A; box-
   </div>
   <figure class="portrait">
     <img src="assets/mehul.jpg" srcset="assets/mehul-560.jpg 560w, assets/mehul.jpg 900w" sizes="(max-width: 880px) 360px, 520px" alt="Mehul Vasani in a beige suit and black shirt" width="900" height="900" fetchpriority="high">
+    <figcaption class="tag t1"><span class="live"></span>Based in Pune, India</figcaption>
+    <span class="tag t2">6+ years in tech &amp; product</span>
+    <span class="tag t3">Best Client Partner 2026</span>
   </figure>
 </div></header>
 
@@ -931,31 +847,41 @@ nav{-webkit-backdrop-filter:none; backdrop-filter:none; background:#10142A; box-
     <div class="about-grid">
       <div class="about-copy" data-n="01">
         <span class="label"><b class="snum">01</b>About me</span>
-        <h2>Engineer first, product person now</h2>
+        <h2>A little about <em class="serif">who I am</em></h2>
         <p>I studied computer science in Nagpur and started my career in 2019 as a software engineer. Writing code taught me how systems really work, but I kept getting pulled towards the bigger questions: who is this for, and why does it matter?</p>
         <p>That curiosity moved me into product. Today I own HRMS modules at AIT Global, working with Sales, Engineering, Design, QA, DevOps and Compliance to ship things that hold up for large enterprise clients.</p>
         <p>I also enjoy teaching, and won a Best Trainer award for it. Outside work, I build my own tools. My latest is <a href="#ai">mArtha</a>, a money-planning app I built for myself with AI.</p>
+        <div class="trust-row"><span>Best Client Partner 2026</span><span>2&times; GEM of the Month</span><span>Best Trainer award</span></div>
       </div>
       <aside class="onepager" aria-label="Mehul at a glance">
         <div class="op-head"><b>AT A GLANCE</b><span>Pune, India</span></div>
         <dl style="margin:0">
-          <div class="op-row"><dt>Now</dt><dd>Senior Product Analyst, AIT Global</dd></div>
+          <div class="op-row"><dt>Now</dt><dd><span class="pill">Current</span>Senior Product Analyst, AIT Global</dd></div>
           <div class="op-row"><dt>What I do</dt><dd>Turn complex business and compliance needs into clear, buildable product scope.</dd></div>
           <div class="op-row"><dt>Strengths</dt><dd>Discovery, backlog prioritisation, MVP scoping, safe releases</dd></div>
           <div class="op-row"><dt>Domain</dt><dd>HRMS: Core HR, Time &amp; Attendance, Payroll</dd></div>
+          <div class="op-row"><dt>Certified</dt><dd>SAFe&reg; 6.0 POPM (2025)</dd></div>
           <div class="op-row"><dt>Studied</dt><dd>MCA, RCOEM Nagpur</dd></div>
         </dl>
       </aside>
     </div>
   </section>
 
+  <div class="metrics" aria-label="Impact highlights">
+    <div class="metric"><span class="num">14</span><span class="what">Versions of my AI-built app mArtha shipped in about 3 days</span></div>
+    <div class="metric"><span class="num">2.2<small>&times;</small></span><span class="what">Time Tracking active users, 50 to 110 in one month</span></div>
+    <div class="metric"><span class="num">65<small>%</small></span><span class="what">Faster backend processing in a GPTW product</span></div>
+    <div class="metric"><span class="num">6<small>+ yrs</small></span><span class="what">Across engineering, product coordination and ownership</span></div>
+  </div>
+
   <section id="work" class="light">
-    <div class="sec-head" data-n="02"><span class="label"><b class="snum">02</b>Case studies</span><h2>Three things I shipped at AIT Global</h2><p>All three are from NIRAXO, the enterprise HRMS I work on. Open one to read the problem, the calls I made and what I took away.</p></div>
+    <div class="sec-head" data-n="02"><span class="label"><b class="snum">02</b>Case studies</span><h2>Three bets, and how they <em class="serif">paid off</em></h2><p>Each one starts with the outcome. Open a case to see the problem, my decisions and what I learned.</p></div>
     <div class="cases">
 
       <article class="case">
         <div class="case-top">
           <div><p class="kicker">NIRAXO HRMS &middot; Monetisation &middot; AIT Global</p><h3>HR Messaging Suite: an upsell that also stopped churn</h3></div>
+          <div class="impact"><span class="big">Upsell</span><span class="cap">clients moved to higher-tier plans</span></div>
         </div>
         <dl class="tldr">
           <div><dt>Problem</dt><dd>Sales needed a strong reason for enterprise clients to move to higher-tier plans.</dd></div>
@@ -976,7 +902,7 @@ nav{-webkit-backdrop-filter:none; backdrop-filter:none; background:#10142A; box-
 
       <article class="case">
         <div class="case-top">
-          <div><p class="kicker">NIRAXO HRMS &middot; Adoption &middot; AIT Global</p><h3>Time Tracking: from 50 to 110 active users in a month</h3></div>
+          <div><p class="kicker">NIRAXO HRMS &middot; Adoption &middot; AIT Global</p><h3>Time Tracking: doubling active users in the first month</h3></div>
           <div class="impact"><span class="big">50&rarr;110</span><span class="cap">active users in one month</span></div>
         </div>
         <dl class="tldr">
@@ -999,6 +925,7 @@ nav{-webkit-backdrop-filter:none; backdrop-filter:none; background:#10142A; box-
       <article class="case">
         <div class="case-top">
           <div><p class="kicker">NIRAXO HRMS &middot; Release management &middot; AIT Global</p><h3>Shipping critical HR releases without breaking trust</h3></div>
+          <div class="impact"><span class="big">Staged</span><span class="cap">rollouts with rollback plans</span></div>
         </div>
         <dl class="tldr">
           <div><dt>Problem</dt><dd>In HR software, a bad release hurts clients' employees, not just a dashboard.</dd></div>
@@ -1018,29 +945,28 @@ nav{-webkit-backdrop-filter:none; backdrop-filter:none; background:#10142A; box-
       </article>
     </div>
 
-    <h3 class="earlier">Before AIT Global</h3>
     <div class="minis">
       <div class="mini"><p class="kicker">Lighthouse Infosystem</p><h3>WMA configurable platform</h3><p class="out">ERP, CRM and HRMS from one base</p><p class="d">Helped turn backend architecture into a configurable platform for clients in manufacturing, steel and solar energy.</p></div>
       <div class="mini"><p class="kicker">Great Place IT</p><h3>Backend performance</h3><p class="out">Up to 65% faster processing</p><p class="d">Optimised backend processing for a product used by Great Place to Work organisations.</p></div>
-      <div class="mini"><p class="kicker">Great Place IT</p><h3>Feedback modules</h3><p class="out">Better response rates</p><p class="d">Built feedback features for the same product, which raised engagement and client response rates.</p></div>
+      <div class="mini"><p class="kicker">Great Place IT</p><h3>Feedback modules</h3><p class="out">Higher engagement</p><p class="d">Built feedback features that clearly improved engagement and client response rates.</p></div>
     </div>
   </section>
 </div>
 
 <div class="wrap">
   <section id="ai" class="tone">
-    <div class="sec-head" data-n="03"><span class="label"><b class="snum">03</b>AI projects</span><h2>A budgeting app I built for myself</h2><p>My budget, spending, SIPs, cards and EMIs lived in different places, and I wanted one view of plan versus actual. So in November 2026 I built it, with Claude as my build team. I made the product calls; Claude helped with design, code, tests and deployment.</p></div>
+    <div class="sec-head" data-n="03"><span class="label"><b class="snum">03</b>AI projects</span><h2>Building products with AI, <em class="serif">end to end</em></h2><p>Outside my day job, I use AI as my build team. I own the product thinking; AI helps me design, code, test and ship.</p></div>
     <article class="ai-card">
       <div class="ai-top">
         <div>
           <p class="kicker">Personal product &middot; Idea to live test release &middot; Nov 2026</p>
           <h3 class="ai-name">m<span>A</span>rtha</h3>
-          <p class="ai-sub">&ldquo;Mastermind Your Money&rdquo;</p>
+          <div class="ai-badges"><span class="ai-badge">Mastermind Your Money</span><span class="ai-badge alt">Built with Claude</span><span class="ai-badge alt">Solo PM + builder</span></div>
           <p class="lead">A free web app for people in India to plan a monthly budget, record what they actually spend, save and invest, and see on one dashboard what is left and where to improve.</p>
           <div class="ai-cta"><a class="go" href="https://marthaa.vercel.app" target="_blank" rel="noopener">Try the app tour</a><a href="#martha-story">Read the case study</a></div>
         </div>
         <figure class="shots" aria-label="mArtha screenshots">
-          <div class="browser"><img src="assets/martha-dashboard-800.jpg" srcset="assets/martha-dashboard-800.jpg 800w, assets/martha-dashboard.jpg 1366w" sizes="(max-width: 760px) 92vw, 600px" alt="mArtha dashboard with money donut, budget used bars and thought of the day" width="1366" height="768" loading="lazy"></div>
+          <div class="browser"><div class="bar"><i></i><i></i><i></i><span>marthaa.vercel.app</span></div><img src="assets/martha-dashboard-800.jpg" srcset="assets/martha-dashboard-800.jpg 800w, assets/martha-dashboard.jpg 1366w" sizes="(max-width: 760px) 92vw, 600px" alt="mArtha dashboard with money donut, budget used bars and thought of the day" width="1366" height="768" loading="lazy"></div>
           <div class="phone"><img src="assets/martha-mobile.jpg" alt="mArtha sign-in screen on a phone" width="403" height="690" loading="lazy"></div>
           <figcaption>Real screens from the app tour, with sample data</figcaption>
         </figure>
@@ -1052,6 +978,14 @@ nav{-webkit-backdrop-filter:none; backdrop-filter:none; background:#10142A; box-
         <div><b>37</b><span>user stories in 11 epics, MoSCoW-ranked</span></div>
         <div><b>69</b><span>automated tests (57 unit, 12 browser)</span></div>
         <div><b>&#8377;0</b><span>running cost beyond Claude Pro</span></div>
+      </div>
+
+      <div class="journey" aria-label="mArtha from thought to launch">
+        <div class="stage"><span class="st">01 Thought</span><h4>My own pain</h4><p>My budget, spending, SIPs, cards and EMIs lived in different places. I wanted one view, plan versus actual.</p></div>
+        <div class="stage"><span class="st">02 Discover</span><h4>Rules first</h4><p>Q&amp;A rounds turned into a PRD: what counts as spending, how card bills, EMIs and withdrawals work.</p></div>
+        <div class="stage"><span class="st">03 Define</span><h4>Scope and cuts</h4><p>37 stories, MoSCoW priorities, releases R1 to R4. A design review changed the money model.</p></div>
+        <div class="stage"><span class="st">04 Build</span><h4>PWA on free tiers</h4><p>Next.js, Supabase (Mumbai) and Vercel. Google sign-in, row-level security, 69 tests.</p></div>
+        <div class="stage"><span class="st">05 Launch</span><h4>Test release live</h4><p>V1.13 is live for invited testers. Public launch (V2.0) comes after a privacy check.</p></div>
       </div>
 
       <details id="martha-story">
@@ -1159,12 +1093,13 @@ nav{-webkit-backdrop-filter:none; backdrop-filter:none; background:#10142A; box-
         </div>
       </details>
     </article>
+    <p class="ai-more">More AI projects coming soon.</p>
   </section>
 </div>
 
 <section class="board-wrap" id="rice" style="margin-left:calc(-1*max(16px, env(safe-area-inset-left,0px))); margin-right:calc(-1*max(16px, env(safe-area-inset-right,0px)))">
   <div class="wrap gut">
-    <div class="sec-head" data-n="04"><span class="label"><b class="snum">04</b>How I prioritise</span><h2>How I rank a backlog (try it)</h2><p>This is how I sequence a backlog. Pick an item, change its numbers, and watch the ranking update. The items are sample HRMS ideas, not a real roadmap.</p></div>
+    <div class="sec-head" data-n="04"><span class="label"><b class="snum">04</b>How I prioritise</span><h2>Try my <em class="serif">RICE board</em></h2><p>This is how I sequence a backlog. Pick an item, change its numbers, and watch the ranking update. The items are sample HRMS ideas, not a real roadmap.</p></div>
     <div class="board">
       <div class="tablebox" tabindex="0" role="region" aria-label="RICE scores table">
         <table aria-label="RICE prioritisation example">
@@ -1187,28 +1122,28 @@ nav{-webkit-backdrop-filter:none; backdrop-filter:none; background:#10142A; box-
 
 <div class="wrap">
   <section id="principles" class="light">
-    <div class="sec-head" data-n="05"><span class="label"><b class="snum">05</b>How I work</span><h2>Four things I keep coming back to</h2></div>
+    <div class="sec-head" data-n="05"><span class="label"><b class="snum">05</b>Operating principles</span><h2>How I <em class="serif">work</em></h2><p>Four habits that guide every product decision I make.</p></div>
     <div class="principles">
-      <div class="pr"><span class="n">P1</span><div><h3>Start with the problem, not the feature</h3><p>Before we talk about a feature, I want to know who is stuck and why. Most rework I have seen started with a fuzzy problem.</p></div></div>
-      <div class="pr"><span class="n">P2</span><div><h3>Let data set the order</h3><p>I use RICE, pivots and usage numbers to set the order. Opinions still count, but as inputs.</p></div></div>
-      <div class="pr"><span class="n">P3</span><div><h3>Ship small, ship safe</h3><p>Release to a small group first and keep a rollback ready. HR software touches people's pay and access, so a bad release is expensive.</p></div></div>
+      <div class="pr"><span class="n">P1</span><div><h3>Start with the problem, not the feature</h3><p>Discovery first. A clear problem statement saves more sprints than any estimate.</p></div></div>
+      <div class="pr"><span class="n">P2</span><div><h3>Let data set the order</h3><p>RICE, pivots and usage numbers decide the sequence. Opinions are inputs, not tie-breakers.</p></div></div>
+      <div class="pr"><span class="n">P3</span><div><h3>Ship small, ship safe</h3><p>Staged rollouts and a ready rollback. In enterprise HR, trust is the product.</p></div></div>
       <div class="pr"><span class="n">P4</span><div><h3>Translate both ways</h3><p>My engineering years help me turn business and compliance rules into specs developers can build, and explain trade-offs back to the business.</p></div></div>
     </div>
   </section>
 
   <section id="changelog" class="tone">
-    <div class="sec-head" data-n="06"><span class="label"><b class="snum">06</b>Experience</span><h2>Where I have worked</h2></div>
+    <div class="sec-head" data-n="06"><span class="label"><b class="snum">06</b>Experience</span><h2>My career <em class="serif">journey</em></h2><p>From writing code to owning products. Each role taught me something I still use every day.</p></div>
     <div class="log">
       <article class="ver now">
         <div class="vh"><span class="vtag">Product management &middot; now</span><span class="dates">May 2024 &ndash; Present</span></div>
         <h3>Product Analyst &rarr; Senior Product Analyst</h3>
         <p class="org">AIT Global India Pvt. Ltd. &middot; NIRAXO enterprise HRMS</p>
         <ul>
-          <li>Decision ownership for backlog sequencing, requirements and MVP scope</li>
-          <li>HR Messaging Suite, Onboarding and Offboarding modules</li>
-          <li>Time Tracking adoption from 50 to 110 active users</li>
-          <li>Staged rollouts and rollback plans for critical releases</li>
-          <li>Core HR, Time Tracking (Attendance, Regularisation, Leave, Overtime), Payroll</li>
+          <li><i class="added">Added</i><span>Decision ownership for backlog sequencing, requirements and MVP scope</span></li>
+          <li><i class="shipped">Shipped</i><span>HR Messaging Suite, Onboarding and Offboarding modules</span></li>
+          <li><i class="improved">Improved</i><span>Time Tracking adoption from 50 to 110 active users</span></li>
+          <li><i class="added">Added</i><span>Staged rollouts and rollback plans for critical releases</span></li>
+          <li><i class="shipped">Owned</i><span>Core HR, Time Tracking (Attendance, Regularisation, Leave, Overtime), Payroll</span></li>
         </ul>
       </article>
       <article class="ver">
@@ -1216,10 +1151,10 @@ nav{-webkit-backdrop-filter:none; backdrop-filter:none; background:#10142A; box-
         <h3>Technical Trainee &rarr; Product Coordinator</h3>
         <p class="org">Lighthouse Infosystem Pvt. Ltd. &middot; WMA web and mobile platform</p>
         <ul>
-          <li>Requirements, process flows, acceptance criteria and sprint coordination</li>
-          <li>Client demos and stakeholder bridging for configuration-heavy projects</li>
-          <li>Solutions for manufacturing, steel and solar energy clients</li>
-          <li>Delivery efficiency by managing cross-team dependencies</li>
+          <li><i class="added">Added</i><span>Requirements, process flows, acceptance criteria and sprint coordination</span></li>
+          <li><i class="added">Added</i><span>Client demos and stakeholder bridging for configuration-heavy projects</span></li>
+          <li><i class="shipped">Shipped</i><span>Solutions for manufacturing, steel and solar energy clients</span></li>
+          <li><i class="improved">Improved</i><span>Delivery efficiency by managing cross-team dependencies</span></li>
         </ul>
       </article>
       <article class="ver">
@@ -1227,15 +1162,15 @@ nav{-webkit-backdrop-filter:none; backdrop-filter:none; background:#10142A; box-
         <h3>Software Engineer</h3>
         <p class="org">Great Place IT Services &middot; product for GPTW organisations</p>
         <ul>
-          <li>Backend processing performance by up to 65%</li>
-          <li>Feedback modules that raised engagement and response rates</li>
+          <li><i class="improved">Improved</i><span>Backend processing performance by up to 65%</span></li>
+          <li><i class="shipped">Shipped</i><span>Feedback modules that raised engagement and response rates</span></li>
         </ul>
       </article>
     </div>
   </section>
 
   <section id="skills" class="light">
-    <div class="sec-head" data-n="07"><span class="label"><b class="snum">07</b>Toolkit</span><h2>Certification, skills and awards</h2></div>
+    <div class="sec-head" data-n="07"><span class="label"><b class="snum">07</b>Toolkit</span><h2>Certification, skills and <em class="serif">recognition</em></h2><p>What I bring to a team, and how my work has been recognised.</p></div>
     <div class="cert" id="cert">
       <span class="seal" aria-hidden="true">SAFe<br>6.0<br>POPM</span>
       <div><span class="k">CERTIFICATION</span><h3>Certified SAFe&reg; 6.0 Product Owner / Product Manager</h3><p>Issued by Scaled Agile, Inc. Covers product ownership in the Scaled Agile Framework: PI planning, backlog refinement, writing features and stories, and delivering value across agile teams at scale.</p></div>
@@ -1263,7 +1198,7 @@ nav{-webkit-backdrop-filter:none; backdrop-filter:none; background:#10142A; box-
 
   <section id="contact" style="padding-top:0">
     <div class="contact">
-      <div><span class="label"><b class="snum">08</b>Contact</span><h2>Get in touch</h2><p>Email is the best way to reach me. I'm happy to talk about product roles, enterprise HRMS and B2B SaaS, or just compare notes on prioritisation.</p></div>
+      <div><span class="label"><b class="snum">08</b>Contact</span><h2>Have a hard product problem? <em>Let's talk.</em></h2><p>I'm happy to talk about product roles, enterprise HRMS and B2B SaaS, or just compare notes on prioritisation.</p></div>
       <div class="ways">
         <div class="way"><span class="k">Email</span><span class="v" id="email" data-u="inasavm" data-d="moc.evil">mvasani [at] live [dot] com</span><button type="button" data-copy="email">Copy</button></div>
         <div class="way"><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/mvasani/" target="_blank" rel="noopener">in/mvasani</a><span></span></div>
@@ -1272,7 +1207,7 @@ nav{-webkit-backdrop-filter:none; backdrop-filter:none; background:#10142A; box-
   </section>
 
   <footer class="bigfoot">
-    <p class="bf-line">Thanks for reading.</p>
+    <p class="bf-line">Let's build something people <em class="serif">love</em>.</p>
     <div class="bf-row">
       <span>&copy; 2026 Mehul Vasani &middot; Pune, India &middot; <span class="ver-label" title="Website version">V0.7</span></span>
       <a class="totop" href="#top">Back to top &#8593;</a>

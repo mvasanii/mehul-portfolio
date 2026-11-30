@@ -50,10 +50,15 @@
 })();
 
 (function(){
-  // active nav link
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+  // progress bar + active nav link
+  var bar = document.querySelector('.progress');
   var links = Array.prototype.slice.call(document.querySelectorAll('nav ul a'));
   var secs = links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
   function onScroll(){
+    var h = root.scrollHeight - innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
     var cur = null;
     secs.forEach(function(s){ if (s.getBoundingClientRect().top < innerHeight * .35) cur = s; });
     links.forEach(function(a){ a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur.id); });
@@ -62,9 +67,35 @@
   var nav = document.querySelector('nav'), mb = document.getElementById('menuBtn');
   if (mb){ mb.addEventListener('click', function(){ var o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
     links.forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); }); }); }
+  if (reduce || !('IntersectionObserver' in window)) return;
+  // scroll reveals
+  var targets = document.querySelectorAll('.sec-head, .case, .mini, .ai-card, .board, .pr, .ver, .grid3 > div, .cert, .contact, .about-copy, .about-me .onepager, .metrics, .shots');
+  root.classList.add('js');
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+  Array.prototype.forEach.call(targets, function(el, i){
+    el.classList.add('reveal');
+    if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); else io.observe(el);
+  });
+  // count-up for impact numbers (final values are already in the HTML)
+  var nums = document.querySelectorAll('.metric .num, .ai-stats b');
+  var io2 = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return; io2.unobserve(e.target);
+      var el = e.target, node = el.firstChild;
+      if (!node || node.nodeType !== 3) return;
+      var m = node.nodeValue.match(/^(~?)(\d+(?:\.\d+)?)(.*)$/); if (!m) return;
+      var end = parseFloat(m[2]), dec = (m[2].split('.')[1] || '').length, t0 = null;
+      function step(ts){ if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1200), v = end * (1 - Math.pow(1 - p, 3));
+        node.nodeValue = m[1] + v.toFixed(dec) + m[3]; if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }, {threshold:.6});
+  Array.prototype.forEach.call(nums, function(n){ io2.observe(n); });
 })();
 
-// section rail (desktop)
+// section rail (desktop) and "you are here" bar (phones)
 (function(){
   var names = {about:'About me', work:'Case studies', ai:'AI projects', rice:'How I prioritise', principles:'Principles', changelog:'Experience', skills:'Toolkit', contact:'Contact'};
   var ids = Object.keys(names);
@@ -86,4 +117,35 @@
     if (nm) nm.textContent = names[id];
   }
   addEventListener('scroll', tick, {passive:true}); addEventListener('resize', tick); tick();
+})();
+
+// custom cursor and magnetic buttons (desktop with a mouse, motion allowed)
+(function(){
+  var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!fine || reduce) return;
+  var c = document.querySelector('.cursor'); if (!c) return;
+  var x = -100, y = -100, cx = -100, cy = -100;
+  var first = true;
+  addEventListener('mousemove', function(e){ x = e.clientX; y = e.clientY; if (first) { cx = x; cy = y; first = false; } if (x || y) c.classList.add('on'); }, {passive:true});
+  document.addEventListener('mouseleave', function(){ c.classList.remove('on'); });
+  (function loop(){ cx += (x - cx) * .2; cy += (y - cy) * .2; c.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)'; requestAnimationFrame(loop); })();
+  document.addEventListener('mouseover', function(e){ if (e.target.closest('a, button, summary, select, input, .case')) c.classList.add('big'); });
+  document.addEventListener('mouseout', function(e){ if (e.target.closest('a, button, summary, select, input, .case')) c.classList.remove('big'); });
+  var mags = document.querySelectorAll('.pbtn, .navcta, .verify, .ai-cta a, .totop');
+  Array.prototype.forEach.call(mags, function(m){
+    m.classList.add('magnet');
+    m.addEventListener('mousemove', function(e){ var b = m.getBoundingClientRect(); var dx = e.clientX - (b.left + b.width/2), dy = e.clientY - (b.top + b.height/2); m.style.transform = 'translate(' + dx*.25 + 'px,' + dy*.35 + 'px)'; });
+    m.addEventListener('mouseleave', function(){ m.style.transform = ''; });
+  });
+})();
+
+// liquid glass: a soft light follows the pointer across glass panels
+(function(){
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('pointermove', function(e){
+    var g = e.target.closest && e.target.closest('.case, .mini, .onepager, .ai-card, .cert, .metrics, .ctrl'); if (!g) return;
+    var b = g.getBoundingClientRect();
+    g.style.setProperty('--mx', (e.clientX - b.left) + 'px'); g.style.setProperty('--my', (e.clientY - b.top) + 'px');
+  }, {passive:true});
 })();
