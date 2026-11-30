@@ -3,6 +3,11 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
+## V0.10 (2026-11-30)
+- Less text on the page (about 28% fewer words). Design unchanged.
+- Shorter About, case study, AI project, prioritisation, principles, experience, toolkit and contact copy.
+- Removed repeated blocks: awards row in About, extra At a glance rows, small cards under case studies, mArtha journey cards, mArtha Screens and Build journey in the full case study.
+
 ## V0.9 (2026-11-30)
 - Back to the V0.7 liquid glass design (V0.8 "plainer look" was rolled back).
 - Added mobile number to Contact, with Copy and tap-to-call. Stored reversed in the page so bots can't read it easily.
