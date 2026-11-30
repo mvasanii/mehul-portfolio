@@ -5,6 +5,13 @@
   var r = function(s){ return s.split('').reverse().join(''); };
   el.textContent = r(el.dataset.u) + '\u0040' + r(el.dataset.d);
 })();
+// Mobile number is stored reversed for the same reason; rebuilt as text and a tap-to-call link.
+(function(){
+  var el = document.getElementById('phone'); if (!el || !el.dataset.p) return;
+  var n = el.dataset.p.split('').reverse().join('');
+  el.textContent = '+91 ' + n.slice(0,5) + ' ' + n.slice(5);
+  el.setAttribute('href', 'tel:+91' + n);
+})();
 (function(){
   var IMP=[0.25,0.5,1,2,3];
   var items=[

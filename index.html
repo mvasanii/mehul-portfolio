@@ -783,6 +783,12 @@ nav ul a::after, .progress{background:var(--peach)}
   .onepager, .metrics, .case, .mini, .ai-card, .tablebox, .ctrl{background-color:rgba(255,255,255,.94)}
   .board-wrap .tablebox, .board-wrap .ctrl, .tag, .here, nav{background-color:rgba(16,20,42,.95)}
 }
+
+/* stop sideways scrolling on small phones */
+html{overflow-x:clip}
+/* contact rows: number and email stay on one line */
+.contact .way .v{white-space:nowrap; overflow-wrap:normal}
+@media (max-width:480px){.contact .way{grid-template-columns:minmax(0,1fr) auto; row-gap:2px} .contact .way .k{grid-column:1 / -1}}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -1198,9 +1204,10 @@ nav ul a::after, .progress{background:var(--peach)}
 
   <section id="contact" style="padding-top:0">
     <div class="contact">
-      <div><span class="label"><b class="snum">08</b>Contact</span><h2>Have a hard product problem? <em>Let's talk.</em></h2><p>I'm happy to talk about product roles, enterprise HRMS and B2B SaaS, or just compare notes on prioritisation.</p></div>
+      <div><span class="label"><b class="snum">08</b>Contact</span><h2>Have a hard product problem? <em>Let's talk.</em></h2><p>Email or call, whichever suits you. I'm happy to talk about product roles, enterprise HRMS and B2B SaaS, or just compare notes on prioritisation.</p></div>
       <div class="ways">
         <div class="way"><span class="k">Email</span><span class="v" id="email" data-u="inasavm" data-d="moc.evil">mvasani [at] live [dot] com</span><button type="button" data-copy="email">Copy</button></div>
+        <div class="way"><span class="k">Mobile</span><a class="v" id="phone" data-p="9993230068" href="#contact">+91 &middot;&middot;&middot;&middot;&middot; &middot;&middot;&middot;&middot;&middot;</a><button type="button" data-copy="phone">Copy</button></div>
         <div class="way"><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/mvasani/" target="_blank" rel="noopener">in/mvasani</a><span></span></div>
       </div>
     </div>
@@ -1209,7 +1216,7 @@ nav ul a::after, .progress{background:var(--peach)}
   <footer class="bigfoot">
     <p class="bf-line">Let's build something people <em class="serif">love</em>.</p>
     <div class="bf-row">
-      <span>&copy; 2026 Mehul Vasani &middot; Pune, India &middot; <span class="ver-label" title="Website version">V0.7</span></span>
+      <span>&copy; 2026 Mehul Vasani &middot; Pune, India &middot; <span class="ver-label" title="Website version">V0.9</span></span>
       <a class="totop" href="#top">Back to top &#8593;</a>
     </div>
   </footer>

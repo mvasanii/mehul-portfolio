@@ -3,6 +3,13 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
+## V0.9 (2026-11-30)
+- Back to the V0.7 liquid glass design (V0.8 "plainer look" was rolled back).
+- Added mobile number to Contact, with Copy and tap-to-call. Stored reversed in the page so bots can't read it easily.
+
+## V0.8 (2026-11-30, rolled back)
+- Tried a plainer, less templated look (new fonts, fewer effects). Rolled back in V0.9.
+
 ## V0.7 (2026-11-30)
 New liquid glass look with a new colour palette.
 - Frosted glass panels: cards, buttons, chips, nav and side rail now have blur, a see-through fill, bright edges and soft depth.
