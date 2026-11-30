@@ -564,10 +564,121 @@ body::after{content:""; position:fixed; inset:0; z-index:30; pointer-events:none
   .js .shots.reveal .browser{clip-path:none; transition:none}
   .js .shots.reveal .phone{transform:none; opacity:1; transition:none}
 }
+
+/* ================= Liquid glass theme (preview, not yet a version) ================= */
+:root{
+  --g-blur:blur(22px) saturate(170%);
+  --g-fill:linear-gradient(145deg, rgba(255,255,255,.11) 0%, rgba(255,255,255,.035) 45%, rgba(255,255,255,.06) 100%);
+  --g-edge:rgba(255,255,255,.14);
+  --g-shine:inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.05), inset 1px 0 0 rgba(255,255,255,.06);
+  --g-drop:0 24px 60px -28px rgba(0,0,0,.75), 0 2px 6px -2px rgba(0,0,0,.4);
+  --surface:rgba(255,255,255,.05); --line:rgba(255,255,255,.11);
+}
+.light{
+  --g-fill:linear-gradient(145deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.52) 50%, rgba(255,255,255,.68) 100%);
+  --g-edge:rgba(255,255,255,.95);
+  --g-shine:inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.04), 0 0 0 1px rgba(10,10,10,.06);
+  --g-drop:0 24px 50px -30px rgba(30,40,10,.35), 0 2px 6px -3px rgba(0,0,0,.12);
+  --surface:rgba(255,255,255,.6); --line:rgba(10,10,10,.09);
+  --bg:#F3F5EE;
+}
+html{background:#050505}
+body{background:transparent; overflow-x:clip}
+/* ambient light the glass refracts */
+.ambient{position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; background:#050505}
+.ambient i{position:absolute; border-radius:50%; filter:blur(80px); opacity:.55; will-change:transform}
+.ambient i:nth-child(1){width:46vmax; height:46vmax; left:-12vmax; top:-10vmax; background:radial-gradient(closest-side, rgba(196,240,66,.55), transparent); animation:drift1 28s ease-in-out infinite alternate}
+.ambient i:nth-child(2){width:40vmax; height:40vmax; right:-14vmax; top:30vh; background:radial-gradient(closest-side, rgba(196,240,66,.32), transparent); animation:drift2 34s ease-in-out infinite alternate}
+.ambient i:nth-child(3){width:38vmax; height:38vmax; left:20vw; bottom:-18vmax; background:radial-gradient(closest-side, rgba(255,255,255,.14), transparent); animation:drift3 40s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(18vw,22vh) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-22vw,-12vh) scale(.9)}}
+@keyframes drift3{to{transform:translate(16vw,-20vh) scale(1.1)}}
+
+/* the glass recipe */
+.onepager, .metrics, .case, .mini, .ai-card, .ai-facts, .ai-visual, .browser, .tablebox, .ctrl, .cert, .way, .chip, .flow span, .dec, .ai-more, .honest, .story .full,
+.tag, .cert-badge, .here, .rail a b, .rail a span, .totop, .pbtn:not(.primary), .menu-btn, .vtag, .ver:not(.now) .vtag, .trust-row span, .ai-badge{
+  background:var(--g-fill); border:1px solid var(--g-edge);
+  -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);
+  box-shadow:var(--g-shine), var(--g-drop);
+}
+.chip, .flow span, .vtag, .trust-row span, .ai-badge, .rail a b, .rail a span, .menu-btn, .pbtn:not(.primary), .totop{box-shadow:var(--g-shine)}
+.pbtn.ghost{background:transparent; border-color:transparent; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none}
+.trust-row span, .ai-badge, .vtag{color:var(--accent)}
+.onepager, .metrics, .case, .ai-card, .cert, .browser{border-radius:22px}
+.mini, .ai-facts, .ai-visual, .tablebox, .ctrl, .dec, .ai-more{border-radius:16px}
+.way{border-radius:14px}
+/* specular sheen that follows the pointer (set by site.js); falls back to a soft top-left glint */
+.case, .mini, .onepager, .ai-card, .cert, .metrics, .ctrl{position:relative; isolation:isolate}
+.case::after, .mini::after, .onepager::after, .ai-card::after, .cert::after, .metrics::after, .ctrl::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:2;
+  background:radial-gradient(420px circle at var(--mx,18%) var(--my,0%), rgba(255,255,255,.13), transparent 45%);
+  opacity:.9; transition:opacity .4s}
+.light .case::after, .light .mini::after, .light .cert::after{background:radial-gradient(420px circle at var(--mx,18%) var(--my,0%), rgba(196,240,66,.28), transparent 50%)}
+.case:hover, .mini:hover{border-color:rgba(196,240,66,.55); box-shadow:var(--g-shine), 0 0 0 1px rgba(196,240,66,.25), 0 30px 60px -28px rgba(0,0,0,.6)}
+.light .case:hover, .light .mini:hover{border-color:#fff; box-shadow:var(--g-shine), 0 0 0 1px rgba(77,124,15,.35), 0 30px 60px -30px rgba(40,60,10,.45)}
+.case::before{border-radius:22px 22px 0 0}
+
+/* nav: floating glass bar */
+nav{background:rgba(6,6,6,.64); -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%); border-bottom:1px solid rgba(255,255,255,.08); box-shadow:inset 0 -1px 0 rgba(255,255,255,.03), 0 10px 30px -20px rgba(0,0,0,.8)}
+@media (max-width:1080px){nav ul{background:rgba(8,8,8,.78); -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%); border-bottom:1px solid rgba(255,255,255,.08)} nav ul a{border-bottom-color:rgba(255,255,255,.06)}}
+.navcta, .pbtn.primary, .verify, .ai-cta a.go, .btn.primary{background:linear-gradient(180deg, #D6FA6A 0%, #C4F042 55%, #AEDB2E 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(0,0,0,.12), 0 8px 24px -10px rgba(196,240,66,.6)}
+.ai-cta a.go{color:#0A0A0A; border-color:rgba(255,255,255,.4)}
+
+/* hero keeps true black behind the photo, with a soft glass floor */
+.phero{background:#000}
+.phero .cert-badge{background:linear-gradient(145deg, rgba(196,240,66,.16), rgba(196,240,66,.05)); border-color:rgba(196,240,66,.55)}
+.tag{background:linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.05)); border-color:rgba(255,255,255,.18); -webkit-backdrop-filter:blur(14px) saturate(170%); backdrop-filter:blur(14px) saturate(170%)}
+
+/* metrics: one glass slab */
+.metrics{margin-top:-40px}
+.metric + .metric{border-left-color:var(--line)}
+
+/* dark bands become tinted glass sheets instead of flat grey */
+.tone{--bg:rgba(255,255,255,.025); --surface:rgba(255,255,255,.05); --line:rgba(255,255,255,.11); background:rgba(255,255,255,.025); box-shadow:0 0 0 100vmax rgba(255,255,255,.025)}
+.board-wrap{background:rgba(0,0,0,.35); border-color:rgba(255,255,255,.07)}
+.ctrl select{background:rgba(255,255,255,.06); border-color:var(--g-edge)}
+.dec th{background:rgba(255,255,255,.04)}
+.ai-visual{background:var(--g-fill)}
+
+/* light bands: frosted white with lime light behind the glass */
+.light{position:relative; isolation:isolate}
+.light::before{content:""; position:absolute; inset:0 -30vw; z-index:-1; pointer-events:none;
+  background:radial-gradient(38% 42% at 12% 18%, rgba(196,240,66,.45), transparent 70%),
+             radial-gradient(34% 40% at 88% 62%, rgba(196,240,66,.30), transparent 70%),
+             radial-gradient(30% 36% at 55% 96%, rgba(10,10,10,.07), transparent 70%)}
+.light .sec-head{border-top-color:rgba(10,10,10,.1)}
+.light .chip{color:#0A0A0A}
+
+/* certification card: dark glass even on the white band */
+.cert{background:linear-gradient(145deg, rgba(20,20,20,.88), rgba(10,10,10,.78)); border-color:rgba(255,255,255,.12); box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 30px 60px -30px rgba(0,0,0,.6)}
+.cert::after{background:radial-gradient(420px circle at var(--mx,18%) var(--my,0%), rgba(196,240,66,.18), transparent 50%)}
+
+/* contact: liquid lime glass */
+.contact{background:linear-gradient(140deg, rgba(214,250,106,.96) 0%, rgba(196,240,66,.92) 50%, rgba(170,214,44,.94) 100%)!important;
+  border:1px solid rgba(255,255,255,.55); box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(0,0,0,.1), 0 40px 80px -40px rgba(196,240,66,.55); border-radius:28px; position:relative; overflow:hidden; isolation:isolate}
+.contact::before{content:""; position:absolute; inset:-40% -10% auto auto; width:70%; height:120%; z-index:-1; pointer-events:none; background:radial-gradient(closest-side, rgba(255,255,255,.45), transparent); filter:blur(10px)}
+.contact .way{background:linear-gradient(145deg, rgba(255,255,255,.45), rgba(255,255,255,.18)); border-color:rgba(255,255,255,.6)!important; box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 10px 24px -16px rgba(30,40,0,.5)}
+
+/* side rail + mobile bar */
+.rail a span{color:#FAFAFA; background:rgba(12,12,12,.7)}
+.rail a b{background:linear-gradient(145deg, rgba(30,30,30,.75), rgba(10,10,10,.6)); color:#B5B5B5; border-color:rgba(255,255,255,.14)}
+.rail a.on b{background:linear-gradient(180deg, #D6FA6A, #C4F042); border-color:rgba(255,255,255,.5)}
+.here{background:linear-gradient(145deg, rgba(30,30,30,.72), rgba(10,10,10,.6))}
+.bigfoot{border-top-color:rgba(255,255,255,.08)}
+.snum{box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+
+/* fallback where backdrop-filter is missing: keep panels readable */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .onepager, .metrics, .case, .mini, .ai-card, .tablebox, .ctrl, .tag, .here, nav{background-color:rgba(20,20,20,.94)}
+  .light .case, .light .mini{background-color:rgba(255,255,255,.96)}
+}
+@media (prefers-reduced-motion: reduce){.ambient i{animation:none}}
+@media print{.ambient{display:none}}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav class="gut"><div class="wrap">
   <a class="logo" href="#top">mehul<span>.</span>vasani</a>
   <ul>

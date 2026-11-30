@@ -139,3 +139,13 @@
     m.addEventListener('mouseleave', function(){ m.style.transform = ''; });
   });
 })();
+
+// liquid glass: a soft light follows the pointer across glass panels
+(function(){
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('pointermove', function(e){
+    var g = e.target.closest && e.target.closest('.case, .mini, .onepager, .ai-card, .cert, .metrics, .ctrl'); if (!g) return;
+    var b = g.getBoundingClientRect();
+    g.style.setProperty('--mx', (e.clientX - b.left) + 'px'); g.style.setProperty('--my', (e.clientY - b.top) + 'px');
+  }, {passive:true});
+})();
