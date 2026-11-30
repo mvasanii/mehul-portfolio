@@ -3,6 +3,14 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
+## V0.7 (2026-11-30)
+New liquid glass look with a new colour palette.
+- Frosted glass panels: cards, buttons, chips, nav and side rail now have blur, a see-through fill, bright edges and soft depth.
+- New colours: Soft Lavender White (#E9E8F8) page, Powder Blue (#8DB9F0) glows and accents, Warm Sunset Peach (#F5B69E) buttons and highlights, deep navy text. Replaces black / white / lime.
+- Slowly drifting blue and peach light behind the glass; on desktop a soft light follows the mouse across cards.
+- Hero stays black so the photo blends in; RICE board and certification card use navy glass.
+- Peach glass Contact panel; favicon updated to peach.
+
 ## V0.6 (2026-11-28)
 - Removed the scrolling lime strip under the hero.
 
