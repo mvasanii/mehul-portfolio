@@ -3,6 +3,12 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
+## V0.11 (2026-12-03)
+- New "Download PDF" option: visitors can download the whole portfolio as a clean 6-page A4 PDF.
+- Download links in the hero, the Contact section and the footer.
+- The PDF has all 8 sections, in a print-friendly light layout with page numbers and clickable links. Email, LinkedIn and website are in the PDF; the mobile number is not.
+- PDF source is `pdf/portfolio-print.html`; rebuild with `node pdf/build.js`.
+
 ## V0.10 (2026-11-30)
 - Less text on the page (about 28% fewer words). Design unchanged.
 - Shorter About, case study, AI project, prioritisation, principles, experience, toolkit and contact copy.
