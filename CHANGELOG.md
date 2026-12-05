@@ -3,6 +3,9 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
+## V0.14 (2026-12-05)
+- Toolkit: new "AI tools for work" group with Claude, ChatGPT and Gemini. PDF updated to match.
+
 ## V0.13 (2026-12-05)
 - Reworked for hiring managers: impact numbers (2.2x, 65%, 37) now in the first screen, under the buttons.
 - Clearer role line: "Senior Product Analyst & Product Owner · Enterprise HRMS at AIT Global".
