@@ -16,7 +16,7 @@ The current version is also shown in the site footer.
 - Fonts self-hosted (assets/fonts), CSP tightened to match. Stale CSS comments cleaned.
 - Portfolio PDF updated to match and now reads name first.
 - Facts from Mehul: team of 25 and about 10 clients (Experience scope), how problems are found (Case 1, P1), internal pilot at AIT Global offices (Case 3), people management line, Software Engineer job during MCA, Figma in Tools, recommender companies (Tiger Analytics; PMO, AIT Global). Resume now shows the phone number.
-- Experience: Aug 2020 to May 2021 shown as "Preparing for product management"; Senior Product Analyst from Sep 2025. Same in both PDFs.
+- Experience: Sep 2020 to May 2021 shown as "Preparing for product management"; Senior Product Analyst from Sep 2025. Same in both PDFs.
 - HR Messaging Suite corrected to 6 of 10 clients (60%), was 65%. Time Tracking: Mehul is the sole owner (was "co-owner"). AIT internal pilot confirmed.
 
 ## V0.14 (2026-12-05)
