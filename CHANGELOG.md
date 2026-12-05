@@ -3,7 +3,7 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
-## V0.15 (preview, not released)
+## V0.15 (2026-12-05)
 - Recruiter and CXO review fixes.
 - New 1-page ATS-friendly resume (assets/Mehul-Vasani-Resume.pdf, built by `node pdf/build-resume.js`). Resume links in hero, Contact and footer.
 - Hero numbers now show product results: 60% clients upgraded (6 of 10), 2.2x adoption, 0 rollbacks.
