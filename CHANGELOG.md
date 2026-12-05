@@ -15,6 +15,7 @@ The current version is also shown in the site footer.
 - SEO: Person structured data, robots.txt, sitemap.xml, 1200x630 share image (assets/og-card.jpg).
 - Fonts self-hosted (assets/fonts), CSP tightened to match. Stale CSS comments cleaned.
 - Portfolio PDF updated to match and now reads name first.
+- Facts from Mehul: team of 25 and about 10 clients (Experience scope), how problems are found (Case 1, P1), internal pilot at AIT Global offices (Case 3), people management line, Software Engineer job during MCA, Figma in Tools, recommender companies (Tiger Analytics; PMO, AIT Global). Resume now shows the phone number.
 
 ## V0.14 (2026-12-05)
 - Toolkit: new "AI tools for work" group with Claude, ChatGPT and Gemini. PDF updated to match.
