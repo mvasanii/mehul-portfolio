@@ -170,6 +170,16 @@ td:first-child{font-weight:600}
 .close dl{margin:0; font-size:8.6pt; display:grid; grid-template-columns:auto auto; gap:1.2mm 4mm}
 .close dt{font:600 6.8pt var(--mono); text-transform:uppercase; letter-spacing:.1em; color:var(--muted); padding-top:.6mm}
 .close dd{margin:0; font-weight:500}
+.shows{font-size:7.8pt; color:var(--muted); margin:0 0 2mm}
+.shows span{font:600 6.4pt var(--mono); text-transform:uppercase; letter-spacing:.12em; color:var(--accent); margin-right:2mm}
+.recs{margin-top:5mm; break-inside:avoid}
+.recs h3{font-size:11pt; margin-bottom:2.5mm}
+.rec-grid{display:grid; grid-template-columns:1fr 1fr; gap:3mm}
+.rec{margin:0; border:1px solid var(--line); border-radius:2.4mm; padding:3mm 3.5mm; display:flex; flex-direction:column; justify-content:space-between; gap:2mm; break-inside:avoid}
+.rec blockquote{margin:0; font:italic 400 9pt/1.45 var(--serif)}
+.rec figcaption{font-size:7.6pt; color:var(--muted)}
+.rec figcaption b{color:var(--ink)}
+.recs-more{font-size:7.8pt; margin-top:2mm}
 </style>
 </head>
 <body>
@@ -178,7 +188,7 @@ td:first-child{font-weight:600}
   <div>
     <p class="hello">Portfolio &middot; 2026</p>
     <h1>Mehul <span class="serif">Vasani</span></h1>
-    <p class="role">Product Owner &middot; Senior Product Analyst at <b>AIT Global</b></p>
+    <p class="role">Senior Product Analyst &amp; Product Owner &middot; Enterprise HRMS at <b>AIT Global</b></p>
     <p class="tag">Product professional with an engineer's mindset, focused on building solutions users love and businesses rely on.</p>
     <div class="reach">
       <div><span>Email</span><a href="mailto:mvasani@live.com">mvasani@live.com</a></div>
@@ -211,9 +221,9 @@ td:first-child{font-weight:600}
     </div>
   </div>
   <div class="metrics">
-    <div><b>37</b><span>Versions of my app mArtha shipped in 9 days, built with Claude</span></div>
     <div><b>2.2<small>&times;</small></b><span>Time Tracking active users, 50 to 110 in one month</span></div>
     <div><b>65<small>%</small></b><span>Faster backend processing in a GPTW product</span></div>
+    <div><b>37</b><span>Versions of my app mArtha shipped in 9 days, built with Claude</span></div>
     <div><b>6<small>+ yrs</small></b><span>Across engineering, product coordination and ownership</span></div>
   </div>
 </section>
@@ -224,18 +234,19 @@ td:first-child{font-weight:600}
   <article class="case">
     <div class="case-top">
       <div><p class="kicker">NIRAXO HRMS &middot; Monetisation &middot; AIT Global</p><h3>HR Messaging Suite: an upsell that also stopped churn</h3></div>
-      <div class="impact"><b>Upsell</b><span>clients moved to higher-tier plans</span></div>
+      <div class="impact"><b>65%</b><span>of clients upgraded to higher-tier plans</span></div>
     </div>
     <dl class="tldr">
       <div><dt>Problem</dt><dd>Sales needed a strong reason for enterprise clients to move to higher-tier plans.</dd></div>
       <div><dt>My role</dt><dd>Product owner and launch lead</dd></div>
-      <div><dt>Outcome</dt><dd>Clients upgraded, and key enterprise accounts were retained.</dd></div>
+      <div><dt>Outcome</dt><dd>65% of clients upgraded, and key enterprise accounts were retained.</dd></div>
     </dl>
+    <p class="shows"><span>Shows</span>Monetisation &middot; Packaging &middot; Cross-team launch</p>
     <div class="story">
       <div><h4>Context</h4><p>NIRAXO serves enterprise HR teams across web and mobile. Tier upgrades depended on clear, premium value that Sales could pitch.</p></div>
       <div><h4>What I did</h4><ul><li>Defined scope and MVP for a premium HR messaging feature set</li><li>Aligned Sales, Engineering, Design and QA on one launch plan</li><li>Shaped it so Sales could position it as a higher-tier capability</li></ul></div>
       <div><h4>Key decision</h4><p>Build it as a tier-gated suite, not a free add-on, so it created a clear upgrade path while still giving at-risk accounts a reason to stay.</p></div>
-      <div><h4>Result</h4><ul><li>Enterprise clients moved to higher-tier plans</li><li>Churn prevented for key enterprise accounts</li></ul></div>
+      <div><h4>Result</h4><ul><li>65% of clients moved to higher-tier plans</li><li>Churn prevented for key enterprise accounts</li></ul></div>
       <div class="full"><h4>What I learned</h4><p>A feature becomes a business lever only when Sales can explain it in one line. Packaging is part of product work.</p></div>
     </div>
   </article>
@@ -250,6 +261,7 @@ td:first-child{font-weight:600}
       <div><dt>My role</dt><dd>Co-owner of Time &amp; Attendance</dd></div>
       <div><dt>Outcome</dt><dd>Active users grew 2.2&times; during the early rollout.</dd></div>
     </dl>
+    <p class="shows"><span>Shows</span>Adoption metrics &middot; Post-launch iteration &middot; Backlog ownership</p>
     <div class="story">
       <div><h4>Context</h4><p>Time Tracking covers attendance, regularisation, leave and overtime: the daily workflows every employee and HR admin touches.</p></div>
       <div><h4>What I did</h4><ul><li>Owned backlog and requirements for the attendance flows</li><li>Tracked active users as the main rollout metric</li><li>Prioritised fixes and improvements during early rollout</li></ul></div>
@@ -262,25 +274,76 @@ td:first-child{font-weight:600}
   <article class="case">
     <div class="case-top">
       <div><p class="kicker">NIRAXO HRMS &middot; Release management &middot; AIT Global</p><h3>Shipping critical HR releases without breaking trust</h3></div>
-      <div class="impact"><b>Staged</b><span>rollouts with rollback plans</span></div>
+      <div class="impact"><b>0</b><span>rollbacks across 2 major releases</span></div>
     </div>
     <dl class="tldr">
       <div><dt>Problem</dt><dd>In HR software, a bad release hurts clients' employees, not just a dashboard.</dd></div>
       <div><dt>My role</dt><dd>Release lead</dd></div>
-      <div><dt>Outcome</dt><dd>Critical releases shipped with stability and compliance protected.</dd></div>
+      <div><dt>Outcome</dt><dd>2 major releases shipped with no rollback needed, and compliance protected.</dd></div>
     </dl>
+    <p class="shows"><span>Shows</span>Release planning &middot; Risk management &middot; Compliance</p>
     <div class="story">
       <div><h4>Context</h4><p>Modules like Onboarding, Offboarding and Payroll handle access and sensitive data, where mistakes are costly.</p></div>
       <div><h4>What I did</h4><ul><li>Planned staged rollouts so changes reached a small group first</li><li>Made sure a rollback path was ready for critical releases</li><li>Coordinated Engineering, QA, DevOps and Compliance</li></ul></div>
       <div><h4>Trade-off</h4><p>Staged rollouts are slower than a big-bang release. I chose a little speed for a lot of safety, because trust is the product in enterprise HR.</p></div>
-      <div><h4>Result</h4><ul><li>Stable, compliant releases</li><li>Onboarding and Offboarding delivered end to end with secure access lifecycle management</li></ul></div>
+      <div><h4>Result</h4><ul><li>2 major releases shipped, no rollback needed</li><li>Onboarding and Offboarding delivered end to end with secure access lifecycle management</li></ul></div>
       <div class="full"><h4>What I learned</h4><p>Release planning is a product decision. How something ships matters as much as what ships.</p></div>
     </div>
   </article>
 </section>
 
 <section>
-  <div class="sh"><span class="num">03</span><span class="lbl">AI projects</span><h2>Building products with AI, <span class="serif">end to end</span></h2></div>
+  <div class="sh"><span class="num">03</span><span class="lbl">Experience</span><h2>My career <span class="serif">journey</span></h2></div>
+  <article class="ver now">
+    <div class="when"><i>Product management &middot; now</i>May 2024 &ndash; Present</div>
+    <div>
+      <h3>Product Analyst &rarr; Senior Product Analyst</h3>
+      <p class="org">AIT Global India Pvt. Ltd. &middot; NIRAXO enterprise HRMS</p>
+      <ul>
+        <li><i>Owned</i><span>Core HR, Time Tracking and Payroll: backlog, requirements and MVP scope</span></li>
+        <li><i>Shipped</i><span>HR Messaging Suite, Onboarding and Offboarding modules</span></li>
+        <li><i>Improved</i><span>Time Tracking adoption from 50 to 110 active users</span></li>
+        <li><i>Led</i><span>Also took on Product Manager and Scrum Master duties to keep delivery on the product timeline</span></li>
+        <li><i>Learned</i><span>A confident launch is not proof. Real client use showed gaps we had not seen, so I now plan a pilot run before a full release.</span></li>
+      </ul>
+    </div>
+  </article>
+  <article class="ver">
+    <div class="when"><i>Product coordination</i>May 2021 &ndash; May 2024</div>
+    <div>
+      <h3>Technical Trainee &rarr; Product Coordinator</h3>
+      <p class="org">Lighthouse Infosystem Pvt. Ltd. &middot; WMA web and mobile platform</p>
+      <ul>
+        <li><i>Owned</i><span>Requirements, acceptance criteria, sprint coordination and client demos</span></li>
+        <li><i>Shipped</i><span>A configurable ERP, CRM and HRMS platform for manufacturing, steel and solar clients</span></li>
+      </ul>
+    </div>
+  </article>
+  <article class="ver">
+    <div class="when"><i>Engineering</i>Jul 2019 &ndash; Aug 2020</div>
+    <div>
+      <h3>Software Engineer</h3>
+      <p class="org">Great Place IT Services &middot; product for GPTW organisations</p>
+      <ul>
+        <li><i>Improved</i><span>Backend processing performance by up to 65%</span></li>
+        <li><i>Shipped</i><span>Feedback modules that raised engagement and response rates</span></li>
+      </ul>
+    </div>
+  </article>
+  <div class="recs">
+    <h3>In their words</h3>
+    <div class="rec-grid">
+      <figure class="rec"><blockquote>&ldquo;Having known Mehul since his early career, I&rsquo;ve witnessed his remarkable transformation into a skilled Product Owner&hellip; Mehul possesses a unique ability to bridge the gap between complex technical concepts and actionable business strategies.&rdquo;</blockquote><figcaption><b>Bhavesh Kotak</b> &middot; Senior Software Engineer, Bloomberg LP</figcaption></figure>
+      <figure class="rec"><blockquote>&ldquo;He does not shy away from taking challenges&hellip; He started in the tech role and now is scaling to take up business side by working with customers to capture the requirements and translate into software solution.&rdquo;</blockquote><figcaption><b>Rinku Daxini</b> &middot; Sr Manager, Product Engineering, ServiceNow</figcaption></figure>
+      <figure class="rec"><blockquote>&ldquo;His expertise in product management and business analytics is impressive. Mehul consistently delivers results with precision and insight, leveraging his analytical skills to drive successful products.&rdquo;</blockquote><figcaption><b>Vishwas Vaidya</b> &middot; InfoSec &amp; Data Privacy</figcaption></figure>
+      <figure class="rec"><blockquote>&ldquo;Mehul is an amazing planner. We worked in many projects together. Such a team member is always needed in a team!&rdquo;</blockquote><figcaption><b>Namannoor Jabbal</b> &middot; Certified ScrumMaster&reg;, Program Management</figcaption></figure>
+    </div>
+    <p class="recs-more"><a href="https://www.linkedin.com/in/mvasani/details/recommendations/">All 9 recommendations on LinkedIn</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><span class="num">04</span><span class="lbl">AI project</span><h2>Building products with AI, <span class="serif">end to end</span></h2></div>
   <div class="ai-head">
     <div>
       <p class="kicker">Personal product &middot; Invite-only beta &middot; V1.37 &middot; 2026</p>
@@ -347,6 +410,7 @@ td:first-child{font-weight:600}
       <ul>
         <li><b>Rules first, screens second.</b> Deciding how card bills, EMIs and withdrawals count kept the totals correct.</li>
         <li><b>A clear limit makes decisions faster.</b> The "no extra cost" rule led me to Google sign-in for deleting an account, instead of a paid email service.</li>
+        <li><b>Plan for the very first use.</b> I had not designed how a new user records their first transaction. Real users found the gap, the same lesson as a pilot run at work.</li>
         <li><b>AI made building fast, but it cannot talk to users for me.</b> I shipped 37 versions in 9 days; structured feedback from testers is the next step.</li>
       </ul>
     </div>
@@ -354,7 +418,17 @@ td:first-child{font-weight:600}
 </section>
 
 <section>
-  <div class="sh"><span class="num">04</span><span class="lbl">How I prioritise</span><h2>My <span class="serif">RICE board</span></h2></div>
+  <div class="sh"><span class="num">05</span><span class="lbl">How I work</span><h2>How I <span class="serif">work</span></h2></div>
+  <div class="prs">
+    <div class="pr"><span class="n">P1</span><div><h3>Start with the problem, not the feature</h3><p>Discovery first. A clear problem statement saves more sprints than any estimate.</p></div></div>
+    <div class="pr"><span class="n">P2</span><div><h3>Let data set the order</h3><p>RICE, pivots and usage numbers decide the sequence. Opinions are inputs, not tie-breakers.</p></div></div>
+    <div class="pr"><span class="n">P3</span><div><h3>Ship small, ship safe</h3><p>Staged rollouts and a ready rollback. In enterprise HR, trust is the product.</p></div></div>
+    <div class="pr"><span class="n">P4</span><div><h3>Translate both ways</h3><p>Turn business and compliance rules into specs developers can build. Working with design, UX, costing, resource planning and risk teams taught me to see each trade-off from their side.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><span class="num">05</span><span class="lbl">How I prioritise</span><h2>My <span class="serif">RICE board</span></h2></div>
   <div class="rice">
     <table>
       <thead><tr><th>Backlog item (sample)</th><th class="r">Reach</th><th class="r">Impact</th><th class="r">Conf.</th><th class="r">Effort</th><th class="r">Score</th></tr></thead>
@@ -369,55 +443,7 @@ td:first-child{font-weight:600}
 </section>
 
 <section>
-  <div class="sh"><span class="num">05</span><span class="lbl">Operating principles</span><h2>How I <span class="serif">work</span></h2></div>
-  <div class="prs">
-    <div class="pr"><span class="n">P1</span><div><h3>Start with the problem, not the feature</h3><p>Discovery first. A clear problem statement saves more sprints than any estimate.</p></div></div>
-    <div class="pr"><span class="n">P2</span><div><h3>Let data set the order</h3><p>RICE, pivots and usage numbers decide the sequence. Opinions are inputs, not tie-breakers.</p></div></div>
-    <div class="pr"><span class="n">P3</span><div><h3>Ship small, ship safe</h3><p>Staged rollouts and a ready rollback. In enterprise HR, trust is the product.</p></div></div>
-    <div class="pr"><span class="n">P4</span><div><h3>Translate both ways</h3><p>Turn business and compliance rules into specs developers can build, and explain trade-offs back.</p></div></div>
-  </div>
-</section>
-
-<section>
-  <div class="sh"><span class="num">06</span><span class="lbl">Experience</span><h2>My career <span class="serif">journey</span></h2></div>
-  <article class="ver now">
-    <div class="when"><i>Product management &middot; now</i>May 2024 &ndash; Present</div>
-    <div>
-      <h3>Product Analyst &rarr; Senior Product Analyst</h3>
-      <p class="org">AIT Global India Pvt. Ltd. &middot; NIRAXO enterprise HRMS</p>
-      <ul>
-        <li><i>Owned</i><span>Core HR, Time Tracking and Payroll: backlog, requirements and MVP scope</span></li>
-        <li><i>Shipped</i><span>HR Messaging Suite, Onboarding and Offboarding modules</span></li>
-        <li><i>Improved</i><span>Time Tracking adoption from 50 to 110 active users</span></li>
-      </ul>
-    </div>
-  </article>
-  <article class="ver">
-    <div class="when"><i>Product coordination</i>May 2021 &ndash; May 2024</div>
-    <div>
-      <h3>Technical Trainee &rarr; Product Coordinator</h3>
-      <p class="org">Lighthouse Infosystem Pvt. Ltd. &middot; WMA web and mobile platform</p>
-      <ul>
-        <li><i>Added</i><span>Requirements, acceptance criteria, sprint coordination and client demos</span></li>
-        <li><i>Shipped</i><span>A configurable ERP, CRM and HRMS platform for manufacturing, steel and solar clients</span></li>
-      </ul>
-    </div>
-  </article>
-  <article class="ver">
-    <div class="when"><i>Engineering</i>Jul 2019 &ndash; Aug 2020</div>
-    <div>
-      <h3>Software Engineer</h3>
-      <p class="org">Great Place IT Services &middot; product for GPTW organisations</p>
-      <ul>
-        <li><i>Improved</i><span>Backend processing performance by up to 65%</span></li>
-        <li><i>Shipped</i><span>Feedback modules that raised engagement and response rates</span></li>
-      </ul>
-    </div>
-  </article>
-</section>
-
-<section>
-  <div class="sh"><span class="num">07</span><span class="lbl">Toolkit</span><h2>Certification, skills and <span class="serif">recognition</span></h2></div>
+  <div class="sh"><span class="num">06</span><span class="lbl">Toolkit</span><h2>Certification, skills and <span class="serif">recognition</span></h2></div>
   <div class="cert">
     <span class="seal">SAFe<br>6.0<br>POPM</span>
     <div><span class="k">CERTIFICATION</span><h3>Certified SAFe&reg; 6.0 Product Owner / Product Manager</h3><p>Issued by Scaled Agile, Inc. PI planning, backlog refinement and delivery across agile teams at scale.</p></div>
@@ -442,15 +468,15 @@ td:first-child{font-weight:600}
     <div>
       <h3>Education</h3>
       <div class="list">
-        <div class="row"><div><b>MCA</b><span>Shri Ramdeobaba College of Engineering and Management, Nagpur</span></div><time>2017&ndash;20</time></div>
-        <div class="row"><div><b>BSc, Computer Science</b><span>Shivaji Science College, Nagpur</span></div><time>2014&ndash;17</time></div>
+        <div class="row"><div><b>Master of Computer Applications</b><span>Shri Ramdeobaba College of Engineering and Management, Nagpur</span></div><time>2017&ndash;2020</time></div>
+        <div class="row"><div><b>Bachelor of Science, Computer Science</b><span>Shivaji Science College, Nagpur</span></div><time>2014&ndash;2017</time></div>
       </div>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="sh"><span class="num">08</span><span class="lbl">Contact</span><h2>Let's <span class="serif">talk</span></h2></div>
+  <div class="sh"><span class="num">07</span><span class="lbl">Contact</span><h2>Let's <span class="serif">talk</span></h2></div>
   <div class="close">
     <div><h2>Have a hard product problem? <span class="serif">Let's talk.</span></h2><p>The full interactive version, with the live RICE board, is at mvasani.vercel.app.</p></div>
     <dl>

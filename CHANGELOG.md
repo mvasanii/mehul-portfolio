@@ -3,6 +3,15 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
+## V0.13 (2026-12-05)
+- Reworked for hiring managers: impact numbers (2.2x, 65%, 37) now in the first screen, under the buttons.
+- Clearer role line: "Senior Product Analyst & Product Owner · Enterprise HRMS at AIT Global".
+- New section order (7 sections): About, Case studies, Experience, mArtha, How I work (principles + RICE board), Toolkit, Contact.
+- Case studies: real numbers (65% of clients upgraded; 0 rollbacks across 2 major releases) and a "Shows" skills line on each.
+- Experience: Product Manager and Scrum Master duties, pilot-run lesson, and 4 LinkedIn recommendation quotes ("In their words").
+- mArtha: new "Plan for the very first use" lesson. How I work: cross-functional line in P4.
+- Education uses full degree names. PDF updated to match (7 pages).
+
 ## V0.12 (2026-12-05)
 - New "Download PDF" option: visitors can download the whole portfolio as a clean 6-page A4 PDF.
 - Download links in the hero, the Contact section and the footer.
