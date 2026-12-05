@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Mehul Vasani - Portfolio</title>
+<meta name="author" content="Mehul Vasani">
+<meta name="description" content="Portfolio of Mehul Vasani, Product Owner and Senior Product Analyst.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=block">
+<!--
+  Source for assets/Mehul-Vasani-Portfolio.pdf (the "Download PDF" file on the site).
+  Keep its content in step with index.html. Rebuild the PDF with: node pdf/build.js
+-->
+<style>
+@page{size:A4; margin:14mm 0 16mm}
+@page:first{margin-top:0}
+:root{
+  --ink:#1B2140; --navy:#10142A; --muted:#5A5F7D; --line:#DCDDEC; --soft:#F4F3FC; --lav:#E9E8F8;
+  --accent:#2A5594; --blue:#8DB9F0; --peach:#F5B69E; --peach-soft:#FDEEE7; --blue-soft:#E6EFFB;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+body{margin:0; color:var(--ink); font:9.6pt/1.5 var(--body); background:#fff}
+h1,h2,h3,h4{font-family:var(--display); margin:0; letter-spacing:-.015em; line-height:1.2}
+p{margin:0}
+ul{margin:0; padding-left:1.1em}
+li{margin:.15em 0}
+a{color:var(--accent); text-decoration:none}
+.serif{font-family:var(--serif); font-style:italic; font-weight:400}
+b,strong{font-weight:600}
+
+/* cover */
+.cover{background:var(--navy); color:#F3F2FC; padding:15mm 15mm 12mm; display:grid; grid-template-columns:1fr 52mm; gap:10mm; align-items:center; position:relative}
+.cover::after{content:""; position:absolute; left:0; right:0; bottom:0; height:2.2mm; background:linear-gradient(90deg,var(--blue),var(--peach))}
+.cover .hello{font:500 8pt var(--mono); text-transform:uppercase; letter-spacing:.16em; color:var(--blue)}
+.cover h1{font-size:40pt; font-weight:800; line-height:.98; margin:3mm 0 4mm; letter-spacing:-.03em}
+.cover h1 .serif{color:var(--peach); font-size:44pt}
+.cover .role{font-size:11pt; color:#C9CCE4}
+.cover .role b{color:var(--peach)}
+.cover .tag{font-size:10.5pt; margin-top:3mm; max-width:118mm; color:#F3F2FC}
+.cover img{width:52mm; height:52mm; object-fit:cover; border-radius:6mm; border:1mm solid rgba(255,255,255,.12)}
+.reach{display:flex; flex-wrap:wrap; gap:2mm 6mm; margin-top:6mm; font-size:8.6pt}
+.reach span{color:#A9AEC8; font:500 7pt var(--mono); text-transform:uppercase; letter-spacing:.1em; margin-right:1.5mm}
+.reach a{color:#F3F2FC}
+.badge{display:inline-flex; gap:3mm; align-items:center; margin-top:6mm; padding:2.4mm 4mm 2.4mm 2.4mm; border:1px solid rgba(255,255,255,.16); border-radius:3mm; background:rgba(255,255,255,.05); font-size:8.4pt}
+.badge .seal{width:10mm; height:10mm; border-radius:50%; background:var(--peach); color:var(--navy); display:grid; place-items:center; font:700 5.6pt/1.05 var(--mono); text-align:center}
+.badge small{display:block; color:#A9AEC8; font-size:7.2pt}
+.badge a{color:var(--blue); font-size:7.4pt}
+
+.content{padding:0 15mm}
+
+/* section heads */
+section{margin-top:8mm}
+.sh{display:flex; align-items:baseline; gap:3mm; border-bottom:1px solid var(--line); padding-bottom:2mm; margin-bottom:4mm; break-after:avoid}
+.num{font:600 7.4pt var(--mono); background:var(--peach); color:var(--ink); padding:.6mm 1.6mm; border-radius:1mm}
+.sh .lbl{font:500 7.4pt var(--mono); text-transform:uppercase; letter-spacing:.14em; color:var(--accent)}
+.sh h2{font-size:16pt; font-weight:700; margin-left:auto; text-align:right}
+.sh h2 .serif{color:var(--accent)}
+.newpage{break-before:page; margin-top:0}
+
+/* about */
+.about{display:grid; grid-template-columns:1.25fr 1fr; gap:7mm}
+.about p + p{margin-top:2mm}
+.glance{background:var(--soft); border:1px solid var(--line); border-radius:3mm; padding:3.5mm 4mm}
+.glance .gh{display:flex; justify-content:space-between; font:600 7pt var(--mono); letter-spacing:.12em; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:1.6mm; margin-bottom:1mm}
+.glance dl{margin:0}
+.glance div{display:grid; grid-template-columns:20mm 1fr; gap:2mm; padding:1.4mm 0; border-bottom:1px dashed var(--line); font-size:8.6pt}
+.glance div:last-child{border-bottom:0}
+.glance dt{color:var(--muted)}
+.glance dd{margin:0}
+.metrics{display:grid; grid-template-columns:repeat(4,1fr); margin-top:6mm; border:1px solid var(--line); border-radius:3mm; overflow:hidden}
+.metrics div{padding:3.5mm 4mm; border-left:1px solid var(--line)}
+.metrics div:first-child{border-left:0}
+.metrics b{display:block; font:800 20pt/1 var(--display); color:var(--accent); letter-spacing:-.02em}
+.metrics b small{font-size:11pt}
+.metrics span{display:block; font-size:7.8pt; color:var(--muted); margin-top:1.4mm; line-height:1.4}
+
+/* cases */
+.case{border:1px solid var(--line); border-radius:3mm; padding:4.5mm 5mm; margin-bottom:4.5mm; break-inside:avoid}
+.case-top{display:flex; justify-content:space-between; gap:6mm; align-items:flex-start}
+.kicker{font:500 6.8pt var(--mono); text-transform:uppercase; letter-spacing:.12em; color:var(--muted)}
+.case h3{font-size:12.5pt; margin-top:1mm}
+.impact{text-align:right; flex:none; background:var(--blue-soft); border-radius:2mm; padding:2mm 3mm; min-width:36mm}
+.impact b{display:block; font:800 13pt/1.1 var(--display); color:var(--accent)}
+.impact span{font-size:7.2pt; color:var(--muted)}
+.tldr{display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin:3.5mm 0; padding:3mm 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.tldr dt, .story h4{font:600 6.8pt var(--mono); text-transform:uppercase; letter-spacing:.12em; color:var(--accent); margin-bottom:.8mm}
+.tldr dd{margin:0; font-size:8.6pt}
+.story{display:grid; grid-template-columns:1fr 1fr; gap:3mm 6mm; font-size:8.6pt}
+.story .full{grid-column:1/-1; background:var(--peach-soft); border-radius:2mm; padding:2.4mm 3mm}
+
+/* AI */
+.ai-head{break-inside:avoid; display:grid; grid-template-columns:1fr 78mm; gap:6mm; align-items:start}
+.ai-name{font-size:24pt; font-weight:800}
+.ai-name span{color:var(--peach)}
+.chips{display:flex; flex-wrap:wrap; gap:1.5mm; margin:2.5mm 0; padding:0; list-style:none}
+.chips li{margin:0; font-size:7.6pt; padding:.8mm 2.4mm; border-radius:5mm; background:var(--blue-soft); color:var(--accent); font-weight:500}
+.chips li.p{background:var(--peach-soft); color:#8A4A2F}
+.shot{border:1px solid var(--line); border-radius:2.4mm; overflow:hidden; background:var(--soft)}
+.shot .bar{font:500 6.4pt var(--mono); color:var(--muted); padding:1.2mm 2.4mm; border-bottom:1px solid var(--line)}
+.shot img{display:block; width:100%}
+.cap{font-size:7pt; color:var(--muted); margin-top:1.2mm; text-align:right}
+.stats{break-inside:avoid; display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; margin:5mm 0}
+.stats div{background:var(--soft); border-radius:2.4mm; padding:3mm}
+.stats b{display:block; font:800 14pt/1 var(--display); color:var(--accent)}
+.stats span{font-size:7.6pt; color:var(--muted)}
+.two{break-inside:avoid; display:grid; grid-template-columns:1fr 1fr; gap:5mm}
+.blk{margin-top:4.5mm; break-inside:avoid}
+.blk h4{font-size:10.5pt; margin-bottom:1.6mm}
+.blk ul{font-size:8.6pt}
+table{width:100%; border-collapse:collapse; font-size:8pt}
+th{text-align:left; font:600 6.8pt var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--muted); border-bottom:1.5px solid var(--ink); padding:1.6mm 2mm}
+td{padding:2mm; border-bottom:1px solid var(--line); vertical-align:top}
+td:first-child{font-weight:600}
+.flow{display:flex; flex-wrap:wrap; align-items:center; gap:1.6mm; margin-top:2mm; font-size:8pt}
+.flow span{border:1px solid var(--line); border-radius:1.6mm; padding:1mm 2.4mm; background:var(--soft)}
+.flow em{font-style:normal; color:var(--accent); font-weight:700}
+.honest{margin-top:2.4mm; background:var(--peach-soft); border-radius:2mm; padding:2.4mm 3mm; font-size:8.4pt}
+
+/* RICE */
+.rice{break-inside:avoid; display:grid; grid-template-columns:1fr 54mm; gap:6mm; align-items:start}
+.rice td.r, .rice th.r{text-align:right; font-variant-numeric:tabular-nums}
+.rice td.s{font-weight:700; color:var(--accent); text-align:right}
+.rank{display:inline-block; width:4.4mm; height:4.4mm; line-height:4.4mm; text-align:center; border-radius:50%; background:var(--lav); font:600 6.6pt var(--mono); margin-right:1.6mm}
+.rice tr.top .rank{background:var(--peach)}
+.side{background:var(--navy); color:#E6E7F5; border-radius:3mm; padding:4mm; font-size:8.2pt}
+.side b{color:var(--peach); font-family:var(--mono); font-size:7.6pt; display:block; margin-bottom:1.6mm}
+.side p + p{margin-top:2.4mm; color:#A9AEC8}
+
+/* principles */
+.prs{display:grid; grid-template-columns:1fr 1fr; gap:3mm}
+.pr{display:flex; gap:3mm; border:1px solid var(--line); border-radius:2.4mm; padding:3mm 3.5mm; break-inside:avoid}
+.pr .n{font:600 7.4pt var(--mono); color:var(--accent); background:var(--blue-soft); border-radius:1mm; padding:.6mm 1.6mm; height:max-content}
+.pr h3{font-size:10pt; margin-bottom:.8mm}
+.pr p{font-size:8.4pt; color:var(--muted)}
+
+/* experience */
+.ver{display:grid; grid-template-columns:34mm 1fr; gap:5mm; padding:3.5mm 0; border-bottom:1px solid var(--line); break-inside:avoid}
+.ver:last-child{border-bottom:0}
+.ver .when{font:600 7.4pt var(--mono); color:var(--muted)}
+.ver .when i{display:block; font-style:normal; color:var(--accent); text-transform:uppercase; letter-spacing:.08em; font-size:6.8pt; margin-bottom:1mm}
+.ver.now .when i{color:#B4532A}
+.ver h3{font-size:11pt}
+.ver .org{font-size:8.4pt; color:var(--muted); margin:.6mm 0 1.6mm}
+.ver ul{list-style:none; padding:0; font-size:8.6pt}
+.ver li{display:flex; gap:2mm}
+.ver li i{flex:none; width:15mm; font:600 6.4pt var(--mono); text-transform:uppercase; font-style:normal; color:var(--accent); padding-top:.5mm}
+
+/* toolkit */
+.cert{display:grid; grid-template-columns:auto 1fr auto; gap:5mm; align-items:center; background:var(--navy); color:#F3F2FC; border-radius:3mm; padding:4mm 5mm; break-inside:avoid}
+.cert .seal{width:15mm; height:15mm; border-radius:50%; background:var(--peach); color:var(--navy); display:grid; place-items:center; text-align:center; font:700 6.4pt/1.1 var(--mono)}
+.cert .k{font:600 6.6pt var(--mono); letter-spacing:.14em; color:var(--peach)}
+.cert h3{font-size:11.5pt; margin:.6mm 0 1mm}
+.cert p{font-size:8.2pt; color:#C9CCE4}
+.cert .side2{text-align:right; font-size:7.6pt; color:#A9AEC8}
+.cert .side2 b{display:block; font:800 16pt var(--display); color:#F3F2FC}
+.cert .side2 a{color:var(--blue)}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:6mm; margin-top:5mm}
+.grid3 h3{font-size:10pt; margin-bottom:2mm}
+.list .row{display:flex; justify-content:space-between; gap:3mm; padding:1.6mm 0; border-bottom:1px dashed var(--line); font-size:8.4pt; break-inside:avoid}
+.list .row span{display:block; color:var(--muted); font-size:7.6pt}
+.list time{font:500 7pt var(--mono); color:var(--muted); white-space:nowrap}
+
+/* closing */
+.close{margin-top:0; background:var(--soft); border:1px solid var(--line); border-radius:3mm; padding:5mm 6mm; display:grid; grid-template-columns:1fr auto; gap:6mm; align-items:center; break-inside:avoid}
+.close h2{font-size:17pt}
+.close h2 .serif{color:var(--accent)}
+.close p{font-size:8.6pt; color:var(--muted); margin-top:1mm}
+.close dl{margin:0; font-size:8.6pt; display:grid; grid-template-columns:auto auto; gap:1.2mm 4mm}
+.close dt{font:600 6.8pt var(--mono); text-transform:uppercase; letter-spacing:.1em; color:var(--muted); padding-top:.6mm}
+.close dd{margin:0; font-weight:500}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div>
+    <p class="hello">Portfolio &middot; 2026</p>
+    <h1>Mehul <span class="serif">Vasani</span></h1>
+    <p class="role">Product Owner &middot; Senior Product Analyst at <b>AIT Global</b></p>
+    <p class="tag">Product professional with an engineer's mindset, focused on building solutions users love and businesses rely on.</p>
+    <div class="reach">
+      <div><span>Email</span><a href="mailto:mvasani@live.com">mvasani@live.com</a></div>
+      <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/mvasani/">in/mvasani</a></div>
+      <div><span>Based in</span>Pune, India</div>
+      <div><span>Web</span><a href="https://mvasani.vercel.app/">mvasani.vercel.app</a></div>
+    </div>
+    <div class="badge"><span class="seal">SAFe<br>6.0</span><div><b>Certified SAFe&reg; 6.0 Product Owner / Product Manager</b><small>POPM &middot; Scaled Agile, Inc. &middot; 2025 &middot; <a href="https://www.credly.com/badges/3f31f796-da46-45a0-abd7-21e99f90c30b/public_url">Verify on Credly</a></small></div></div>
+  </div>
+  <img src="../assets/mehul.jpg" alt="Mehul Vasani">
+</header>
+
+<div class="content">
+
+<section>
+  <div class="sh"><span class="num">01</span><span class="lbl">About me</span><h2>A little about <span class="serif">who I am</span></h2></div>
+  <div class="about">
+    <div>
+      <p>I started in 2019 as a software engineer, but kept asking the bigger questions: who is this for, and why does it matter? That moved me into product.</p>
+      <p>Today I own HRMS modules at AIT Global for large enterprise clients. Outside work, I build my own tools, like mArtha, a money app I built with AI.</p>
+    </div>
+    <div class="glance">
+      <div class="gh"><span>AT A GLANCE</span><span>PUNE, INDIA</span></div>
+      <dl>
+        <div><dt>Now</dt><dd>Senior Product Analyst, AIT Global</dd></div>
+        <div><dt>What I do</dt><dd>Turn complex business and compliance needs into clear, buildable product scope.</dd></div>
+        <div><dt>Strengths</dt><dd>Discovery, backlog prioritisation, MVP scoping, safe releases</dd></div>
+        <div><dt>Domain</dt><dd>HRMS: Core HR, Time &amp; Attendance, Payroll</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="metrics">
+    <div><b>37</b><span>Versions of my app mArtha shipped in 9 days, built with Claude</span></div>
+    <div><b>2.2<small>&times;</small></b><span>Time Tracking active users, 50 to 110 in one month</span></div>
+    <div><b>65<small>%</small></b><span>Faster backend processing in a GPTW product</span></div>
+    <div><b>6<small>+ yrs</small></b><span>Across engineering, product coordination and ownership</span></div>
+  </div>
+</section>
+
+<section class="newpage">
+  <div class="sh"><span class="num">02</span><span class="lbl">Case studies</span><h2>Three bets, and how they <span class="serif">paid off</span></h2></div>
+
+  <article class="case">
+    <div class="case-top">
+      <div><p class="kicker">NIRAXO HRMS &middot; Monetisation &middot; AIT Global</p><h3>HR Messaging Suite: an upsell that also stopped churn</h3></div>
+      <div class="impact"><b>Upsell</b><span>clients moved to higher-tier plans</span></div>
+    </div>
+    <dl class="tldr">
+      <div><dt>Problem</dt><dd>Sales needed a strong reason for enterprise clients to move to higher-tier plans.</dd></div>
+      <div><dt>My role</dt><dd>Product owner and launch lead</dd></div>
+      <div><dt>Outcome</dt><dd>Clients upgraded, and key enterprise accounts were retained.</dd></div>
+    </dl>
+    <div class="story">
+      <div><h4>Context</h4><p>NIRAXO serves enterprise HR teams across web and mobile. Tier upgrades depended on clear, premium value that Sales could pitch.</p></div>
+      <div><h4>What I did</h4><ul><li>Defined scope and MVP for a premium HR messaging feature set</li><li>Aligned Sales, Engineering, Design and QA on one launch plan</li><li>Shaped it so Sales could position it as a higher-tier capability</li></ul></div>
+      <div><h4>Key decision</h4><p>Build it as a tier-gated suite, not a free add-on, so it created a clear upgrade path while still giving at-risk accounts a reason to stay.</p></div>
+      <div><h4>Result</h4><ul><li>Enterprise clients moved to higher-tier plans</li><li>Churn prevented for key enterprise accounts</li></ul></div>
+      <div class="full"><h4>What I learned</h4><p>A feature becomes a business lever only when Sales can explain it in one line. Packaging is part of product work.</p></div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="case-top">
+      <div><p class="kicker">NIRAXO HRMS &middot; Adoption &middot; AIT Global</p><h3>Time Tracking: doubling active users in the first month</h3></div>
+      <div class="impact"><b>50&rarr;110</b><span>active users in one month</span></div>
+    </div>
+    <dl class="tldr">
+      <div><dt>Problem</dt><dd>A new module is only valuable if people actually use it after rollout.</dd></div>
+      <div><dt>My role</dt><dd>Co-owner of Time &amp; Attendance</dd></div>
+      <div><dt>Outcome</dt><dd>Active users grew 2.2&times; during the early rollout.</dd></div>
+    </dl>
+    <div class="story">
+      <div><h4>Context</h4><p>Time Tracking covers attendance, regularisation, leave and overtime: the daily workflows every employee and HR admin touches.</p></div>
+      <div><h4>What I did</h4><ul><li>Owned backlog and requirements for the attendance flows</li><li>Tracked active users as the main rollout metric</li><li>Prioritised fixes and improvements during early rollout</li></ul></div>
+      <div><h4>Key decision</h4><p>Measure success by active users, not by features shipped, and let that number drive what went into the next sprints.</p></div>
+      <div><h4>Result</h4><ul><li>Active users from 50 to 110 within one month</li></ul></div>
+      <div class="full"><h4>What I learned</h4><p>The weeks right after launch matter as much as the launch. A clear adoption metric keeps the whole team focused.</p></div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="case-top">
+      <div><p class="kicker">NIRAXO HRMS &middot; Release management &middot; AIT Global</p><h3>Shipping critical HR releases without breaking trust</h3></div>
+      <div class="impact"><b>Staged</b><span>rollouts with rollback plans</span></div>
+    </div>
+    <dl class="tldr">
+      <div><dt>Problem</dt><dd>In HR software, a bad release hurts clients' employees, not just a dashboard.</dd></div>
+      <div><dt>My role</dt><dd>Release lead</dd></div>
+      <div><dt>Outcome</dt><dd>Critical releases shipped with stability and compliance protected.</dd></div>
+    </dl>
+    <div class="story">
+      <div><h4>Context</h4><p>Modules like Onboarding, Offboarding and Payroll handle access and sensitive data, where mistakes are costly.</p></div>
+      <div><h4>What I did</h4><ul><li>Planned staged rollouts so changes reached a small group first</li><li>Made sure a rollback path was ready for critical releases</li><li>Coordinated Engineering, QA, DevOps and Compliance</li></ul></div>
+      <div><h4>Trade-off</h4><p>Staged rollouts are slower than a big-bang release. I chose a little speed for a lot of safety, because trust is the product in enterprise HR.</p></div>
+      <div><h4>Result</h4><ul><li>Stable, compliant releases</li><li>Onboarding and Offboarding delivered end to end with secure access lifecycle management</li></ul></div>
+      <div class="full"><h4>What I learned</h4><p>Release planning is a product decision. How something ships matters as much as what ships.</p></div>
+    </div>
+  </article>
+</section>
+
+<section>
+  <div class="sh"><span class="num">03</span><span class="lbl">AI projects</span><h2>Building products with AI, <span class="serif">end to end</span></h2></div>
+  <div class="ai-head">
+    <div>
+      <p class="kicker">Personal product &middot; Invite-only beta &middot; V1.37 &middot; 2026</p>
+      <h3 class="ai-name">m<span>A</span>rtha</h3>
+      <ul class="chips"><li class="p">Mastermind Your Money</li><li>Built with Claude</li><li>Product owner end to end</li></ul>
+      <p>Plan your month, track every rupee, and see what&rsquo;s left, built for India. A free web app for budgets, spending, SIPs, card bills and EMIs.</p>
+      <p style="margin-top:2mm; color:var(--muted)">I own the product thinking; AI is my build team. Try it at <a href="https://marthaa.vercel.app">marthaa.vercel.app</a></p>
+    </div>
+    <div>
+      <div class="shot"><div class="bar">marthaa.vercel.app</div><img src="../assets/martha-signin-v137-800.jpg" alt="mArtha V1.37 sign-in screen"></div>
+      <p class="cap">Real screen from mArtha V1.37</p>
+    </div>
+  </div>
+  <div class="stats">
+    <div><b>9 days</b><span>to ship 37 versions, up to V1.37</span></div>
+    <div><b>7</b><span>beta testers on invite</span></div>
+    <div><b>5</b><span>accounts active in the last 7 days</span></div>
+    <div><b>&#8377;0</b><span>running cost beyond Claude Pro</span></div>
+  </div>
+
+  <div class="two">
+    <div class="blk" style="margin-top:0">
+      <h4>Problem and users</h4>
+      <p style="font-size:8.6pt">People plan money in one place and spend, invest and pay card bills and EMIs in others, so it&rsquo;s hard to compare plan with reality or know what&rsquo;s left to pay. mArtha is for <b>salaried people in India</b> who budget monthly and pay through UPI, credit cards, SIPs and loan EMIs.</p>
+    </div>
+    <div class="blk" style="margin-top:0">
+      <h4>Key features</h4>
+      <ul>
+        <li><b>Plan screen:</b> how income is planned, with Budget, Investments and Debt tabs</li>
+        <li><b>Payments:</b> overdue, due and upcoming bills, with one-tap &ldquo;Mark as paid&rdquo;</li>
+        <li><b>Notifications</b> on phone and desktop for due payments</li>
+        <li><b>Dashboard</b> tiles that show how each number is worked out, plus a spending chart</li>
+        <li><b>Card bills count as spending</b> for purchases not recorded in the app</li>
+        <li><b>Quick add form</b> and an app tour with sample data, no sign-in needed</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h4>Key product decisions</h4>
+    <table>
+      <thead><tr><th style="width:30%">Decision</th><th>What I chose and why</th></tr></thead>
+      <tbody>
+        <tr><td>Web app instead of app stores</td><td>One codebase that works on phone and desktop, and costs &#8377;0.</td></tr>
+        <tr><td>Delete account by signing in with Google again</td><td>The free email service couldn&rsquo;t reach users. A fresh Google sign-in is just as secure, at no cost.</td></tr>
+        <tr><td>Design first, then build</td><td>Every version was approved as a design before any code was written, so each change was clear and traceable.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="blk">
+    <h4>My role and how I used AI</h4>
+    <p style="font-size:8.6pt"><b>I was the product owner end to end:</b> the idea, PRD, backlog, prioritisation, design approval for every version, acceptance testing on real devices, database updates, deployments, test users and security setup. <b>Claude (Pro plan)</b> wrote the PRD drafts, design, code, tests and security reviews to my approved designs. There is no AI inside the app; tips are rule-based.</p>
+    <div class="flow"><span>Next.js + TypeScript PWA</span><em>+</em><span>Supabase Postgres, Google sign-in</span><em>+</em><span>Web Push notifications</span><em>&rarr;</em><span>Hosted free on Vercel</span></div>
+  </div>
+
+  <div class="two">
+    <div class="blk">
+      <h4>Where it stands</h4>
+      <p style="font-size:8.6pt"><b>Invite-only beta:</b> V1.37 is live for 7 testers. Next: test notifications on a real phone, then a public launch (V2.0) with Google sign-in open to all and a privacy policy checked against DPDP.</p>
+    </div>
+    <div class="blk">
+      <h4>What I learned</h4>
+      <ul>
+        <li><b>Rules first, screens second.</b> Deciding how card bills, EMIs and withdrawals count kept the totals correct.</li>
+        <li><b>A clear limit makes decisions faster.</b> The "no extra cost" rule led me to Google sign-in for deleting an account, instead of a paid email service.</li>
+        <li><b>AI made building fast, but it cannot talk to users for me.</b> I shipped 37 versions in 9 days; structured feedback from testers is the next step.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><span class="num">04</span><span class="lbl">How I prioritise</span><h2>My <span class="serif">RICE board</span></h2></div>
+  <div class="rice">
+    <table>
+      <thead><tr><th>Backlog item (sample)</th><th class="r">Reach</th><th class="r">Impact</th><th class="r">Conf.</th><th class="r">Effort</th><th class="r">Score</th></tr></thead>
+      <tbody id="rice"></tbody>
+    </table>
+    <div class="side">
+      <b>SCORE = REACH &times; IMPACT &times; CONFIDENCE &divide; EFFORT</b>
+      <p>Reach is users per quarter, impact runs from 0.25 to 3 and effort is in person-months.</p>
+      <p>In real work I add one more check after RICE: does it fit the compliance needs and client commitments for that release?</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><span class="num">05</span><span class="lbl">Operating principles</span><h2>How I <span class="serif">work</span></h2></div>
+  <div class="prs">
+    <div class="pr"><span class="n">P1</span><div><h3>Start with the problem, not the feature</h3><p>Discovery first. A clear problem statement saves more sprints than any estimate.</p></div></div>
+    <div class="pr"><span class="n">P2</span><div><h3>Let data set the order</h3><p>RICE, pivots and usage numbers decide the sequence. Opinions are inputs, not tie-breakers.</p></div></div>
+    <div class="pr"><span class="n">P3</span><div><h3>Ship small, ship safe</h3><p>Staged rollouts and a ready rollback. In enterprise HR, trust is the product.</p></div></div>
+    <div class="pr"><span class="n">P4</span><div><h3>Translate both ways</h3><p>Turn business and compliance rules into specs developers can build, and explain trade-offs back.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><span class="num">06</span><span class="lbl">Experience</span><h2>My career <span class="serif">journey</span></h2></div>
+  <article class="ver now">
+    <div class="when"><i>Product management &middot; now</i>May 2024 &ndash; Present</div>
+    <div>
+      <h3>Product Analyst &rarr; Senior Product Analyst</h3>
+      <p class="org">AIT Global India Pvt. Ltd. &middot; NIRAXO enterprise HRMS</p>
+      <ul>
+        <li><i>Owned</i><span>Core HR, Time Tracking and Payroll: backlog, requirements and MVP scope</span></li>
+        <li><i>Shipped</i><span>HR Messaging Suite, Onboarding and Offboarding modules</span></li>
+        <li><i>Improved</i><span>Time Tracking adoption from 50 to 110 active users</span></li>
+      </ul>
+    </div>
+  </article>
+  <article class="ver">
+    <div class="when"><i>Product coordination</i>May 2021 &ndash; May 2024</div>
+    <div>
+      <h3>Technical Trainee &rarr; Product Coordinator</h3>
+      <p class="org">Lighthouse Infosystem Pvt. Ltd. &middot; WMA web and mobile platform</p>
+      <ul>
+        <li><i>Added</i><span>Requirements, acceptance criteria, sprint coordination and client demos</span></li>
+        <li><i>Shipped</i><span>A configurable ERP, CRM and HRMS platform for manufacturing, steel and solar clients</span></li>
+      </ul>
+    </div>
+  </article>
+  <article class="ver">
+    <div class="when"><i>Engineering</i>Jul 2019 &ndash; Aug 2020</div>
+    <div>
+      <h3>Software Engineer</h3>
+      <p class="org">Great Place IT Services &middot; product for GPTW organisations</p>
+      <ul>
+        <li><i>Improved</i><span>Backend processing performance by up to 65%</span></li>
+        <li><i>Shipped</i><span>Feedback modules that raised engagement and response rates</span></li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section>
+  <div class="sh"><span class="num">07</span><span class="lbl">Toolkit</span><h2>Certification, skills and <span class="serif">recognition</span></h2></div>
+  <div class="cert">
+    <span class="seal">SAFe<br>6.0<br>POPM</span>
+    <div><span class="k">CERTIFICATION</span><h3>Certified SAFe&reg; 6.0 Product Owner / Product Manager</h3><p>Issued by Scaled Agile, Inc. PI planning, backlog refinement and delivery across agile teams at scale.</p></div>
+    <div class="side2"><b>2025</b>ID 05361202-9286<br><a href="https://www.credly.com/badges/3f31f796-da46-45a0-abd7-21e99f90c30b/public_url">Verify on Credly</a></div>
+  </div>
+  <div class="grid3">
+    <div>
+      <h3>Product &amp; delivery</h3>
+      <ul class="chips"><li>Product discovery</li><li>Backlog &amp; prioritisation</li><li>Requirements</li><li>Release management</li><li>Agile / Scrum</li><li>Stakeholder management</li></ul>
+      <h3 style="margin-top:4mm">Tools</h3>
+      <ul class="chips"><li class="p">Jira</li><li class="p">SQL</li><li class="p">Excel (RICE, pivots)</li><li class="p">Miro</li><li class="p">FigJam</li><li class="p">Draw.io</li></ul>
+    </div>
+    <div>
+      <h3>Recognition</h3>
+      <div class="list">
+        <div class="row"><div><b>Best Client Partner</b><span>AIT Global Synergy Event</span></div><time>Jul 2026</time></div>
+        <div class="row"><div><b>GEM of the Month</b><span>AIT Global</span></div><time>Aug 2025</time></div>
+        <div class="row"><div><b>GEM of the Month</b><span>AIT Global</span></div><time>Jul 2024</time></div>
+        <div class="row"><div><b>Gurudev Award, Best Trainer</b><span>Lighthouse Infosystem</span></div><time>Jan 2024</time></div>
+      </div>
+    </div>
+    <div>
+      <h3>Education</h3>
+      <div class="list">
+        <div class="row"><div><b>MCA</b><span>Shri Ramdeobaba College of Engineering and Management, Nagpur</span></div><time>2017&ndash;20</time></div>
+        <div class="row"><div><b>BSc, Computer Science</b><span>Shivaji Science College, Nagpur</span></div><time>2014&ndash;17</time></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><span class="num">08</span><span class="lbl">Contact</span><h2>Let's <span class="serif">talk</span></h2></div>
+  <div class="close">
+    <div><h2>Have a hard product problem? <span class="serif">Let's talk.</span></h2><p>The full interactive version, with the live RICE board, is at mvasani.vercel.app.</p></div>
+    <dl>
+      <dt>Email</dt><dd><a href="mailto:mvasani@live.com">mvasani@live.com</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mvasani/">linkedin.com/in/mvasani</a></dd>
+      <dt>Website</dt><dd><a href="https://mvasani.vercel.app/">mvasani.vercel.app</a></dd>
+    </dl>
+  </div>
+</section>
+
+</div>
+<script>
+// Same sample items as the RICE board on the site, ranked by score.
+(function(){
+  var IMP=[0.25,0.5,1,2,3];
+  var items=[
+    {n:"Bulk leave approval for managers",r:1200,i:3,c:80,e:2},
+    {n:"Payroll export in bank format",r:600,i:4,c:90,e:4},
+    {n:"Mobile check-in with geofence",r:3000,i:2,c:70,e:5},
+    {n:"Offboarding asset checklist",r:400,i:2,c:100,e:1},
+    {n:"Overtime policy rules engine",r:800,i:3,c:50,e:6}
+  ];
+  function s(x){return x.r*IMP[x.i]*(x.c/100)/x.e}
+  function f(n){return Math.round(n).toLocaleString('en-IN')}
+  items.sort(function(a,b){return s(b)-s(a)});
+  document.getElementById('rice').innerHTML=items.map(function(x,k){
+    return '<tr'+(k===0?' class="top"':'')+'><td><span class="rank">'+(k+1)+'</span>'+x.n+'</td><td class="r">'+f(x.r)+'</td><td class="r">'+IMP[x.i]+'</td><td class="r">'+x.c+'%</td><td class="r">'+x.e+'</td><td class="s">'+f(s(x))+'</td></tr>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

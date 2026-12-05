@@ -6,6 +6,11 @@ A single-page personal portfolio. Plain HTML, CSS and a little JavaScript. No bu
 - `index.html`: the whole site
 - `assets/mehul.jpg`: profile photo
 - `assets/favicon.svg`: browser tab icon
+- `assets/Mehul-Vasani-Portfolio.pdf`: the downloadable PDF version of the site
+- `pdf/portfolio-print.html` and `pdf/build.js`: source and build script for that PDF (not deployed)
+
+## Update the PDF
+When you change content in `index.html`, make the same change in `pdf/portfolio-print.html`, then run `node pdf/build.js` (needs Node and Playwright).
 
 ## Preview locally
 Open `index.html` in a browser.

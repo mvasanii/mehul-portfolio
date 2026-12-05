@@ -789,6 +789,8 @@ html{overflow-x:clip}
 /* contact rows: number and email stay on one line */
 .contact .way .v{white-space:nowrap; overflow-wrap:normal}
 @media (max-width:480px){.contact .way{grid-template-columns:minmax(0,1fr) auto; row-gap:2px} .contact .way .k{grid-column:1 / -1}}
+/* V0.11: Download PDF sits next to LinkedIn in the hero */
+.phero .cta{gap:10px} .phero .cta .pbtn.ghost{padding-left:8px; padding-right:8px}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -831,6 +833,7 @@ html{overflow-x:clip}
       <a class="pbtn primary" href="#work">View my work</a>
       <a class="pbtn" href="#contact">Get in touch</a>
       <a class="pbtn ghost" href="https://www.linkedin.com/in/mvasani/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+      <a class="pbtn ghost" href="assets/Mehul-Vasani-Portfolio.pdf" download="Mehul-Vasani-Portfolio.pdf">Download PDF &#8595;</a>
     </div>
     <a class="cert-badge" href="#cert">
       <span class="seal" aria-hidden="true">SAFe<br>6.0</span>
@@ -963,9 +966,9 @@ html{overflow-x:clip}
           <div class="ai-cta"><a class="go" href="https://marthaa.vercel.app" target="_blank" rel="noopener">Try the app tour</a><a href="#martha-story">Read the case study</a></div>
         </div>
         <figure class="shots" aria-label="mArtha screenshots">
-          <div class="browser"><div class="bar"><i></i><i></i><i></i><span>marthaa.vercel.app</span></div><img src="assets/martha-dashboard-800.jpg" srcset="assets/martha-dashboard-800.jpg 800w, assets/martha-dashboard.jpg 1366w" sizes="(max-width: 760px) 92vw, 600px" alt="mArtha dashboard with money donut, budget used bars and thought of the day" width="1366" height="768" loading="lazy"></div>
-          <div class="phone"><img src="assets/martha-mobile.jpg" alt="mArtha sign-in screen on a phone" width="403" height="690" loading="lazy"></div>
-          <figcaption>Real screens from the app tour (earlier version), with sample data</figcaption>
+          <div class="browser"><div class="bar"><i></i><i></i><i></i><span>marthaa.vercel.app</span></div><img src="assets/martha-signin-v137-800.jpg" srcset="assets/martha-signin-v137-800.jpg 800w, assets/martha-signin-v137.jpg 1357w" sizes="(max-width: 760px) 92vw, 600px" alt="mArtha V1.37 sign-in screen with a savings donut and Continue with Google" width="1357" height="604" loading="lazy"></div>
+          <div class="phone"><img src="assets/martha-mobile-v137.jpg" alt="mArtha V1.37 sign-in screen on a phone" width="240" height="477" loading="lazy"></div>
+          <figcaption>Real screens from mArtha V1.37</figcaption>
         </figure>
       </div>
 
@@ -1142,6 +1145,7 @@ html{overflow-x:clip}
         <div class="way"><span class="k">Email</span><span class="v" id="email" data-u="inasavm" data-d="moc.evil">mvasani [at] live [dot] com</span><button type="button" data-copy="email">Copy</button></div>
         <div class="way"><span class="k">Mobile</span><a class="v" id="phone" data-p="9993230068" href="#contact">+91 &middot;&middot;&middot;&middot;&middot; &middot;&middot;&middot;&middot;&middot;</a><button type="button" data-copy="phone">Copy</button></div>
         <div class="way"><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/mvasani/" target="_blank" rel="noopener">in/mvasani</a><span></span></div>
+        <div class="way"><span class="k">Portfolio</span><a class="v" href="assets/Mehul-Vasani-Portfolio.pdf" download="Mehul-Vasani-Portfolio.pdf">Download PDF</a><span></span></div>
       </div>
     </div>
   </section>
@@ -1149,8 +1153,8 @@ html{overflow-x:clip}
   <footer class="bigfoot">
     <p class="bf-line">Let's build something people <em class="serif">love</em>.</p>
     <div class="bf-row">
-      <span>&copy; 2026 Mehul Vasani &middot; Pune, India &middot; <span class="ver-label" title="Website version">V0.11</span></span>
-      <a class="totop" href="#top">Back to top &#8593;</a>
+      <span>&copy; 2026 Mehul Vasani &middot; Pune, India &middot; <span class="ver-label" title="Website version">V0.12</span></span>
+      <span style="display:flex; gap:10px; flex-wrap:wrap"><a class="totop" href="assets/Mehul-Vasani-Portfolio.pdf" download="Mehul-Vasani-Portfolio.pdf">Download PDF &#8595;</a><a class="totop" href="#top">Back to top &#8593;</a></span>
     </div>
   </footer>
 </div>

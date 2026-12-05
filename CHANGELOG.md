@@ -3,6 +3,14 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
+## V0.12 (2026-12-05)
+- New "Download PDF" option: visitors can download the whole portfolio as a clean 6-page A4 PDF.
+- Download links in the hero, the Contact section and the footer.
+- The PDF has all 8 sections, in a print-friendly light layout with page numbers and clickable links. Email, LinkedIn and website are in the PDF; the mobile number is not.
+- PDF source is `pdf/portfolio-print.html`; rebuild with `node pdf/build.js`.
+- New mArtha screenshots from V1.37 (desktop and phone sign-in).
+- PDF updated with the new mArtha details.
+
 ## V0.11 (2026-12-05)
 - Updated mArtha (AI projects) to the current app: V1.37 invite-only beta, 37 versions in 9 days, 7 testers.
 - New mArtha details: problem and users, latest features, three key decisions, my role and how Claude helped, tech stack and what's next.
