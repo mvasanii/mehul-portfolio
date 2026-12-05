@@ -3,6 +3,19 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
+## V0.15 (preview, not released)
+- Recruiter and CXO review fixes.
+- New 1-page ATS-friendly resume (assets/Mehul-Vasani-Resume.pdf, built by `node pdf/build-resume.js`). Resume links in hero, Contact and footer.
+- Hero numbers now show product results: 65% clients upgraded, 2.2x adoption, 0 rollbacks.
+- One job title everywhere: "Senior Product Analyst (Product Owner)". Page title and meta updated.
+- Email is now a clickable mailto link (still hidden from bots).
+- Phones: smaller photo so name and role show on the first screen; "you are here" pill fixed (07 sections, never peeks over the hero).
+- Copy: cases heading "Three problems I owned, and what changed"; Case 1 headline "helped retention"; contact "Let's talk product."; mArtha "37 small releases, each design-approved first"; nav "Toolkit"; RICE label no longer repeats 05.
+- Bigger tap areas, no text under 12px, one contrast fix.
+- SEO: Person structured data, robots.txt, sitemap.xml, 1200x630 share image (assets/og-card.jpg).
+- Fonts self-hosted (assets/fonts), CSP tightened to match. Stale CSS comments cleaned.
+- Portfolio PDF updated to match and now reads name first.
+
 ## V0.14 (2026-12-05)
 - Toolkit: new "AI tools for work" group with Claude, ChatGPT and Gemini. PDF updated to match.
 

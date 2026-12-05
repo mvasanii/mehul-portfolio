@@ -3,7 +3,9 @@
 (function(){
   var el = document.getElementById('email'); if (!el || !el.dataset.u) return;
   var r = function(s){ return s.split('').reverse().join(''); };
-  el.textContent = r(el.dataset.u) + '\u0040' + r(el.dataset.d);
+  var addr = r(el.dataset.u) + '\u0040' + r(el.dataset.d);
+  el.textContent = addr;
+  if (el.tagName === 'A') el.setAttribute('href', 'mailto:' + addr);
 })();
 // Mobile number is stored reversed for the same reason; rebuilt as text and a tap-to-call link.
 (function(){

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <title>Mehul Vasani - Portfolio</title>
 <meta name="author" content="Mehul Vasani">
-<meta name="description" content="Portfolio of Mehul Vasani, Product Owner and Senior Product Analyst.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=block">
+<meta name="description" content="Portfolio of Mehul Vasani, Senior Product Analyst (Product Owner), Enterprise HRMS.">
+<link rel="stylesheet" href="../assets/fonts.css">
 <!--
   Source for assets/Mehul-Vasani-Portfolio.pdf (the "Download PDF" file on the site).
   Keep its content in step with index.html. Rebuild the PDF with: node pdf/build.js
@@ -31,8 +31,7 @@ a{color:var(--accent); text-decoration:none}
 b,strong{font-weight:600}
 
 /* cover */
-.cover{background:var(--navy); color:#F3F2FC; padding:15mm 15mm 12mm; display:grid; grid-template-columns:1fr 52mm; gap:10mm; align-items:center; position:relative}
-.cover::after{content:""; position:absolute; left:0; right:0; bottom:0; height:2.2mm; background:linear-gradient(90deg,var(--blue),var(--peach))}
+.cover{background:var(--navy); color:#F3F2FC; padding:15mm 15mm 12mm; display:grid; grid-template-columns:1fr 52mm; gap:10mm; align-items:center; border-bottom:2.2mm solid var(--blue); border-image:linear-gradient(90deg,var(--blue),var(--peach)) 1}
 .cover .hello{font:500 8pt var(--mono); text-transform:uppercase; letter-spacing:.16em; color:var(--blue)}
 .cover h1{font-size:40pt; font-weight:800; line-height:.98; margin:3mm 0 4mm; letter-spacing:-.03em}
 .cover h1 .serif{color:var(--peach); font-size:44pt}
@@ -188,7 +187,7 @@ td:first-child{font-weight:600}
   <div>
     <p class="hello">Portfolio &middot; 2026</p>
     <h1>Mehul <span class="serif">Vasani</span></h1>
-    <p class="role">Senior Product Analyst &amp; Product Owner &middot; Enterprise HRMS at <b>AIT Global</b></p>
+    <p class="role">Senior Product Analyst (Product Owner) &middot; Enterprise HRMS at <b>AIT Global</b></p>
     <p class="tag">Product professional with an engineer's mindset, focused on building solutions users love and businesses rely on.</p>
     <div class="reach">
       <div><span>Email</span><a href="mailto:mvasani@live.com">mvasani@live.com</a></div>
@@ -213,7 +212,7 @@ td:first-child{font-weight:600}
     <div class="glance">
       <div class="gh"><span>AT A GLANCE</span><span>PUNE, INDIA</span></div>
       <dl>
-        <div><dt>Now</dt><dd>Senior Product Analyst, AIT Global</dd></div>
+        <div><dt>Now</dt><dd>Senior Product Analyst (Product Owner), AIT Global</dd></div>
         <div><dt>What I do</dt><dd>Turn complex business and compliance needs into clear, buildable product scope.</dd></div>
         <div><dt>Strengths</dt><dd>Discovery, backlog prioritisation, MVP scoping, safe releases</dd></div>
         <div><dt>Domain</dt><dd>HRMS: Core HR, Time &amp; Attendance, Payroll</dd></div>
@@ -221,19 +220,19 @@ td:first-child{font-weight:600}
     </div>
   </div>
   <div class="metrics">
+    <div><b>65<small>%</small></b><span>Of clients upgraded to higher-tier plans (HR Messaging Suite)</span></div>
     <div><b>2.2<small>&times;</small></b><span>Time Tracking active users, 50 to 110 in one month</span></div>
-    <div><b>65<small>%</small></b><span>Faster backend processing in a GPTW product</span></div>
-    <div><b>37</b><span>Versions of my app mArtha shipped in 9 days, built with Claude</span></div>
+    <div><b>0</b><span>Rollbacks across 2 major HR releases</span></div>
     <div><b>6<small>+ yrs</small></b><span>Across engineering, product coordination and ownership</span></div>
   </div>
 </section>
 
 <section class="newpage">
-  <div class="sh"><span class="num">02</span><span class="lbl">Case studies</span><h2>Three bets, and how they <span class="serif">paid off</span></h2></div>
+  <div class="sh"><span class="num">02</span><span class="lbl">Case studies</span><h2>Three problems I owned, and <span class="serif">what changed</span></h2></div>
 
   <article class="case">
     <div class="case-top">
-      <div><p class="kicker">NIRAXO HRMS &middot; Monetisation &middot; AIT Global</p><h3>HR Messaging Suite: an upsell that also stopped churn</h3></div>
+      <div><p class="kicker">NIRAXO HRMS &middot; Monetisation &middot; AIT Global</p><h3>HR Messaging Suite: an upsell that also helped retention</h3></div>
       <div class="impact"><b>65%</b><span>of clients upgraded to higher-tier plans</span></div>
     </div>
     <dl class="tldr">
@@ -246,7 +245,7 @@ td:first-child{font-weight:600}
       <div><h4>Context</h4><p>NIRAXO serves enterprise HR teams across web and mobile. Tier upgrades depended on clear, premium value that Sales could pitch.</p></div>
       <div><h4>What I did</h4><ul><li>Defined scope and MVP for a premium HR messaging feature set</li><li>Aligned Sales, Engineering, Design and QA on one launch plan</li><li>Shaped it so Sales could position it as a higher-tier capability</li></ul></div>
       <div><h4>Key decision</h4><p>Build it as a tier-gated suite, not a free add-on, so it created a clear upgrade path while still giving at-risk accounts a reason to stay.</p></div>
-      <div><h4>Result</h4><ul><li>65% of clients moved to higher-tier plans</li><li>Churn prevented for key enterprise accounts</li></ul></div>
+      <div><h4>Result</h4><ul><li>65% of clients moved to higher-tier plans</li><li>Helped retain key enterprise accounts</li></ul></div>
       <div class="full"><h4>What I learned</h4><p>A feature becomes a business lever only when Sales can explain it in one line. Packaging is part of product work.</p></div>
     </div>
   </article>
@@ -343,7 +342,7 @@ td:first-child{font-weight:600}
 </section>
 
 <section>
-  <div class="sh"><span class="num">04</span><span class="lbl">AI project</span><h2>Building products with AI, <span class="serif">end to end</span></h2></div>
+  <div class="sh"><span class="num">04</span><span class="lbl">mArtha &middot; AI project</span><h2>Building products with AI, <span class="serif">end to end</span></h2></div>
   <div class="ai-head">
     <div>
       <p class="kicker">Personal product &middot; Invite-only beta &middot; V1.37 &middot; 2026</p>
@@ -358,7 +357,7 @@ td:first-child{font-weight:600}
     </div>
   </div>
   <div class="stats">
-    <div><b>9 days</b><span>to ship 37 versions, up to V1.37</span></div>
+    <div><b>9 days</b><span>to ship 37 small releases, each design-approved first</span></div>
     <div><b>7</b><span>beta testers on invite</span></div>
     <div><b>5</b><span>accounts active in the last 7 days</span></div>
     <div><b>&#8377;0</b><span>running cost beyond Claude Pro</span></div>
@@ -480,7 +479,7 @@ td:first-child{font-weight:600}
 <section>
   <div class="sh"><span class="num">07</span><span class="lbl">Contact</span><h2>Let's <span class="serif">talk</span></h2></div>
   <div class="close">
-    <div><h2>Have a hard product problem? <span class="serif">Let's talk.</span></h2><p>The full interactive version, with the live RICE board, is at mvasani.vercel.app.</p></div>
+    <div><h2>Let's talk <span class="serif">product.</span></h2><p>The full interactive version, with the live RICE board, is at mvasani.vercel.app.</p></div>
     <dl>
       <dt>Email</dt><dd><a href="mailto:mvasani@live.com">mvasani@live.com</a></dd>
       <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mvasani/">linkedin.com/in/mvasani</a></dd>
