@@ -104,7 +104,7 @@
 
 // section rail (desktop) and "you are here" bar (phones)
 (function(){
-  var names = {about:'About me', work:'Case studies', ai:'AI projects', rice:'How I prioritise', principles:'Principles', changelog:'Experience', skills:'Toolkit', contact:'Contact'};
+  var names = {about:'About me', work:'Case studies', changelog:'Experience', ai:'mArtha', principles:'How I work', skills:'Toolkit', contact:'Contact'};
   var ids = Object.keys(names);
   var secs = ids.map(function(id){ return document.getElementById(id); });
   var rail = document.querySelector('.rail'), here = document.getElementById('here');
