@@ -804,6 +804,16 @@ html{overflow-x:clip}
 .board-wrap .sec-head::after{display:none}
 @media (max-width:720px){.shows{padding:0 20px 14px}}
 @media (max-width:460px){.proof{grid-template-columns:1fr} .proof li + li{border-left:0; border-top:1px solid rgba(255,255,255,.12)} .proof li{grid-template-columns:auto 1fr; align-items:center; gap:12px} .proof b{min-width:64px}}
+.recs{margin-top:8px}
+.recs-h{font:700 1.25rem/1.2 var(--display); margin:0 0 18px}
+.rec-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+.rec{margin:0; padding:22px 22px 18px; border:1px solid var(--line); border-radius:16px; background:var(--surface); -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%); display:flex; flex-direction:column; justify-content:space-between; gap:16px}
+.rec blockquote{margin:0; font:400 1.05rem/1.5 var(--serif); font-style:italic}
+.rec figcaption{display:grid; gap:2px; font-size:.84rem; color:var(--muted); border-top:1px solid var(--line); padding-top:12px}
+.rec figcaption b{color:var(--ink); font-size:.92rem}
+.recs-more{display:inline-block; margin-top:16px; font:600 .88rem var(--body); color:var(--accent); text-decoration:none}
+.recs-more:hover{text-decoration:underline}
+@media (max-width:900px){.rec-grid{grid-template-columns:1fr}}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -997,6 +1007,15 @@ html{overflow-x:clip}
           <li><i class="shipped">Shipped</i><span>Feedback modules that raised engagement and response rates</span></li>
         </ul>
       </article>
+    </div>
+    <div class="recs">
+      <h3 class="recs-h">What people I&rsquo;ve worked with say</h3>
+      <div class="rec-grid">
+        <figure class="rec"><blockquote>&ldquo;He does not shy away from taking challenges&hellip; He started in the tech role and now is scaling to take up business side by working with customers to capture the requirements and translate into software solution.&rdquo;</blockquote><figcaption><b>Rinku Daxini</b><span>Sr Manager, Product Engineering, ServiceNow &middot; mentor</span></figcaption></figure>
+        <figure class="rec"><blockquote>&ldquo;Mehul possesses a unique ability to understand user needs and translate them into successful product strategies.&rdquo;</blockquote><figcaption><b>Iswa Tirupati Rao</b><span>Full Stack Developer &middot; worked with Mehul at Great Place IT Services</span></figcaption></figure>
+        <figure class="rec"><blockquote>&ldquo;Mehul Vasani&rsquo;s leadership in handling requirements, bugs, and issues has been invaluable&hellip; ability to prioritise and delegate tasks keeps the team moving forward efficiently.&rdquo;</blockquote><figcaption><b>Yash Agrawal</b><span>Software Developer &middot; worked with Mehul on the same team</span></figcaption></figure>
+      </div>
+      <a class="recs-more" href="https://www.linkedin.com/in/mvasani/details/recommendations/" target="_blank" rel="noopener">All 9 recommendations on LinkedIn &#8599;</a>
     </div>
   </section>
 </div>
