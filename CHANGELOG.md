@@ -3,6 +3,11 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
+## V0.11 (2026-12-05)
+- Updated mArtha (AI projects) to the current app: V1.37 invite-only beta, 37 versions in 9 days, 7 testers.
+- New mArtha details: problem and users, latest features, three key decisions, my role and how Claude helped, tech stack and what's next.
+- Hero metric now shows 37 versions in 9 days.
+
 ## V0.10 (2026-11-30)
 - Less text on the page (about 28% fewer words). Design unchanged.
 - Shorter About, case study, AI project, prioritisation, principles, experience, toolkit and contact copy.
