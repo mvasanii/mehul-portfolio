@@ -3,6 +3,9 @@
 All notable changes to this website. Versions go V0.1, V0.2, V0.3 and so on.
 The current version is also shown in the site footer.
 
+## V0.16 (2026-12-11)
+- mArtha screenshots updated to the new V1.38 design (desktop and phone sign-in screens). Version label V1.37 changed to V1.38 on the site and in the portfolio PDF. Other mArtha facts unchanged.
+
 ## V0.15 (2026-12-05)
 - Recruiter and CXO review fixes.
 - New 1-page ATS-friendly resume (assets/Mehul-Vasani-Resume.pdf, built by `node pdf/build-resume.js`). Resume links in hero, Contact and footer.
